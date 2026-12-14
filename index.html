@@ -230,9 +230,78 @@ h1.title{font-size:34px}
 .metaBtn .cost{color:#37e0b0}
 @media(prefers-reduced-motion:reduce){#updateBanner{transition:none}}
 
+/* ---------- Menu principal (v12: sem seleção de arma, arma vem da classe) ---------- */
+#menuOv{background:radial-gradient(ellipse at 50% 28%,rgba(10,28,38,.40),rgba(3,6,10,.80) 80%)}
+#menuOv::before{content:"";position:fixed;inset:10px;border:1px solid rgba(216,178,106,.26);border-radius:18px;pointer-events:none}
+#menuOv .panel{width:min(640px,100%);background:linear-gradient(180deg,rgba(9,18,26,.87),rgba(5,10,16,.91));border:1px solid rgba(216,178,106,.38);border-radius:20px;padding:22px 26px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 24px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06)}
+#menuOv h1.title{font-size:clamp(36px,7vw,58px)}
+.menuTag{margin:6px 0 0;color:#c7e6df;font-weight:600;font-size:16px;letter-spacing:.04em}
+.menuRule{display:flex;align-items:center;gap:12px;margin:13px auto 0;max-width:420px;color:#ffc44d;font-size:11px;line-height:1}
+.menuRule::before,.menuRule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(216,178,106,.65))}
+.menuRule::after{background:linear-gradient(90deg,rgba(216,178,106,.65),transparent)}
+#charStrip{display:flex;align-items:center;gap:12px;margin:14px auto 0;max-width:520px;text-align:left;background:rgba(7,13,20,.66);border:1px solid rgba(120,220,205,.28);border-radius:14px;padding:5px 16px 5px 6px}
+#charStrip .knightPrev{--kw:864px;width:144px;height:58px;margin:0 -32px;flex:none;background-size:var(--kw) 84px;background-position-y:-20px}
+#charInfo{min-width:0;flex:1}
+#charName{font-family:Cinzel,serif;font-weight:900;font-size:19px;letter-spacing:.05em;color:#ffe9b0;line-height:1.1}
+#charMeta{color:#9fc6bf;font-weight:700;font-size:13.5px;line-height:1.45;margin-top:2px}
+#charMeta b{color:#37e0b0}
+#menuOv #playBtn{display:block;width:min(420px,100%);margin:16px auto 0}
+.menuRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:10px auto 0}
+.menuRow .ghostBtn{margin-top:0;width:100%;padding:12px 10px;transition:border-color .12s,background .12s}
+.menuRow .ghostBtn:hover{border-color:rgba(255,196,77,.75)}
+#menuOv #installBtn{margin-top:10px;padding:9px 22px;font-size:14.5px}
+#menuOv #metaBox{margin:16px auto 0;max-width:520px}
+.metaLabel{font-size:11.5px;font-weight:700;letter-spacing:.22em;color:#8faea6;margin-bottom:7px}
+.metaGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#menuOv .metaBtn{margin:0;border-radius:12px;padding:8px 6px;line-height:1.3;transition:border-color .12s,background .12s}
+#menuOv .metaBtn:not(:disabled):hover{border-color:rgba(255,196,77,.75)}
+.metaBtn .mName{display:block;font-size:14.5px;color:#eafffb}
+.metaBtn .mName .nv{color:#9fc6bf;font-size:12.5px}
+.metaBtn .mSub{display:block;font-size:12px;color:#9fc6bf;font-weight:600}
+#menuOv .controls{margin-top:14px;font-size:13px;line-height:1.6}
+#menuOv .credit{margin-top:8px;font-size:11.5px}
+#menuOv button:focus-visible{outline:2px solid #ffc44d;outline-offset:2px}
+@media(max-height:540px){
+  #menuOv .panel{padding:11px 20px calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #menuOv h1.title{font-size:clamp(27px,7vh,38px)}
+  .menuTag{font-size:13.5px;margin-top:2px}
+  .menuRule{margin-top:7px}
+  #charStrip{margin-top:8px;padding:2px 12px 2px 4px}
+  #charStrip .knightPrev{--kw:672px;width:112px;height:44px;margin:0 -26px;background-size:var(--kw) 56px;background-position-y:-14px}
+  #charName{font-size:16px}
+  #charMeta{font-size:12px;line-height:1.35}
+  #menuOv #playBtn{margin-top:9px;padding:10px 30px;min-height:45px;font-size:18px}
+  .menuRow{margin-top:8px;gap:8px}
+  .menuRow .ghostBtn{padding:8px 8px;min-height:40px;font-size:15px}
+  #menuOv #installBtn{margin-top:7px;padding:7px 18px;min-height:38px}
+  #menuOv #metaBox{margin-top:9px}
+  .metaLabel{margin-bottom:4px;font-size:10.5px}
+  #menuOv .metaBtn{padding:5px 5px;min-height:40px}
+  .metaBtn .mName{font-size:13.5px}
+  .metaBtn .mSub{font-size:11.5px}
+  #menuOv .controls{display:none}
+  #menuOv .credit{margin-top:6px;font-size:10.5px}
+}
+@media(max-height:400px){
+  .menuTag,.menuRule{display:none}
+  #charStrip{margin-top:7px}
+}
+@media(max-width:560px){
+  #menuOv .panel{padding:18px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #charStrip{gap:8px;padding-right:12px}
+  #charStrip .knightPrev{--kw:720px;width:120px;height:50px;margin:0 -28px;background-size:var(--kw) 70px;background-position-y:-17px}
+  #charName{font-size:17px}
+  .menuRow{gap:8px}
+  .menuRow .ghostBtn{font-size:14.5px;padding:11px 6px}
+  .metaGrid{gap:6px}
+  .metaBtn .mName{font-size:13.5px}
+  .metaBtn .mSub{font-size:11.5px}
+  #menuOv .controls{font-size:12px}
+}
+
 /* ---------- Seleção de classe (estilo Path of Exile) ---------- */
 #classBtn{border-color:rgba(255,106,85,.65);color:#ffd9d0}
-#classOv{z-index:20;background:linear-gradient(180deg,rgba(4,8,14,.86),rgba(4,8,14,.95))}
+#classOv{z-index:20;background:linear-gradient(180deg,rgba(4,8,14,.94),rgba(4,8,14,.98))}
 #classOv .panel{width:min(980px,100%)}
 .classGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px;margin:14px 0 4px}
 .classCard{position:relative;text-align:center;background:linear-gradient(180deg,rgba(16,34,44,.92),rgba(8,16,24,.94));border:1.5px solid rgba(120,220,205,.3);border-radius:14px;padding:10px 8px 11px;color:#e8f4f2;transition:transform .12s,border-color .12s,box-shadow .12s;min-height:44px}
@@ -284,31 +353,31 @@ h1.title{font-size:34px}
 #treeCanvas:active{cursor:grabbing}
 #treeTop{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:2}
 .treePanel{background:rgba(7,13,20,.88);border:1px solid rgba(216,178,106,.5);border-radius:12px;padding:7px 12px;box-shadow:0 8px 26px rgba(0,0,0,.55)}
-#treeTitle{font-family:Cinzel,serif;font-weight:900;letter-spacing:.1em;font-size:16px;color:#ffe9b0;line-height:1.15}
-#treeLvl{font-size:13.5px;font-weight:700;color:#b9d8d2;margin-top:2px}
+#treeTitle{font-family:Cinzel,serif;font-weight:900;letter-spacing:.1em;font-size:14px;color:#ffe9b0;line-height:1.15}
+#treeLvl{font-size:12.5px;font-weight:700;color:#b9d8d2;margin-top:2px}
 #treeXpBar{width:158px;max-width:38vw;height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:5px}
 #treeXpFill{height:100%;width:0;background:linear-gradient(90deg,#ffb03a,#ffe9b0);border-radius:99px;transition:width .35s}
-#treePts{flex:none;text-align:center;font-weight:700;color:#ffe9b0;font-size:15px;line-height:1.25}
-#treePts b{font-size:21px;color:#ffc44d}
+#treePts{flex:none;text-align:center;font-weight:700;color:#ffe9b0;font-size:13.5px;line-height:1.25}
+#treePts b{font-size:18px;color:#ffc44d}
 #treePts span{display:block;font-size:12px;color:#9fc6bf;letter-spacing:.06em}
 #treeClose{pointer-events:auto;flex:none;width:48px;height:48px;border-radius:12px;border:1.5px solid rgba(216,178,106,.65);background:rgba(7,13,20,.9);color:#ffe9b0;font-size:20px;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.55)}
 #treeClose:active{transform:scale(.93)}
 #treeTools{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
 #treeTools button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(216,178,106,.55);background:rgba(7,13,20,.88);color:#ffe9b0;font-size:20px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 #treeTools button:active{transform:scale(.92);background:rgba(255,176,58,.35)}
-#treeReset{position:absolute;left:10px;top:calc(96px + env(safe-area-inset-top,0px));z-index:2;background:rgba(7,13,20,.88);border:1px solid rgba(255,120,110,.55);color:#ffb0a0;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;min-height:44px;max-width:calc(100vw - 20px)}
+#treeReset{position:absolute;left:10px;top:calc(96px + env(safe-area-inset-top,0px));z-index:2;background:rgba(7,13,20,.88);border:1px solid rgba(255,120,110,.55);color:#ffb0a0;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px;min-height:42px;max-width:calc(100vw - 20px)}
 #treeReset.confirm{background:rgba(160,30,35,.9);color:#fff;border-color:#ff8a7a}
 #treeReset:disabled{opacity:.4}
-#treeLegend{position:absolute;right:10px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:1;background:rgba(7,13,20,.72);border:1px solid rgba(216,178,106,.3);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;color:#b9d8d2;line-height:1.55;text-align:right;pointer-events:none}
-#treeTip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:2;width:min(580px,94vw);max-height:42vh;overflow-y:auto;background:linear-gradient(180deg,rgba(13,22,32,.96),rgba(7,13,20,.96));border:1.5px solid rgba(216,178,106,.65);border-radius:16px;padding:11px 15px 12px;box-shadow:0 14px 40px rgba(0,0,0,.65);text-align:left}
-#treeTipName{font-family:Cinzel,serif;font-weight:900;letter-spacing:.05em;font-size:19px;color:#ffe9b0;line-height:1.15}
-#treeTipKind{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:#9fc6bf;margin-top:1px}
-#treeTipDesc{font-size:15px;font-weight:600;color:#e8f4f2;line-height:1.45;margin-top:5px}
+#treeLegend{position:absolute;right:10px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:1;background:rgba(7,13,20,.72);border:1px solid rgba(216,178,106,.3);border-radius:10px;padding:5px 9px;font-size:11px;font-weight:600;color:#b9d8d2;line-height:1.55;text-align:right;pointer-events:none}
+#treeTip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:2;width:min(520px,94vw);max-height:42vh;overflow-y:auto;background:linear-gradient(180deg,rgba(13,22,32,.96),rgba(7,13,20,.96));border:1.5px solid rgba(216,178,106,.65);border-radius:16px;padding:9px 13px 10px;box-shadow:0 14px 40px rgba(0,0,0,.65);text-align:left}
+#treeTipName{font-family:Cinzel,serif;font-weight:900;letter-spacing:.05em;font-size:16px;color:#ffe9b0;line-height:1.15}
+#treeTipKind{font-size:11px;font-weight:700;letter-spacing:.12em;color:#9fc6bf;margin-top:1px}
+#treeTipDesc{font-size:13.5px;font-weight:600;color:#e8f4f2;line-height:1.4;margin-top:5px}
 #treeTipDesc .neg{color:#ff9d8a}
 #treeTipDesc .flavor{color:#b9d8d2;font-style:italic}
 #treeTipRow{display:flex;gap:10px;align-items:center;margin-top:9px;flex-wrap:wrap}
-#treeTipStatus{font-size:13.5px;font-weight:700;color:#9fc6bf;flex:1;min-width:150px}
-#treeActBtn{background:linear-gradient(180deg,#ffb03a,#f07818);border:none;color:#241102;font-weight:700;font-size:16px;padding:11px 22px;border-radius:11px;min-height:48px;box-shadow:0 6px 20px rgba(240,120,24,.4)}
+#treeTipStatus{font-size:12.5px;font-weight:700;color:#9fc6bf;flex:1;min-width:150px}
+#treeActBtn{background:linear-gradient(180deg,#ffb03a,#f07818);border:none;color:#241102;font-weight:700;font-size:14.5px;padding:10px 20px;border-radius:11px;min-height:48px;box-shadow:0 6px 20px rgba(240,120,24,.4)}
 #treeActBtn.remove{background:rgba(10,22,30,.9);border:1px solid rgba(255,120,110,.6);color:#ffb0a0;box-shadow:none}
 #treeActBtn.remove.confirm{background:rgba(160,30,35,.92);border-color:#ff8a7a;color:#fff}
 #treeActBtn:disabled{opacity:.42;box-shadow:none}
@@ -317,17 +386,17 @@ h1.title{font-size:34px}
   #treeTip{left:12px;transform:none;width:min(380px,44vw)}
 }
 @media(max-height:540px){
-  #treeTitle{font-size:14px}
-  #treeLvl{font-size:12px}
+  #treeTitle{font-size:13px}
+  #treeLvl{font-size:11.5px}
   #treeXpBar{width:118px}
-  #treePts{font-size:13px}#treePts b{font-size:17px}
+  #treePts{font-size:12px}#treePts b{font-size:15px}
   #treeClose{width:42px;height:42px}
   #treeTools button{width:40px;height:40px;font-size:17px}
   #treeLegend{display:none}
-  #treeTip{padding:8px 12px 9px;max-height:46vh}
-  #treeTipName{font-size:16px}
-  #treeTipDesc{font-size:13.5px;line-height:1.35}
-  #treeActBtn{font-size:14.5px;padding:9px 18px;min-height:42px}
+  #treeTip{padding:7px 11px 8px;max-height:46vh}
+  #treeTipName{font-size:14.5px}
+  #treeTipDesc{font-size:12.5px;line-height:1.35}
+  #treeActBtn{font-size:13.5px;padding:8px 16px;min-height:40px}
 }
 @media(max-width:700px){
   #treeTools{top:37%}
@@ -336,8 +405,8 @@ h1.title{font-size:34px}
 @media(max-width:560px){
   #treePts span{font-size:11px;white-space:nowrap}
   #treeTop .treePanel:first-child{flex:1;min-width:0}
-  #treeTitle{font-size:12.5px;white-space:nowrap}
-  #treeLvl{font-size:12.5px}
+  #treeTitle{font-size:11.5px;white-space:nowrap}
+  #treeLvl{font-size:11.5px}
 }
 </style>
 </head>
@@ -406,17 +475,25 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
 
 <div class="overlay on" id="menuOv">
   <div class="panel">
-    <div class="knightPrev" aria-hidden="true"></div>
     <h1 class="title">PRISÃO ETERNA</h1>
-    <p class="subtitle" id="menuSub">Você é a guerreira presa na Prisão Eterna. Atravesse as celas, colete células, monte sua build e derrube o Guardião — se cair, a prisão te traz de volta.</p>
-    <div class="cards" id="weaponCards"></div>
-    <button class="bigBtn" id="playBtn">▶ ENTRAR NA PRISÃO</button><br>
-    <button class="ghostBtn" id="classBtn">⚔ Classe · Guerreira</button>
-    <button class="ghostBtn" id="treeBtn">🌌 Árvore de Passivas</button>
+    <p class="menuTag" id="menuSub">Atravesse as celas. Derrube o Guardião.</p>
+    <div class="menuRule" aria-hidden="true">◆</div>
+    <div id="charStrip">
+      <div class="knightPrev" aria-hidden="true"></div>
+      <div id="charInfo">
+        <div id="charName">⚔ Guerreira</div>
+        <div id="charMeta">⭐ Nível <b>1</b></div>
+      </div>
+    </div>
+    <button class="bigBtn" id="playBtn">▶ ENTRAR NA PRISÃO</button>
+    <div class="menuRow">
+      <button class="ghostBtn" id="classBtn">⚔ Classe · Guerreira</button>
+      <button class="ghostBtn" id="treeBtn">🌌 Passivas</button>
+    </div>
     <button class="ghostBtn" id="installBtn">📲 Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v11</div>
+    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v12</div>
   </div>
 </div>
 
@@ -561,8 +638,8 @@ const $=id=>document.getElementById(id);
 const isTouch=matchMedia('(pointer:coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||9999,screen.height||9999)<=1024);
 document.body.classList.toggle('noTouch',!isTouch);
 $('controlsHint').innerHTML=isTouch
- ?'Use os botões na tela: <b>◀ ▶</b> mover · <b>⬆</b> pular (2x = pulo duplo) · <b>⚔</b> atacar · <b>↻</b> esquiva (correndo = deslizada · no ar = dash) · <b>🔥</b> habilidade · <b>🛡</b> segurar = defender com o escudo · toque no tempo certo = parry + contra-ataque · esquiva→<b>⚔</b> = golpe de impulso · <b>🧪</b> frasco'
- :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular (2x = duplo) · <b>J</b> atacar · <b>K</b>/<b>Shift</b> esquiva (correndo ou <b>S</b>+<b>K</b> = deslizada · no ar = dash) · <b>L</b> habilidade · <b>I</b> defesa (segurar = bloquear · toque no tempo certo = parry) · esquiva→<b>J</b> = golpe de impulso · <b>F</b> frasco · <b>P</b> pausa';
+ ?'<b>◀ ▶</b> mover · <b>⬆</b> pular · <b>⚔</b> atacar · <b>↻</b> esquiva · <b>🛡</b> segurar = defender (toque no tempo certo = parry)'
+ :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular · <b>J</b> atacar · <b>K</b> esquiva · <b>L</b> habilidade · <b>I</b> defesa/parry · <b>F</b> frasco · <b>P</b> pausa';
 /* ================= AUDIO ================= */
 /* Pacotes gratuitos do itch.io embutidos (seleção enxuta, arquivo único):
    sons Fantasy SFX - Free Sampler (AHTu20, uso comercial liberado) e
@@ -652,8 +729,11 @@ const SFX={
  lava(){if(!playSample('fireball',.5,.7))noise(.3,.16,300)}};
 function startMusic(){if(musicNodes||muted||!audio())return;const g=AC.createGain();g.gain.value=.028;g.connect(AC.destination);const os=[55,82.4,110,164.8].map((f,i)=>{const o=AC.createOscillator();o.type=i<2?'sine':'triangle';o.frequency.value=f;const og=AC.createGain();og.gain.value=i<2?.8:.22;o.connect(og).connect(g);o.start();return o});const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.07;lg.gain.value=.012;lfo.connect(lg).connect(g.gain);lfo.start();musicNodes={g,os,lfo}}
 /* ================= DATA ================= */
+/* Armas: cada classe tem a sua (campo `weapon` em CLASSES), igual ao Path
+   of Exile — sem seleção de arma no menu. Adagas/machado ficam guardados
+   pras classes que ainda vão chegar. */
 const WEAPONS=[
- {id:'sword',glyph:'⚔',name:'Espada do Carcereiro',desc:'Equilibrada e confiável. Combo de 3 golpes, o último empurra longe.',dmg:16,rate:.34,range:74,speed:1,crit:.08,stats:'Dano 16 · Alcance médio ·<br>Crítico 8% · Combo x3'},
+ {id:'sword',glyph:'⚔',name:'Espada da Guerreira',desc:'Equilibrada e confiável. Combo de 3 golpes, o último empurra longe.',dmg:16,rate:.34,range:74,speed:1,crit:.08,stats:'Dano 16 · Alcance médio ·<br>Crítico 8% · Combo x3'},
  {id:'daggers',glyph:'🗡',name:'Adagas Gêmeas',desc:'Golpes rapidíssimos que derretem chefões. Alcance curto, exige coragem.',dmg:9,rate:.19,range:56,speed:1.08,crit:.18,stats:'Dano 9 · Muito rápida ·<br>Crítico 18% · Combo x4'},
  {id:'axe',glyph:'🪓',name:'Machado do Carrasco',desc:'Lento e brutal. Cada golpe é um terremoto que joga inimigos no chão.',dmg:30,rate:.55,range:80,speed:.94,crit:.05,stats:'Dano 30 · Alcance longo ·<br>Crítico 5% · Empurrão forte'}];
 const BIOMES=[
@@ -687,8 +767,9 @@ const UPGRADES=[
  {glyph:'☠',name:'Veneno na Lâmina',desc:'Golpes envenenam: dano contínuo por 3s.',apply:()=>{P.poison+=4}}];
 /* ================= SAVE (progresso permanente) ================= */
 const META_KEY='prisao-eterna-save-v1';
-let META={cells:0,hp:0,dmg:0,flask:0,best:0,wins:0,runs:0,weapon:0,level:1,xp:0,pts:null,passives:[],cls:'guerreira',builds:{}};
+let META={cells:0,hp:0,dmg:0,flask:0,best:0,wins:0,runs:0,level:1,xp:0,pts:null,passives:[],cls:'guerreira',builds:{}};
 try{const _s=JSON.parse(localStorage.getItem(META_KEY));if(_s&&typeof _s==='object')Object.assign(META,_s)}catch(e){}
+delete META.weapon; // save antigo: arma escolhida no menu não existe mais, vem da classe
 function saveMeta(){try{if(META.builds&&typeof META.builds==='object')META.builds[META.cls]=META.passives;localStorage.setItem(META_KEY,JSON.stringify(META))}catch(e){}}
 const META_UP=[
  {key:'hp',glyph:'❤',name:'Vitalidade',desc:'+12 de vida',max:5,cost:()=>25+META.hp*20},
@@ -696,21 +777,24 @@ const META_UP=[
  {key:'flask',glyph:'🧪',name:'Frasco',desc:'+1 carga',max:2,cost:()=>60+META.flask*60}];
 function renderMeta(){
   const box=$('metaBox');if(!box)return;
-  const _pts=availablePoints();
-  const _mc=currentClass();
-  const head=_mc.glyph+' <b>'+_mc.name+'</b> · ⭐ Nível <b>'+META.level+'</b>'+(_pts>0?' · <b>'+_pts+' ponto'+(_pts>1?'s':'')+' de passiva</b> pra gastar na 🌌 Árvore':'')+'<br>'+((META.runs>0||META.cells>0)
-    ?'💎 <b>'+META.cells+'</b> células guardadas · recorde: sala <b>'+META.best+'/'+BIOMES.length+'</b>'+(META.wins?' · 🏆 <b>'+META.wins+'</b> fuga(s)':'')
-    :'💎 As células da run viram <b>melhorias permanentes</b> aqui no menu.');
-  box.innerHTML='<div id="metaStats">'+head+'</div>'+META_UP.map((u,i)=>{
+  const _pts=availablePoints(),_mc=currentClass(),_w=classWeapon();
+  const cn=$('charName');if(cn)cn.textContent=_mc.glyph+' '+_mc.name;
+  const cm=$('charMeta');
+  if(cm)cm.innerHTML='⭐ Nível <b>'+META.level+'</b> · '+_w.glyph+' '+_w.name+'<br>'
+    +'💎 <b>'+META.cells+'</b> células'
+    +(META.best?' · recorde sala <b>'+META.best+'/'+BIOMES.length+'</b>':'')
+    +(META.wins?' · 🏆 <b>'+META.wins+'</b> fuga(s)':'')
+    +(_pts>0?' · <b>'+_pts+' ponto'+(_pts>1?'s':'')+' de passiva</b>':'');
+  box.innerHTML='<div class="metaLabel">MELHORIAS PERMANENTES</div><div class="metaGrid">'+META_UP.map((u,i)=>{
     const lv=META[u.key],maxed=lv>=u.max,c=u.cost();
-    return '<button class="metaBtn" data-meta="'+i+'"'+((maxed||META.cells<c)?' disabled':'')+'>'+u.glyph+' '+u.name+' nv '+lv+'/'+u.max+' · '+u.desc+(maxed?' · MÁX':' · <span class="cost">💎 '+c+'</span>')+'</button>';
-  }).join('');
+    return '<button class="metaBtn" data-meta="'+i+'"'+((maxed||META.cells<c)?' disabled':'')+'><span class="mName">'+u.glyph+' '+u.name+' <span class="nv">nv '+lv+'/'+u.max+'</span></span><span class="mSub">'+u.desc+(maxed?' · MÁX':' · <span class="cost">💎 '+c+'</span>')+'</span></button>';
+  }).join('')+'</div>';
   updateTreeBtn();
   box.querySelectorAll('[data-meta]').forEach(b=>{b.onclick=()=>{
     const u=META_UP[+b.dataset.meta],c=u.cost();
     if(META[u.key]>=u.max||META.cells<c)return;
     META.cells-=c;META[u.key]++;saveMeta();audio();SFX.buy();renderMeta();
-    P=newPlayer(WEAPONS[selWeapon]);
+    P=newPlayer(classWeapon());
   }});
 }
 /* ================= CLASSES (estilo Path of Exile) =================
@@ -724,11 +808,13 @@ function renderMeta(){
    1) embuta as folhas de sprite em SPRITES com o prefixo da classe
       (ex.: 'cacadora/idle', 'cacadora/run', ... mesmas ações da Warrior);
    2) preencha `sprite:{prefix:'cacadora',frames:[['idle',6],['run',8],...]}`
-      (nome da ação + nº de quadros) e troque `playable:false` por true.
+      (nome da ação + nº de quadros) e troque `playable:false` por true;
+   3) preencha `weapon:'sword'|'daggers'|'axe'` — a arma é da classe,
+      não tem seleção de arma no menu (igual ao Path of Exile).
    O resto (seleção, save, ponto de partida, build própria) já funciona. */
 var CLASSES=[
  {id:'guerreira',name:'Guerreira',glyph:'⚔',color:'#ff6a55',arch:'Força',
-  attrs:{for:22,des:10,int:10},branch:'brut',playable:true,
+  attrs:{for:22,des:10,int:10},branch:'brut',playable:true,weapon:'sword',
   desc:'A ruiva de espada que já encara a prisão de frente. Começa no ramo da Brutalidade: dano e vida desde o primeiro ponto.',
   sprite:{prefix:'warrior',frames:[['idle',6],['run',8],['jump',5],['fall',3],['attack1',8],['attack2',4],['dashatk',10],['dash',7],['slide',5],['hit',4],['death',11]]}},
  {id:'cacadora',name:'Caçadora',glyph:'🎯',color:'#ffc44d',arch:'Destreza',
@@ -753,6 +839,8 @@ var CLASSES=[
 CLASSES.forEach(function(c){c.startNode=c.branch?'cls_'+c.id:'start'});
 function classById(id){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i].id===id)return CLASSES[i];return null}
 function currentClass(){var c=classById(META.cls);return (c&&c.playable)?c:CLASSES[0]}
+function weaponById(id){for(var i=0;i<WEAPONS.length;i++)if(WEAPONS[i].id===id)return WEAPONS[i];return null}
+function classWeapon(){return weaponById(currentClass().weapon)||WEAPONS[0]} // arma da classe atual
 function classRootId(){return currentClass().startNode}
 function classBranch(cls){
   if(!cls.branch||typeof TREE_BRANCHES==='undefined')return null;
@@ -1140,7 +1228,7 @@ function treeCanvasEl(){return $('treeCanvas')}
 function updateTreeBtn(){
   var pts=availablePoints();
   var b=$('treeBtn');
-  if(b){b.textContent='🌌 Árvore de Passivas'+(pts>0?' · '+pts+' ponto'+(pts>1?'s':''):'');
+  if(b){b.textContent='🌌 Passivas'+(pts>0?' · '+pts+' ponto'+(pts>1?'s':''):'');
     b.classList.toggle('hasPts',pts>0);}
   var eb=$('endTreeBtn');
   if(eb)eb.textContent='🌌 Passivas'+(pts>0?' · '+pts+' ponto'+(pts>1?'s':''):'');
@@ -1318,7 +1406,7 @@ function closeTree(){
   cancelAnimationFrame(treeAnim);
   renderMeta();updateTreeBtn();
   if(state==='menu'&&typeof P!=='undefined'&&P){
-    P=newPlayer(WEAPONS[selWeapon]);P.x=430;P.y=484;enemies=[];}
+    P=newPlayer(classWeapon());P.x=430;P.y=484;enemies=[];}
 }
 function treeLoop(now){
   if(!treeOpen)return;
@@ -1392,7 +1480,7 @@ function drawTree(now){
   g.beginPath();g.arc(0,0,104,0,Math.PI*2);g.stroke();
   g.save();g.rotate(reduced?0:now/26000);
   g.fillStyle='rgba(255,233,176,.5)';
-  g.font='15px Rajdhani,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  g.font='12px Rajdhani,sans-serif';g.textAlign='center';g.textBaseline='middle';
   for(var ri=0;ri<12;ri++){var ra2=ri*Math.PI/6;
     g.fillText('✦',Math.cos(ra2)*95,Math.sin(ra2)*95);}
   g.restore();
@@ -1407,8 +1495,8 @@ function drawTree(now){
     g.beginPath();g.moveTo(0,0);g.lineTo(kp[0],kp[1]);g.stroke();
     if(z>.26){
       var lp=polar(1125,br.angle);
-      g.font='900 31px Cinzel,serif';g.textAlign='center';g.textBaseline='middle';
-      g.globalAlpha=.5;g.fillStyle=br.color;
+      g.font='900 21px Cinzel,serif';g.textAlign='center';g.textBaseline='middle';
+      g.globalAlpha=.42;g.fillStyle=br.color;
       g.fillText(br.name.toUpperCase(),lp[0],lp[1]);
       g.globalAlpha=1;
     }
@@ -1512,10 +1600,10 @@ function drawTree(now){
       g.fillText(n.glyph||'✦',n.x,n.y+1);
       g.globalAlpha=1;
       if(z>=.3){ // nome da classe sob o ponto de partida
-        g.font='900 '+Math.round(13.5/z)+'px Cinzel,serif';
+        g.font='900 '+Math.round(11/z)+'px Cinzel,serif';
         g.textAlign='center';g.textBaseline='top';
-        var sly=n.y+n.r+8/z;
-        g.lineWidth=4.5/z;g.strokeStyle='rgba(0,0,0,.88)';
+        var sly=n.y+n.r+6/z;
+        g.lineWidth=3.5/z;g.strokeStyle='rgba(0,0,0,.88)';
         g.strokeText(n.name.toUpperCase(),n.x,sly);
         g.fillStyle=isRootNode?'#ffe9b0':(dimOther?'rgba(190,180,160,.55)':col);
         g.fillText(n.name.toUpperCase(),n.x,sly);
@@ -1528,7 +1616,7 @@ function drawTree(now){
     }else if(z>=.42){
       // ícone do efeito dentro do ponto pequeno (leitura rápida)
       var fk=Object.keys(n.fx)[0];
-      g.font='12.5px Rajdhani,sans-serif';
+      g.font='11px Rajdhani,sans-serif';
       g.textAlign='center';g.textBaseline='middle';
       g.globalAlpha=alloc?1:avail?.95:.55;
       g.fillText(FX_GLYPH[fk]||'·',n.x,n.y+.5);
@@ -1544,10 +1632,10 @@ function drawTree(now){
       g.setLineDash([]);
     }
     if((n.kind==='notable'||n.kind==='keystone')&&z>=.5){
-      g.font='700 '+Math.round(11.5/z)+'px Rajdhani,sans-serif';
+      g.font='700 '+Math.round(10/z)+'px Rajdhani,sans-serif';
       g.textAlign='center';g.textBaseline='top';
       var ly=n.y+n.r+(n.kind==='keystone'?16:9)/z;
-      g.lineWidth=4/z;g.strokeStyle='rgba(0,0,0,.85)';
+      g.lineWidth=3.2/z;g.strokeStyle='rgba(0,0,0,.85)';
       g.strokeText(n.name,n.x,ly);
       g.fillStyle=alloc?'#ffe9b0':avail?col:'rgba(200,190,170,.82)';
       g.fillText(n.name,n.x,ly);
@@ -1651,7 +1739,7 @@ function drawTree(now){
 })();
 
 /* ================= STATE ================= */
-let selWeapon=clamp(META.weapon|0,0,WEAPONS.length-1),roomIdx=0,runTime=0,kills=0,shake=0,hitstop=0,slowmo=1,toastT=0,clearShown=false,endTimer=0;
+let roomIdx=0,runTime=0,kills=0,shake=0,hitstop=0,slowmo=1,toastT=0,clearShown=false,endTimer=0;
 let platforms=[],enemies=[],parts=[],projs=[],pickups=[],floaters=[],waves=[],decors=[],corpses=[],hazards=[],chest=null,door=null,roomW=2400,boss=null,npc=null,roomT=0,dialogT=0,partCap=460,lowFx=false;
 const cam={x:0,y:0};
 let P=null;
@@ -3188,7 +3276,7 @@ function updateHUD(){
 function startRun(){
   tryLandscape(); // gesto do usuário: tenta tela cheia + horizontal, sem esperar
   audio();startMusic();loadSamples();SFX.confirmSnd();
-  P=newPlayer(WEAPONS[selWeapon]);roomIdx=0;runTime=0;kills=0;slowmo=1;endTimer=0;shake=0;hitstop=0;parts=[];floaters=[];
+  P=newPlayer(classWeapon());roomIdx=0;runTime=0;kills=0;slowmo=1;endTimer=0;shake=0;hitstop=0;parts=[];floaters=[];
   treeOpen=false;show('treeOv',false);
   show('menuOv',false);show('endOv',false);show('pauseOv',false);show('upgradeOv',false);show('classOv',false);
   $('hud').classList.add('on');$('touch').classList.add('on');
@@ -3235,7 +3323,7 @@ function togglePause(){
 function toMenu(){
   state='menu';treeOpen=false;show('treeOv',false);show('endOv',false);show('pauseOv',false);show('classOv',false);
   $('hud').classList.remove('on');$('touch').classList.remove('on');show('menuOv',true);renderMeta();
-  P=newPlayer(WEAPONS[selWeapon]);roomIdx=0;genRoom(0);
+  P=newPlayer(classWeapon());roomIdx=0;genRoom(0);
 }
 /* ---- seleção de classe ---- */
 const CLASS_ART={guerreira:'a',cacadora:'a',feiticeira:'a',templario:'o',sombria:'a',alquimista:'o',errante:'a'};
@@ -3275,7 +3363,9 @@ function renderClassScreen(){
   nm.textContent=cls.glyph+' '+cls.name+' · '+cls.arch;
   nm.style.color=cls.color;
   $('classDetailDesc').textContent=cls.desc+(cls.playable?'':' Personagem ainda em branco — aguardando o asset pra entrar na prisão.');
-  $('classDetailFx').innerHTML='<b style="color:#ffe9b0">Bônus iniciais</b> (FOR '+cls.attrs.for+' · DES '+cls.attrs.des+' · INT '+cls.attrs.int+'):'+
+  var _cw=weaponById(cls.weapon);
+  $('classDetailFx').innerHTML=(_cw?'<div><b style="color:#ffe9b0">Arma da classe:</b> '+_cw.glyph+' '+_cw.name+' · '+_cw.stats.replace(/<br>/g,' · ')+'</div>':'')
+    +'<b style="color:#ffe9b0">Bônus iniciais</b> (FOR '+cls.attrs.for+' · DES '+cls.attrs.des+' · INT '+cls.attrs.int+'):'+
     fxLinesHtml(classFx(cls))+
     '<div style="margin-top:4px;color:#9fc6bf">'+classStartText(cls)+' · build de passivas própria</div>';
   const btn=$('classConfirm');
@@ -3304,16 +3394,13 @@ function chooseClass(cls){
     applyClassSprite(cls);
   }
   saveMeta();updateClassBtn();renderMeta();updateTreeBtn();
-  P=newPlayer(WEAPONS[selWeapon]);P.x=430;P.y=484;enemies=[];genRoom(0);
+  P=newPlayer(classWeapon());P.x=430;P.y=484;enemies=[];genRoom(0);
 }
 function updateClassBtn(){
   const cls=currentClass();
   const b=$('classBtn');
   if(b)b.textContent=cls.glyph+' Classe · '+cls.name;
-  const sub=$('menuSub');
-  if(sub)sub.textContent='Você é '+(CLASS_ART[cls.id]||'a')+' '+cls.name.toLowerCase()+
-    ' pres'+((CLASS_ART[cls.id]||'a')==='a'?'a':'o')+
-    ' na Prisão Eterna. Atravesse as celas, colete células, monte sua build e derrube o Guardião — se cair, a prisão te traz de volta.';
+  const cn=$('charName');if(cn)cn.textContent=cls.glyph+' '+cls.name;
 }
 $('classBtn').onclick=()=>openClassScreen();
 $('classBack').onclick=()=>{audio();SFX.pick();closeClassScreen()};
@@ -3323,13 +3410,6 @@ $('classConfirm').onclick=()=>{
   audio();SFX.confirmSnd();buzz(18);
   chooseClass(cls);closeClassScreen();
 };
-// weapon cards
-WEAPONS.forEach((w,i)=>{
-  const b=document.createElement('button');b.className='card'+(i===selWeapon?' sel':'');
-  b.innerHTML='<div class="glyph">'+w.glyph+'</div><h3>'+w.name+'</h3><p>'+w.desc+'</p><div class="stats">'+w.stats+'</div>';
-  b.onclick=()=>{audio();selWeapon=i;META.weapon=i;saveMeta();[...$('weaponCards').children].forEach((c,j)=>c.classList.toggle('sel',j===i));P=newPlayer(w);genRoom(0);SFX.ui()};
-  $('weaponCards').appendChild(b);
-});
 $('rotateSkipBtn').onclick=()=>{audio();rotateDismissed=true;checkOrientation();
   if(autoPaused&&state==='pause'){autoPaused=false;state='play';show('pauseOv',false)}};
 $('rotateGoBtn').onclick=()=>{audio();if(landscapeTrying)return;
@@ -3351,7 +3431,7 @@ $('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'�
 document.addEventListener('pointerdown',()=>audio(),{once:true});
 // menu backdrop scene
 updateClassBtn();
-P=newPlayer(WEAPONS[selWeapon]);genRoom(0);renderMeta();P.x=430;P.y=484;cam.x=180;enemies=[];
+P=newPlayer(classWeapon());genRoom(0);renderMeta();P.x=430;P.y=484;cam.x=180;enemies=[];
 booted=true;checkOrientation();
 /* ================= LOOP ================= */
 let last=performance.now(),acc=0,frameMs=16;
@@ -3387,7 +3467,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v11';
+var APP_VER='prisao-eterna-v12';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
