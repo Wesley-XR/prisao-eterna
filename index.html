@@ -460,10 +460,8 @@ h1.title{font-size:34px}
 }
 
 /* ---------- Mapa do mundo (pergaminho de fantasia, v18) ---------- */
-.menuRow{grid-template-columns:1.25fr 1.15fr .8fr}
+.menuRow{grid-template-columns:1.2fr 1fr}
 .menuRow .ghostBtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:12px 6px;font-size:15px}
-#mapBtn{border-color:rgba(216,178,106,.75);color:#ffe9b0;background:linear-gradient(180deg,rgba(84,62,28,.88),rgba(42,31,15,.92))}
-#mapBtn:hover{border-color:#ffc44d}
 #pauseMapBtn{border-color:rgba(216,178,106,.7);color:#ffe9b0}
 #mapOv{z-index:25;background:radial-gradient(ellipse at 50% 40%,rgba(20,16,8,.72),rgba(3,5,8,.94) 85%);align-items:center;padding:10px;overflow:hidden}
 #mapOv .panel{width:min(1080px,100%);height:100%;max-height:calc(100dvh - 20px);display:flex;flex-direction:column;padding:0;text-align:left}
@@ -506,48 +504,41 @@ h1.title{font-size:34px}
   #mapDetail .mdSub{font-size:13px}
 }
 
-/* ---------- v19: minimapa DURANTE a partida + mapa do mundo caprichado ---------- */
+/* ---------- v20: minimapa quadradinho no cantinho direito ----------
+   Durante a partida, abaixo das moedas/objetivo (sem cobrir HUD nem
+   botões de toque). Tocar nele abre o mapa-múndi grande (e pausa). */
 #roomDots{display:none} /* a rota no minimapa substitui as barrinhas */
-#miniMap{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
-  width:min(402px,34vw);pointer-events:auto;text-align:left;color:#43301a;
+#miniMap{position:absolute;top:calc(102px + env(safe-area-inset-top,0px));
+  right:calc(12px + env(safe-area-inset-right,0px));
+  width:92px;height:92px;pointer-events:auto;color:#43301a;
   background:
     radial-gradient(ellipse at 18% 8%,rgba(255,246,210,.95),transparent 46%),
     radial-gradient(ellipse at 88% 96%,rgba(150,104,52,.38),transparent 52%),
     linear-gradient(180deg,rgba(240,220,170,.96),rgba(222,192,134,.95) 58%,rgba(205,170,108,.96));
-  border:2px solid #7a5a2e;border-radius:14px;padding:5px 10px 6px;
-  box-shadow:0 10px 28px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,244,200,.65),inset 0 0 22px rgba(101,67,33,.35);
+  border:2px solid #7a5a2e;border-radius:12px;padding:3px;
+  box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,244,200,.65),inset 0 0 18px rgba(101,67,33,.35);
   opacity:.97;transition:transform .1s,box-shadow .1s}
-#miniMap::before{content:"";position:absolute;inset:3px;border:1px solid rgba(122,90,46,.55);border-radius:10px;pointer-events:none}
-#miniMap:active{transform:translateX(-50%) scale(.975)}
+#miniMap::before{content:"";position:absolute;inset:3px;border:1px solid rgba(122,90,46,.55);border-radius:9px;pointer-events:none;z-index:1}
+#miniMap:active{transform:scale(.95)}
 #miniMap:focus-visible{outline:3px solid #ffc44d;outline-offset:2px}
-.miniTop{display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1}
-.miniTitle{font-family:"Grenze Gotisch",Georgia,serif;font-weight:900;letter-spacing:.14em;font-size:12.5px;color:#5d3f1e;white-space:nowrap}
-#miniCount{font-weight:900;font-size:12px;color:#fff;background:linear-gradient(180deg,#a05a24,#7a3f16);border:1px solid #5d2f0e;border-radius:999px;padding:2px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-#miniMapSvg{display:block;width:100%;height:46px;margin:1px 0 0}
-#miniInfo{display:block;font-size:12.5px;font-weight:800;line-height:1.15;color:#4a3419;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#miniInfo b{color:#8a2f1c}
+#miniMapSvg{display:block;width:100%;height:100%}
+#miniCount{position:absolute;left:5px;bottom:5px;z-index:2;font-weight:900;font-size:10.5px;line-height:1.25;color:#fff;background:linear-gradient(180deg,#a05a24,#7a3f16);border:1px solid #5d2f0e;border-radius:999px;padding:1px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.miniExpand{position:absolute;right:6px;bottom:2px;z-index:2;font-size:12px;font-weight:900;color:#5d3f1e;text-shadow:0 1px 0 rgba(255,244,200,.8);pointer-events:none}
 .miniPulse{transform-box:fill-box;transform-origin:center;animation:mapPulse 1.5s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.miniPulse{animation:none;opacity:.65}}
-#dialog{top:calc(104px + env(safe-area-inset-top,0px))}
-#toast{top:118px}
+/* combo e diálogo não invadem o cantinho do minimapa */
+#combo{right:116px;top:calc(106px + env(safe-area-inset-top,0px))}
+#dialog{width:min(540px,calc(100vw - 236px))}
+#toast{max-width:calc(100vw - 236px);white-space:normal;text-align:center}
 @media(orientation:landscape) and (max-height:540px){
-  #miniMap{width:min(348px,31vw);padding:4px 8px 5px;border-radius:12px}
-  .miniTitle{font-size:11px}#miniCount{font-size:11px;padding:1px 7px}
-  #miniMapSvg{height:36px}#miniInfo{font-size:11.5px}
-  #dialog{top:calc(92px + env(safe-area-inset-top,0px))}
-  #toast{top:104px}
-  #sceneCard{top:29%}
+  #miniMap{width:84px;height:84px;top:calc(96px + env(safe-area-inset-top,0px))}
+  #combo{right:108px;top:calc(100px + env(safe-area-inset-top,0px))}
 }
 @media(orientation:portrait){
-  #miniMap{left:12px;transform:none;top:calc(126px + env(safe-area-inset-top,0px));width:min(318px,76vw)}
-  #miniMap:active{transform:scale(.975)}
-  #dialog{top:calc(232px + env(safe-area-inset-top,0px))}
-  #toast{top:246px}
-}
-@media(max-width:560px) and (orientation:portrait){
-  #miniMap{top:calc(132px + env(safe-area-inset-top,0px));width:min(300px,78vw)}
-  #dialog{top:calc(238px + env(safe-area-inset-top,0px))}
-  #toast{top:252px}
+  #miniMap{width:84px;height:84px}
+  #dialog{width:min(540px,88vw);top:calc(198px + env(safe-area-inset-top,0px))}
+  #toast{top:calc(216px + env(safe-area-inset-top,0px));max-width:92vw}
+  #combo{right:16px;top:calc(198px + env(safe-area-inset-top,0px))}
 }
 /* mapa grande: moldura de pergaminho enrolado, mais presença */
 #mapOv{background:radial-gradient(ellipse at 50% 38%,rgba(43,32,16,.78),rgba(3,5,8,.96) 86%)}
@@ -593,17 +584,15 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <div id="roomDots"></div>
     <div id="objective">⚔ Limpe a sala</div>
   </div>
-  <button id="miniMap" aria-label="Mapa da fuga durante a partida. Toque para abrir o mapa do mundo">
-    <span class="miniTop"><span class="miniTitle">🗺 ROTA DA FUGA</span><span id="miniCount">1/15</span></span>
-    <svg id="miniMapSvg" viewBox="0 0 360 54" role="img" aria-label="Rota pelas salas, com chefes marcados"></svg>
-    <span id="miniInfo">⚑ Celas da Prisão</span>
+  <button id="miniMap" aria-label="Minimapa da fuga. Toque para abrir o mapa do mundo">
+    <svg id="miniMapSvg" viewBox="0 0 120 120" role="img" aria-label="Rota pelas salas, com chefes marcados"></svg>
+    <span id="miniCount">1/15</span><span class="miniExpand" aria-hidden="true">⤢</span>
   </button>
   <div id="fadeOv"></div><div id="sceneCard"><div id="sceneKicker">NOVO CENÁRIO</div><div class="scRule"></div><div id="sceneName"></div><div id="sceneSub"></div><div class="scRule"></div></div><div id="toast"></div>
   <div id="dialog"><div id="dialogWho"></div><div id="dialogLine"></div></div>
   <div id="combo"><b id="comboN">x0</b><span>COMBO</span></div>
   <div id="bossWrap"><div id="bossName">GUARDIÃO DA PRISÃO</div><div id="bossBarWrap"><div id="bossGhost"></div><div id="bossBar"></div></div></div>
   <div id="sysBtns">
-    <button class="sysBtn" id="mapHudBtn" aria-label="Mapa do mundo">🗺</button>
     <button class="sysBtn" id="pauseBtn" aria-label="Pausar" style="font-size:15px;letter-spacing:2px">▮▮</button>
     <button class="sysBtn" id="muteBtn" aria-label="Som"><span data-ricon="sound" data-color="#37e0b0"></span></button>
   </div>
@@ -648,12 +637,11 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <div class="menuRow">
       <button class="ghostBtn" id="classBtn" aria-label="Classe atual: Guerreira. Trocar de classe">⚔ Guerreira</button>
       <button class="ghostBtn" id="treeBtn">🌌 Passivas</button>
-      <button class="ghostBtn" id="mapBtn">🗺 Mapa</button>
     </div>
     <button class="ghostBtn" id="installBtn"><span data-ricon="install" data-color="#37e0b0"></span> Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Poção, escudo mágico, mapa do mundo, cortes elementares e Necromante próprios · v19</div>
+    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Poção, escudo mágico, mapa do mundo, cortes elementares e Necromante próprios · v20</div>
   </div>
 </div>
 
@@ -808,7 +796,7 @@ const isTouch=matchMedia('(pointer:coarse)').matches||((navigator.maxTouchPoints
 document.body.classList.toggle('noTouch',!isTouch);
 $('controlsHint').innerHTML=isTouch
  ?'<b>◀ ▶</b> mover · <b>⬆</b> pular · <b>⚔</b> atacar · <b>↻</b> esquiva · <b>🛡</b> segurar = defender (toque no tempo certo = parry)'
- :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular · <b>J</b> atacar · <b>K</b> esquiva · <b>L</b> habilidade · <b>I</b> defesa/parry · <b>F</b> frasco · <b>P</b> pausa · <b>M</b> mapa';
+ :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular · <b>J</b> atacar · <b>K</b> esquiva · <b>L</b> habilidade · <b>I</b> defesa/parry · <b>F</b> frasco · <b>P</b> pausa · <b>M</b> mapa na partida';
 /* ================= AUDIO ================= */
 /* Pacotes gratuitos do itch.io embutidos (seleção enxuta, arquivo único):
    sons Fantasy SFX - Free Sampler (AHTu20, uso comercial liberado) e
@@ -2124,7 +2112,7 @@ function spawnEnemy(type,x,idx,opts){
 const keys={},pressed={};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!keys[k])pressed[k]=true;keys[k]=true;
   if(mapOpen&&(k==='escape'||k==='m')){closeWorldMap();return}
-  if(k==='m'&&!treeOpen&&(state==='menu'||state==='play'||state==='pause')){openWorldMap(state);return}
+  if(k==='m'&&!treeOpen&&(state==='play'||state==='pause')){openWorldMap(state);return}
   if((k==='p'||k==='escape')&&(state==='play'||state==='pause'))togglePause();
   if(state==='menu'&&k==='enter'&&!treeOpen&&!mapOpen)startRun();
 });
@@ -4819,12 +4807,13 @@ function toMenu(){
   $('hud').classList.remove('on');$('touch').classList.remove('on');show('menuOv',true);renderMeta();
   P=newPlayer(classWeapon());roomIdx=0;genRoom(0);
 }
-/* ================= MAPA DO MUNDO (v18, visual v19) =================
+/* ================= MAPA DO MUNDO (v18, visual v19/v20) =================
    Pergaminho de fantasia desenhado em código (no espírito do pacote
    Fantasy Map Assets Lite que inspirou): ilha com a prisão murada de um
    lado, terras livres/floresta do outro, rota pontilhada pelas 15 salas,
    marcadores de chefe, onde a jogadora está na run e o recorde salvo.
-   Abre pelo menu, pela pausa, pelo botão do HUD ou com a tecla M.
+   Abre pelo minimapa quadradinho no canto direito durante a partida,
+   pela pausa ou com a tecla M na partida. Nada de mapa na tela inicial.
    No celular em pé o mapa gira pra vertical (rota de cima pra baixo). */
 const MAP_NODES=[
  {x:105,y:415,label:'Celas',side:1},{x:175,y:478,label:'Esgotos',side:1},
@@ -4866,60 +4855,49 @@ function renderMapDetail(){
     :'A jornada começa nas Celas — '+BIOMES.length+' salas até a liberdade';
 }
 
-/* Minimapa da run (v19): fica na tela DURANTE a partida, no topo, sem
-   cobrir os botões de toque. Mostra a rota inteira — sala atual com
+/* Minimapa da run (v20): quadradinho no cantinho direito, durante a
+   partida, sem cobrir HUD/botões. Rota resumida — sala atual com
    bandeira, concluídas em verde, próxima destacada e ☠ nos chefes.
-   Tocar nele abre o mapa do mundo (e pausa, como o botão do HUD). */
+   Tocar nele abre o mapa-múndi grande (e pausa a run). */
 function renderMiniMap(){
   const svg=$('miniMapSvg');if(!svg||typeof MAP_NODES==='undefined')return;
   const cur=clamp(roomIdx,0,BIOMES.length-1);
-  const X=n=>18+(n.x/1000)*324, Y=n=>9+((n.y-318)/172)*36;
+  const X=n=>12+(n.x/1000)*96, Y=n=>18+((n.y-320)/170)*84;
   const pts=MAP_NODES.map(n=>[X(n),Y(n)]);
   const line=arr=>arr.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
   let s='<defs><linearGradient id="miniSea" x1="0" y1="0" x2="1" y2="0">'+
     '<stop offset="0%" stop-color="#cbb98e"/><stop offset="68%" stop-color="#d8c493"/>'+
     '<stop offset="76%" stop-color="#a9bd7e"/><stop offset="100%" stop-color="#8fae6d"/></linearGradient></defs>';
-  s+='<rect x="2" y="2" width="356" height="50" rx="9" fill="url(#miniSea)" opacity=".82"/>';
+  s+='<rect x="2" y="2" width="116" height="116" rx="9" fill="url(#miniSea)" opacity=".82"/>';
   // muralha que separa prisão e terras livres + marquinhos de cenário
-  const wallX=18+(732/1000)*324;
-  s+='<line x1="'+wallX+'" y1="5" x2="'+wallX+'" y2="49" stroke="#7d6a4f" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="5 3"/>';
-  s+='<text x="30" y="16" font-size="11" aria-hidden="true">🏰</text>'+
-     '<text x="326" y="16" font-size="11" aria-hidden="true">🌲</text>';
+  const wallX=12+(732/1000)*96;
+  s+='<line x1="'+wallX+'" y1="6" x2="'+wallX+'" y2="104" stroke="#7d6a4f" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="4 3"/>';
+  s+='<text x="7" y="15" font-size="10" aria-hidden="true">🏰</text>'+
+     '<text x="103" y="15" font-size="10" aria-hidden="true">🌲</text>';
   // rota: fundo claro, pontilhado marrom, trecho feito em verde
-  s+='<polyline points="'+line(pts)+'" fill="none" stroke="rgba(250,238,200,.95)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>';
-  s+='<polyline points="'+line(pts)+'" fill="none" stroke="#7a4a21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 6.5"/>';
-  if(cur>0)s+='<polyline points="'+line(pts.slice(0,cur+1))+'" fill="none" stroke="#4e7d2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 6.5"/>';
+  s+='<polyline points="'+line(pts)+'" fill="none" stroke="rgba(250,238,200,.95)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>';
+  s+='<polyline points="'+line(pts)+'" fill="none" stroke="#7a4a21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 5.6"/>';
+  if(cur>0)s+='<polyline points="'+line(pts.slice(0,cur+1))+'" fill="none" stroke="#4e7d2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 5.6"/>';
   MAP_NODES.forEach((n,i)=>{
     const q=pts[i],boss=!!mapBossName(i),done=i<cur,now=i===cur,next=i===cur+1;
-    const r=now?7.4:boss?5.6:4.4;
-    if(now)s+='<circle class="miniPulse" cx="'+q[0]+'" cy="'+q[1]+'" r="10.5" fill="none" stroke="#c9541e" stroke-width="2.2"/>';
-    if(next)s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(r+3.4)+'" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-dasharray="3.4 2.6"/>';
-    s+='<circle cx="'+q[0]+'" cy="'+(q[1]+1.1)+'" r="'+r+'" fill="rgba(80,55,25,.35)"/>';
-    s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="'+(done?'#6f9a4e':now?'#e8a33d':boss?'#e3b18c':'#efe0b4')+'" stroke="#5d3f1e" stroke-width="'+(now?2.1:1.5)+'"/>';
-    if(boss)s+='<text x="'+q[0]+'" y="'+(q[1]+(now?3.4:2.8))+'" font-size="'+(now?9:7.6)+'" font-weight="900" text-anchor="middle" fill="#5d2418">☠</text>';
-    else if(done)s+='<text x="'+q[0]+'" y="'+(q[1]+2.7)+'" font-size="7.4" font-weight="900" text-anchor="middle" fill="#f4ffe8">✓</text>';
-    else s+='<text x="'+q[0]+'" y="'+(q[1]+2.5)+'" font-size="6.8" font-weight="900" text-anchor="middle" fill="#6b4c22" style="font-family:\'Alegreya Sans\',sans-serif">'+(i+1)+'</text>';
-    if(now)s+='<g><line x1="'+q[0]+'" y1="'+(q[1]-r+1)+'" x2="'+q[0]+'" y2="'+(q[1]-r-11)+'" stroke="#5d3f1e" stroke-width="2" stroke-linecap="round"/>'+
-      '<path d="M'+q[0]+' '+(q[1]-r-11)+' l12 3.6 l-12 4 Z" fill="#b03a2e" stroke="#6e2418" stroke-width=".9"/></g>';
+    const r=now?6.2:boss?4.8:3.5;
+    if(now)s+='<circle class="miniPulse" cx="'+q[0]+'" cy="'+q[1]+'" r="9" fill="none" stroke="#c9541e" stroke-width="2"/>';
+    if(next)s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(r+3)+'" fill="none" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="3 2.4"/>';
+    s+='<circle cx="'+q[0]+'" cy="'+(q[1]+1)+'" r="'+r+'" fill="rgba(80,55,25,.35)"/>';
+    s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="'+(done?'#6f9a4e':now?'#e8a33d':boss?'#e3b18c':'#efe0b4')+'" stroke="#5d3f1e" stroke-width="'+(now?1.9:1.3)+'"/>';
+    if(boss)s+='<text x="'+q[0]+'" y="'+(q[1]+(now?2.9:2.4))+'" font-size="'+(now?7.6:6.4)+'" font-weight="900" text-anchor="middle" fill="#5d2418">☠</text>';
+    else if(done)s+='<text x="'+q[0]+'" y="'+(q[1]+2.2)+'" font-size="6" font-weight="900" text-anchor="middle" fill="#f4ffe8">✓</text>';
+    if(now)s+='<g><line x1="'+q[0]+'" y1="'+(q[1]-r+1)+'" x2="'+q[0]+'" y2="'+(q[1]-r-9)+'" stroke="#5d3f1e" stroke-width="1.8" stroke-linecap="round"/>'+
+      '<path d="M'+q[0]+' '+(q[1]-r-9)+' l10 3 l-10 3.4 Z" fill="#b03a2e" stroke="#6e2418" stroke-width=".8"/></g>';
   });
   svg.innerHTML=s;
   $('miniCount').textContent=(cur+1)+'/'+BIOMES.length;
   const bossHere=mapBossName(cur);
   let nextBoss=-1;
   for(let i=cur;i<BIOMES.length;i++)if(mapBossName(i)){nextBoss=i;break}
-  const nextTxt=cur<BIOMES.length-1?'próx. '+MAP_NODES[cur+1].label:'última sala';
-  let info;
-  if(door&&door.open&&cur<BIOMES.length-1)
-    info='✓ <b>Sala limpa — porta aberta →</b> '+MAP_NODES[cur+1].label;
-  else if(bossHere)
-    info='⚑ '+MAP_NODES[cur].label+' · <b>☠ CHEFE NESTA SALA</b>';
-  else if(nextBoss>cur)
-    info='⚑ '+MAP_NODES[cur].label+' · '+nextTxt+' · ☠ em '+(nextBoss-cur)+' sala'+(nextBoss-cur>1?'s':'');
-  else
-    info='⚑ '+MAP_NODES[cur].label+' · '+nextTxt;
-  $('miniInfo').innerHTML=info;
-  $('miniMap').setAttribute('aria-label','Mapa da fuga: sala '+(cur+1)+' de '+BIOMES.length+', '+BIOMES[cur].name+
-    (bossHere?', chefe '+bossHere:'')+'. Toque para abrir o mapa do mundo');
+  $('miniMap').setAttribute('aria-label','Minimapa: sala '+(cur+1)+' de '+BIOMES.length+', '+BIOMES[cur].name+
+    (bossHere?', chefe '+bossHere:(nextBoss>cur?', chefe em '+(nextBoss-cur)+' sala'+(nextBoss-cur>1?'s':''):''))+
+    '. Toque para abrir o mapa do mundo');
 }
 
 function renderWorldMap(){
@@ -5185,9 +5163,7 @@ function closeWorldMap(){
   if(mapFrom==='play'&&state==='pause')state='play';
   audio();SFX.pick();
 }
-$('mapBtn').onclick=()=>openWorldMap('menu');
 $('pauseMapBtn').onclick=()=>openWorldMap('pause');
-$('mapHudBtn').onclick=()=>openWorldMap(state==='pause'?'pause':'play');
 $('miniMap').onclick=()=>openWorldMap(state==='pause'?'pause':'play');
 $('mapClose').onclick=closeWorldMap;
 $('worldMap').addEventListener('click',e=>{
@@ -5350,7 +5326,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v19';
+var APP_VER='prisao-eterna-v20';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
