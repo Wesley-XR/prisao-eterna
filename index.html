@@ -505,6 +505,62 @@ h1.title{font-size:34px}
   #mapLegend{display:none}
   #mapDetail .mdSub{font-size:13px}
 }
+
+/* ---------- v19: minimapa DURANTE a partida + mapa do mundo caprichado ---------- */
+#roomDots{display:none} /* a rota no minimapa substitui as barrinhas */
+#miniMap{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  width:min(402px,34vw);pointer-events:auto;text-align:left;color:#43301a;
+  background:
+    radial-gradient(ellipse at 18% 8%,rgba(255,246,210,.95),transparent 46%),
+    radial-gradient(ellipse at 88% 96%,rgba(150,104,52,.38),transparent 52%),
+    linear-gradient(180deg,rgba(240,220,170,.96),rgba(222,192,134,.95) 58%,rgba(205,170,108,.96));
+  border:2px solid #7a5a2e;border-radius:14px;padding:5px 10px 6px;
+  box-shadow:0 10px 28px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,244,200,.65),inset 0 0 22px rgba(101,67,33,.35);
+  opacity:.97;transition:transform .1s,box-shadow .1s}
+#miniMap::before{content:"";position:absolute;inset:3px;border:1px solid rgba(122,90,46,.55);border-radius:10px;pointer-events:none}
+#miniMap:active{transform:translateX(-50%) scale(.975)}
+#miniMap:focus-visible{outline:3px solid #ffc44d;outline-offset:2px}
+.miniTop{display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1}
+.miniTitle{font-family:"Grenze Gotisch",Georgia,serif;font-weight:900;letter-spacing:.14em;font-size:12.5px;color:#5d3f1e;white-space:nowrap}
+#miniCount{font-weight:900;font-size:12px;color:#fff;background:linear-gradient(180deg,#a05a24,#7a3f16);border:1px solid #5d2f0e;border-radius:999px;padding:2px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#miniMapSvg{display:block;width:100%;height:46px;margin:1px 0 0}
+#miniInfo{display:block;font-size:12.5px;font-weight:800;line-height:1.15;color:#4a3419;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniInfo b{color:#8a2f1c}
+.miniPulse{transform-box:fill-box;transform-origin:center;animation:mapPulse 1.5s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.miniPulse{animation:none;opacity:.65}}
+#dialog{top:calc(104px + env(safe-area-inset-top,0px))}
+#toast{top:118px}
+@media(orientation:landscape) and (max-height:540px){
+  #miniMap{width:min(348px,31vw);padding:4px 8px 5px;border-radius:12px}
+  .miniTitle{font-size:11px}#miniCount{font-size:11px;padding:1px 7px}
+  #miniMapSvg{height:36px}#miniInfo{font-size:11.5px}
+  #dialog{top:calc(92px + env(safe-area-inset-top,0px))}
+  #toast{top:104px}
+  #sceneCard{top:29%}
+}
+@media(orientation:portrait){
+  #miniMap{left:12px;transform:none;top:calc(126px + env(safe-area-inset-top,0px));width:min(318px,76vw)}
+  #miniMap:active{transform:scale(.975)}
+  #dialog{top:calc(232px + env(safe-area-inset-top,0px))}
+  #toast{top:246px}
+}
+@media(max-width:560px) and (orientation:portrait){
+  #miniMap{top:calc(132px + env(safe-area-inset-top,0px));width:min(300px,78vw)}
+  #dialog{top:calc(238px + env(safe-area-inset-top,0px))}
+  #toast{top:252px}
+}
+/* mapa grande: moldura de pergaminho enrolado, mais presença */
+#mapOv{background:radial-gradient(ellipse at 50% 38%,rgba(43,32,16,.78),rgba(3,5,8,.96) 86%)}
+#mapWrap{border:4px solid #5d421f;border-radius:16px;
+  background:
+    radial-gradient(ellipse at 16% 10%,rgba(255,246,210,.9),transparent 44%),
+    radial-gradient(ellipse at 88% 92%,rgba(120,80,38,.5),transparent 50%),
+    linear-gradient(180deg,#e8d5a8,#d9bf8a 60%,#b8945e);
+  box-shadow:0 28px 80px rgba(0,0,0,.72),inset 0 0 0 2px rgba(255,240,196,.55),inset 0 0 84px rgba(101,67,33,.6)}
+#mapWrap::before{inset:7px;border:2px solid rgba(110,82,40,.72);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,244,200,.5)}
+#mapDetail{background:linear-gradient(180deg,rgba(24,20,12,.94),rgba(9,14,18,.94));border-color:rgba(232,190,110,.65)}
+#mapWrap{flex:0 1 auto;aspect-ratio:25/14;width:min(100%,calc((100dvh - 112px)*1.7857));margin:auto}
+@media(orientation:portrait){#mapWrap{aspect-ratio:14/25;width:min(100%,calc((100dvh - 158px)*.56))}}
 </style>
 </head>
 <body>
@@ -537,6 +593,11 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <div id="roomDots"></div>
     <div id="objective">⚔ Limpe a sala</div>
   </div>
+  <button id="miniMap" aria-label="Mapa da fuga durante a partida. Toque para abrir o mapa do mundo">
+    <span class="miniTop"><span class="miniTitle">🗺 ROTA DA FUGA</span><span id="miniCount">1/15</span></span>
+    <svg id="miniMapSvg" viewBox="0 0 360 54" role="img" aria-label="Rota pelas salas, com chefes marcados"></svg>
+    <span id="miniInfo">⚑ Celas da Prisão</span>
+  </button>
   <div id="fadeOv"></div><div id="sceneCard"><div id="sceneKicker">NOVO CENÁRIO</div><div class="scRule"></div><div id="sceneName"></div><div id="sceneSub"></div><div class="scRule"></div></div><div id="toast"></div>
   <div id="dialog"><div id="dialogWho"></div><div id="dialogLine"></div></div>
   <div id="combo"><b id="comboN">x0</b><span>COMBO</span></div>
@@ -592,7 +653,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <button class="ghostBtn" id="installBtn"><span data-ricon="install" data-color="#37e0b0"></span> Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Poção, escudo mágico, mapa do mundo, cortes elementares e Necromante próprios · v18</div>
+    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Poção, escudo mágico, mapa do mundo, cortes elementares e Necromante próprios · v19</div>
   </div>
 </div>
 
@@ -2030,6 +2091,7 @@ function genRoom(idx){
   $('roomName').textContent=BIOMES[idx].name;
   $('roomDots').innerHTML=BIOMES.map((_,i)=>'<i class="'+(i<idx?'done':i===idx?'now':'')+'"></i>').join('');
   $('objective').textContent=STORY[idx].obj;
+  renderMiniMap();
   $('bossWrap').classList.toggle('on',bossRoom||miniRoom);
   $('bossName').textContent=guardianRoom?'GUARDIÃO DA PRISÃO':miniRoom?MINIS[miniKind].name:'';
   updateAmbience();
@@ -4683,6 +4745,7 @@ function show(id,on){$(id).classList.toggle('on',!!on)}
 function fmtTime(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function updateHUD(){
   if(!P)return;
+  if(updateHUD._door!==(door&&door.open)){updateHUD._door=door&&door.open;renderMiniMap()}
   const pct=clamp(P.hp/P.maxHp*100,0,100),rallyPct=clamp((P.hp+P.rally)/P.maxHp*100,0,100);
   $('hpBar').style.width=pct+'%';$('hpGhost').style.width=rallyPct+'%';
   $('hpBar').style.background=pct<28?'linear-gradient(180deg,#ff9a7a,#d63a2a)':'linear-gradient(180deg,#7dffb0,#1fae5f)';
@@ -4756,7 +4819,7 @@ function toMenu(){
   $('hud').classList.remove('on');$('touch').classList.remove('on');show('menuOv',true);renderMeta();
   P=newPlayer(classWeapon());roomIdx=0;genRoom(0);
 }
-/* ================= MAPA DO MUNDO (v18) =================
+/* ================= MAPA DO MUNDO (v18, visual v19) =================
    Pergaminho de fantasia desenhado em código (no espírito do pacote
    Fantasy Map Assets Lite que inspirou): ilha com a prisão murada de um
    lado, terras livres/floresta do outro, rota pontilhada pelas 15 salas,
@@ -4802,6 +4865,63 @@ function renderMapDetail(){
     :best>0?'★ Recorde: sala '+best+'/'+BIOMES.length+' · '+BIOMES[best-1].name
     :'A jornada começa nas Celas — '+BIOMES.length+' salas até a liberdade';
 }
+
+/* Minimapa da run (v19): fica na tela DURANTE a partida, no topo, sem
+   cobrir os botões de toque. Mostra a rota inteira — sala atual com
+   bandeira, concluídas em verde, próxima destacada e ☠ nos chefes.
+   Tocar nele abre o mapa do mundo (e pausa, como o botão do HUD). */
+function renderMiniMap(){
+  const svg=$('miniMapSvg');if(!svg||typeof MAP_NODES==='undefined')return;
+  const cur=clamp(roomIdx,0,BIOMES.length-1);
+  const X=n=>18+(n.x/1000)*324, Y=n=>9+((n.y-318)/172)*36;
+  const pts=MAP_NODES.map(n=>[X(n),Y(n)]);
+  const line=arr=>arr.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  let s='<defs><linearGradient id="miniSea" x1="0" y1="0" x2="1" y2="0">'+
+    '<stop offset="0%" stop-color="#cbb98e"/><stop offset="68%" stop-color="#d8c493"/>'+
+    '<stop offset="76%" stop-color="#a9bd7e"/><stop offset="100%" stop-color="#8fae6d"/></linearGradient></defs>';
+  s+='<rect x="2" y="2" width="356" height="50" rx="9" fill="url(#miniSea)" opacity=".82"/>';
+  // muralha que separa prisão e terras livres + marquinhos de cenário
+  const wallX=18+(732/1000)*324;
+  s+='<line x1="'+wallX+'" y1="5" x2="'+wallX+'" y2="49" stroke="#7d6a4f" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="5 3"/>';
+  s+='<text x="30" y="16" font-size="11" aria-hidden="true">🏰</text>'+
+     '<text x="326" y="16" font-size="11" aria-hidden="true">🌲</text>';
+  // rota: fundo claro, pontilhado marrom, trecho feito em verde
+  s+='<polyline points="'+line(pts)+'" fill="none" stroke="rgba(250,238,200,.95)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  s+='<polyline points="'+line(pts)+'" fill="none" stroke="#7a4a21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 6.5"/>';
+  if(cur>0)s+='<polyline points="'+line(pts.slice(0,cur+1))+'" fill="none" stroke="#4e7d2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 6.5"/>';
+  MAP_NODES.forEach((n,i)=>{
+    const q=pts[i],boss=!!mapBossName(i),done=i<cur,now=i===cur,next=i===cur+1;
+    const r=now?7.4:boss?5.6:4.4;
+    if(now)s+='<circle class="miniPulse" cx="'+q[0]+'" cy="'+q[1]+'" r="10.5" fill="none" stroke="#c9541e" stroke-width="2.2"/>';
+    if(next)s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(r+3.4)+'" fill="none" stroke="#b8860b" stroke-width="1.8" stroke-dasharray="3.4 2.6"/>';
+    s+='<circle cx="'+q[0]+'" cy="'+(q[1]+1.1)+'" r="'+r+'" fill="rgba(80,55,25,.35)"/>';
+    s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="'+(done?'#6f9a4e':now?'#e8a33d':boss?'#e3b18c':'#efe0b4')+'" stroke="#5d3f1e" stroke-width="'+(now?2.1:1.5)+'"/>';
+    if(boss)s+='<text x="'+q[0]+'" y="'+(q[1]+(now?3.4:2.8))+'" font-size="'+(now?9:7.6)+'" font-weight="900" text-anchor="middle" fill="#5d2418">☠</text>';
+    else if(done)s+='<text x="'+q[0]+'" y="'+(q[1]+2.7)+'" font-size="7.4" font-weight="900" text-anchor="middle" fill="#f4ffe8">✓</text>';
+    else s+='<text x="'+q[0]+'" y="'+(q[1]+2.5)+'" font-size="6.8" font-weight="900" text-anchor="middle" fill="#6b4c22" style="font-family:\'Alegreya Sans\',sans-serif">'+(i+1)+'</text>';
+    if(now)s+='<g><line x1="'+q[0]+'" y1="'+(q[1]-r+1)+'" x2="'+q[0]+'" y2="'+(q[1]-r-11)+'" stroke="#5d3f1e" stroke-width="2" stroke-linecap="round"/>'+
+      '<path d="M'+q[0]+' '+(q[1]-r-11)+' l12 3.6 l-12 4 Z" fill="#b03a2e" stroke="#6e2418" stroke-width=".9"/></g>';
+  });
+  svg.innerHTML=s;
+  $('miniCount').textContent=(cur+1)+'/'+BIOMES.length;
+  const bossHere=mapBossName(cur);
+  let nextBoss=-1;
+  for(let i=cur;i<BIOMES.length;i++)if(mapBossName(i)){nextBoss=i;break}
+  const nextTxt=cur<BIOMES.length-1?'próx. '+MAP_NODES[cur+1].label:'última sala';
+  let info;
+  if(door&&door.open&&cur<BIOMES.length-1)
+    info='✓ <b>Sala limpa — porta aberta →</b> '+MAP_NODES[cur+1].label;
+  else if(bossHere)
+    info='⚑ '+MAP_NODES[cur].label+' · <b>☠ CHEFE NESTA SALA</b>';
+  else if(nextBoss>cur)
+    info='⚑ '+MAP_NODES[cur].label+' · '+nextTxt+' · ☠ em '+(nextBoss-cur)+' sala'+(nextBoss-cur>1?'s':'');
+  else
+    info='⚑ '+MAP_NODES[cur].label+' · '+nextTxt;
+  $('miniInfo').innerHTML=info;
+  $('miniMap').setAttribute('aria-label','Mapa da fuga: sala '+(cur+1)+' de '+BIOMES.length+', '+BIOMES[cur].name+
+    (bossHere?', chefe '+bossHere:'')+'. Toque para abrir o mapa do mundo');
+}
+
 function renderWorldMap(){
   const svg=$('worldMap');if(!svg)return;
   mapPortrait=innerHeight>innerWidth;
@@ -4826,8 +4946,18 @@ function renderWorldMap(){
     '<stop offset="0%" stop-color="#ecd9ac"/><stop offset="62%" stop-color="#dec48f"/>'+
     '<stop offset="100%" stop-color="#c2a068"/></radialGradient>'+
     '<linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1">'+
-    '<stop offset="0%" stop-color="#e6d09c"/><stop offset="100%" stop-color="#d3b578"/></linearGradient></defs>';
-  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="url(#mapParch)"/>';
+    '<stop offset="0%" stop-color="#ecd7a4"/><stop offset="55%" stop-color="#dec48f"/><stop offset="100%" stop-color="#c9a96c"/></linearGradient>'+
+    '<radialGradient id="mapSea" cx="50%" cy="42%" r="78%">'+
+    '<stop offset="0%" stop-color="#b7c4a2"/><stop offset="58%" stop-color="#93ad8d"/>'+
+    '<stop offset="100%" stop-color="#6f8f78"/></radialGradient>'+
+    '<radialGradient id="mapVig" cx="50%" cy="46%" r="72%">'+
+    '<stop offset="62%" stop-color="rgba(101,67,33,0)"/><stop offset="100%" stop-color="rgba(101,67,33,.42)"/></radialGradient>'+
+    '<radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">'+
+    '<stop offset="0%" stop-color="rgba(255,190,90,.75)"/><stop offset="100%" stop-color="rgba(255,190,90,0)"/></radialGradient></defs>';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="url(#mapSea)"/>';
+  // manchas e fibras do pergaminho sobre o mar
+  for(let i=0;i<26;i++){const sx=rng()*W,sy=rng()*H;
+    s+='<ellipse cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" rx="'+(18+rng()*54).toFixed(0)+'" ry="'+(8+rng()*24).toFixed(0)+'" fill="rgba(242,224,182,'+(0.05+rng()*0.09).toFixed(2)+')"/>';}
   // grade cartográfica
   s+='<g stroke="rgba(101,67,33,.15)" stroke-width="1">';
   for(let gx=100;gx<W;gx+=100)s+='<line x1="'+gx+'" y1="14" x2="'+gx+'" y2="'+(H-14)+'"/>';
@@ -4842,7 +4972,11 @@ function renderWorldMap(){
   // ilha
   const coast=[[55,300],[80,190],[170,120],[300,95],[430,80],[560,95],[680,80],[800,105],[905,90],[960,170],[945,300],[965,420],[900,505],[760,525],[610,510],[470,530],[320,515],[180,530],[85,480],[45,390]];
   const coastPts=coast.map(q=>T(q[0],q[1]));
-  s+='<path d="'+smooth(coastPts.concat([coastPts[0],coastPts[1]]))+' Z" fill="url(#mapLand)" stroke="#8a6a3b" stroke-width="3"/>';
+  const coastD=smooth(coastPts.concat([coastPts[0],coastPts[1]]))+' Z';
+  s+='<path d="'+coastD+'" fill="none" stroke="rgba(226,238,205,.55)" stroke-width="17"/>';
+  s+='<path d="'+coastD+'" fill="none" stroke="rgba(190,214,178,.5)" stroke-width="9"/>';
+  s+='<path d="'+coastD+'" fill="url(#mapLand)" stroke="#7a5a2e" stroke-width="3.4"/>';
+  s+='<path d="'+coastD+'" fill="none" stroke="rgba(255,244,200,.65)" stroke-width="1.2"/>';
   // terras livres (floresta) em verde
   const forest=[[725,110],[820,90],[930,120],[960,240],[940,400],[900,500],[790,520],[730,450],[745,330],[720,220]];
   const forestPts=forest.map(q=>T(q[0],q[1]));
@@ -4850,6 +4984,23 @@ function renderWorldMap(){
   // neve da cripta
   const snow=T(312,438);
   s+='<ellipse cx="'+snow[0]+'" cy="'+snow[1]+'" rx="'+(mapPortrait?58:96)+'" ry="'+(mapPortrait?92:56)+'" fill="rgba(238,246,244,.55)"/>';
+  // território da prisão: terra mais escura e vigiada, até a muralha
+  const prisonLand=[[70,300],[92,196],[178,128],[306,102],[436,88],[562,102],[682,88],[728,104],[728,500],[612,502],[472,522],[322,508],[184,522],[96,474],[58,388]];
+  const prisonPts=prisonLand.map(q=>T(q[0],q[1]));
+  s+='<path d="'+smooth(prisonPts.concat([prisonPts[0],prisonPts[1]]))+' Z" fill="rgba(94,88,96,.20)"/>';
+  // rios descendo das montanhas + lago nas terras livres
+  const river=pts=>'<path d="'+smooth(pts.map(q=>T(q[0],q[1])))+'" fill="none" stroke="rgba(96,150,150,.75)" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="'+smooth(pts.map(q=>T(q[0],q[1])))+'" fill="none" stroke="rgba(210,238,228,.8)" stroke-width="1.8" stroke-linecap="round"/>';
+  s+=river([[300,196],[282,268],[306,338],[272,420],[238,506]]);
+  s+=river([[858,214],[838,292],[866,372],[846,452],[868,514]]);
+  {const c=T(884,282);
+   s+='<ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="'+(mapPortrait?30:52)+'" ry="'+(mapPortrait?50:30)+'" fill="rgba(120,180,178,.72)" stroke="rgba(74,110,102,.65)" stroke-width="2"/>'+
+      '<path d="M'+(c[0]-22)+' '+c[1]+' q7 -7 14 0 q7 7 14 0" fill="none" stroke="rgba(240,250,244,.85)" stroke-width="2" stroke-linecap="round"/>';}
+  // brilhos de bioma: lava da forja, ácido dos jardins, tempestade da torre
+  [[452,452,74],[500,368,58],[602,330,66],[688,470,60]].forEach(q=>{const c=T(q[0],q[1]);
+    s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+q[2]+'" fill="url(#mapGlow)" opacity=".5"/>';});
+  [[486,392],[516,404],[470,408]].forEach(q=>{const c=T(q[0],q[1]);
+    s+='<ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="17" ry="8" fill="rgba(150,210,70,.55)" stroke="rgba(90,140,40,.6)" stroke-width="1.4"/>';});
   // montanhas ao norte + perto da torre
   const mtn=(x,y,sz)=>{const c=T(x,y);
     return '<path d="M'+(c[0]-sz)+' '+c[1]+' L'+c[0]+' '+(c[1]-sz*1.25)+' L'+(c[0]+sz)+' '+c[1]+' Z" fill="#9a8663" stroke="#5d4a2e" stroke-width="1.6"/>'+
@@ -4873,6 +5024,38 @@ function renderWorldMap(){
     if(nearNode(x,y,42))continue;s+=pine(x,y,15+rng()*12,'#7d9a8c');}
   for(let i=0;i<12;i++){const x=120+rng()*560,y=210+rng()*70;
     if(nearNode(x,y,42))continue;s+=pine(x,y,13+rng()*10,'#5d7a52');}
+  // colinas, tufos de grama, pedras e flores espalhados pela ilha
+  for(let i=0;i<42;i++){const x=110+rng()*800,y=196+rng()*300;
+    if(nearNode(x,y,40))continue;const c=T(x,y),sz=7+rng()*9;
+    s+='<path d="M'+(c[0]-sz)+' '+c[1]+' q'+sz+' '+(-sz*.85)+' '+(sz*2)+' 0" fill="none" stroke="rgba(122,96,58,.5)" stroke-width="1.8" stroke-linecap="round"/>';}
+  for(let i=0;i<70;i++){const x=96+rng()*830,y=150+rng()*360;
+    if(nearNode(x,y,34))continue;const c=T(x,y);
+    s+='<path d="M'+c[0]+' '+c[1]+' l-3 -8 M'+c[0]+' '+c[1]+' v-9 M'+c[0]+' '+c[1]+' l3 -8" stroke="rgba(96,130,62,.65)" stroke-width="1.6" stroke-linecap="round"/>';}
+  for(let i=0;i<26;i++){const x=110+rng()*800,y=180+rng()*320;
+    if(nearNode(x,y,36))continue;const c=T(x,y),sz=4+rng()*6;
+    s+='<path d="M'+(c[0]-sz)+' '+c[1]+' l'+(sz*.7)+' '+(-sz*.9)+' l'+(sz*.9)+' '+(sz*.3)+' l'+(sz*.5)+' '+(sz*.6)+' Z" fill="#a5936f" stroke="rgba(93,74,46,.65)" stroke-width="1.1"/>';}
+  for(let i=0;i<30;i++){const x=740+rng()*200,y=140+rng()*350;
+    if(nearNode(x,y,36))continue;const c=T(x,y);
+    s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="2.6" fill="'+(rng()<.5?'#e8e4f2':'#f2c94d')+'" opacity=".9"/>';}
+  // nuvens com sombra, pássaros, navio e serpente do mar (coordenadas da tela)
+  const cloud=(cx,cy,sc)=>'<g opacity=".92"><ellipse cx="'+(cx+7*sc)+'" cy="'+(cy+9*sc)+'" rx="'+(34*sc)+'" ry="'+(11*sc)+'" fill="rgba(80,90,70,.20)"/>'+
+    '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(32*sc)+'" ry="'+(12*sc)+'" fill="rgba(252,248,232,.88)"/>'+
+    '<ellipse cx="'+(cx-18*sc)+'" cy="'+(cy+3*sc)+'" rx="'+(20*sc)+'" ry="'+(9*sc)+'" fill="rgba(252,248,232,.82)"/>'+
+    '<ellipse cx="'+(cx+19*sc)+'" cy="'+(cy+2*sc)+'" rx="'+(21*sc)+'" ry="'+(9.5*sc)+'" fill="rgba(252,248,232,.82)"/></g>';
+  s+=mapPortrait?cloud(112,64,1)+cloud(452,936,.9):cloud(300,52,1.05)+cloud(742,44,.9)+cloud(120,522,.85);
+  [[mapPortrait?470:884,mapPortrait?150:118],[mapPortrait?96:150,mapPortrait?852:96]].forEach(q=>{
+    s+='<path d="M'+(q[0]-13)+' '+q[1]+' q6.5 -8 13 0 q6.5 -8 13 0" fill="none" stroke="rgba(67,48,26,.75)" stroke-width="2.4" stroke-linecap="round"/>';});
+  {const sx=mapPortrait?472:922,sy=mapPortrait?58:52;
+   s+='<g transform="translate('+sx+' '+sy+')"><path d="M-24 12 h48 l-8 11 h-32 Z" fill="#6e4a26" stroke="#43301a" stroke-width="1.8"/>'+
+     '<line x1="0" y1="12" x2="0" y2="-30" stroke="#43301a" stroke-width="2.6"/>'+
+     '<path d="M2 -29 q22 9 0 25 Z" fill="#f4ead2" stroke="#8a6a3b" stroke-width="1.6"/>'+
+     '<path d="M-2 -24 q-16 7 0 19 Z" fill="#e8d9b4" stroke="#8a6a3b" stroke-width="1.4"/>'+
+     '<path d="M0 -30 l15 4 l-15 5 Z" fill="#b03a2e"/></g>';}
+  {const sx=mapPortrait?54:66,sy=mapPortrait?884:252;
+   s+='<g transform="translate('+sx+' '+sy+')" fill="none" stroke="#4a6e52" stroke-width="4.4" stroke-linecap="round">'+
+     '<path d="M-22 16 q11 -22 22 0 q11 20 22 -2"/><circle cx="28" cy="-8" r="6.5" fill="#5d8a62" stroke="none"/>'+
+     '<path d="M24 -14 l7 -8 M30 -13 l9 -5" stroke-width="2.6"/></g>'+
+     '<circle cx="'+(sx+30)+'" cy="'+(sy-9)+'" r="1.8" fill="#24301e"/>';}
   // fortaleza das celas
   {const c=T(105,415);
    s+='<g stroke="#4a3a26" stroke-width="1.8">'+
@@ -4920,9 +5103,10 @@ function renderWorldMap(){
      ?'<text class="mapLbl" x="'+mid[0]+'" y="'+(mid[1]-14)+'" font-size="16" text-anchor="middle">Muralha</text>'
      :'<text class="mapLbl" x="'+(mid[0]-14)+'" y="'+mid[1]+'" font-size="16" text-anchor="middle" transform="rotate(-90 '+(mid[0]-14)+' '+mid[1]+')">Muralha da Prisão</text>';}
   // nomes das regiões + mar
-  {const a=mapPortrait?[150,382]:T(368,196),b=mapPortrait?[168,812]:T(862,196),sea=T(500,44);
-   s+='<text class="mapRegion" x="'+a[0]+'" y="'+a[1]+'" font-size="'+(mapPortrait?21:29)+'" text-anchor="middle">PRISÃO ETERNA</text>'+
-      '<text class="mapRegion" x="'+b[0]+'" y="'+b[1]+'" font-size="'+(mapPortrait?20:23)+'" text-anchor="middle" style="fill:rgba(58,92,46,.8)">TERRAS LIVRES</text>'+
+  {const a=mapPortrait?[58,352]:T(368,196),b=mapPortrait?[58,798]:T(862,196),sea=T(500,44);
+   const rot=q=>mapPortrait?' transform="rotate(-90 '+q[0]+' '+q[1]+')"':'';
+   s+='<text class="mapRegion" x="'+a[0]+'" y="'+a[1]+'" font-size="'+(mapPortrait?20:29)+'" text-anchor="middle"'+rot(a)+'>PRISÃO ETERNA</text>'+
+      '<text class="mapRegion" x="'+b[0]+'" y="'+b[1]+'" font-size="'+(mapPortrait?19:23)+'" text-anchor="middle" style="fill:rgba(46,80,38,.85)"'+rot(b)+'>TERRAS LIVRES</text>'+
       (mapPortrait?'':'<text class="mapSeaLbl" x="'+sea[0]+'" y="'+sea[1]+'" font-size="16" text-anchor="middle">~ mar do esquecimento ~</text>');}
   // rosa dos ventos
   {const cx=mapPortrait?56:76,cy=76;
@@ -4942,6 +5126,14 @@ function renderWorldMap(){
   // X do tesouro/liberdade na clareira
   {const c=T(970,358);
    s+='<g stroke="#b03a2e" stroke-width="5" stroke-linecap="round"><path d="M'+(c[0]-11)+' '+(c[1]-11)+' L'+(c[0]+11)+' '+(c[1]+11)+' M'+(c[0]+11)+' '+(c[1]-11)+' L'+(c[0]-11)+' '+(c[1]+11)+'"/></g>';}
+  // vinheta do pergaminho + moldura ornamentada nos cantos
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="url(#mapVig)" pointer-events="none"/>';
+  s+='<rect x="13" y="13" width="'+(W-26)+'" height="'+(H-26)+'" fill="none" stroke="rgba(110,82,40,.75)" stroke-width="2.2"/>';
+  s+='<rect x="19" y="19" width="'+(W-38)+'" height="'+(H-38)+'" fill="none" stroke="rgba(110,82,40,.42)" stroke-width="1.1"/>';
+  [[13,13,1,1],[W-13,13,-1,1],[13,H-13,1,-1],[W-13,H-13,-1,-1]].forEach(q=>{
+    s+='<g transform="translate('+q[0]+' '+q[1]+') scale('+q[2]+' '+q[3]+')" fill="none" stroke="#7a5a2e" stroke-width="2.4">'+
+      '<path d="M0 34 V10 Q0 0 10 0 H34"/><circle cx="15" cy="15" r="4.6" fill="#b8945e" stroke="none"/>'+
+      '<path d="M4 44 q14 -4 18 -18 M44 4 q-4 14 -18 18" stroke-width="1.7"/></g>';});
   // marcadores das salas
   MAP_NODES.forEach((n,i)=>{
     const c=nodePts[i],st=mapNodeStatus(i,pr),boss=!!mapBossName(i);
@@ -4952,18 +5144,25 @@ function renderWorldMap(){
       '<title>'+BIOMES[i].name+'</title>';
     if(st==='current')s+='<circle class="mapPulse" cx="'+c[0]+'" cy="'+c[1]+'" r="'+(r+6)+'" fill="none" stroke="#c9541e" stroke-width="3"/>';
     if(i===mapSel)s+='<circle class="nodeSel" cx="'+c[0]+'" cy="'+c[1]+'" r="'+(r+6.5)+'" fill="none" stroke="#7a4a21" stroke-width="2.4" stroke-dasharray="5 4"/>';
+    if(pr.inRun&&i===pr.current+1)s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(r+5)+'" fill="none" stroke="#b8860b" stroke-width="2.2" stroke-dasharray="5 4" opacity=".9"/>';
+    s+='<ellipse cx="'+c[0]+'" cy="'+(c[1]+r*.82)+'" rx="'+(r*.92)+'" ry="'+(r*.34)+'" fill="rgba(80,55,25,.32)"/>';
     s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" fill="'+fill+'" fill-opacity="'+op+'" stroke="#5d3f1e" stroke-width="2.6"/>';
+    s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(r-3.4)+'" fill="none" stroke="rgba(93,63,30,.5)" stroke-width="1.3"/>';
+    s+='<path d="M'+(c[0]-r*.55)+' '+(c[1]-r*.62)+' a'+(r*.82)+' '+(r*.82)+' 0 0 1 '+(r*.8)+' '+(-r*.28)+'" fill="none" stroke="rgba(255,250,230,.75)" stroke-width="2.4" stroke-linecap="round"/>';
     s+='<text x="'+c[0]+'" y="'+(c[1]+(boss?6:5.5))+'" font-size="'+(boss?17:15)+'" font-weight="900" text-anchor="middle" fill="'+(st==='done'?'#f4ffe8':'#43301a')+'" style="font-family:\'Alegreya Sans\',sans-serif">'+(boss?'☠':(i+1))+'</text>';
     if(boss&&st==='done')s+='<circle cx="'+(c[0]+r*.78)+'" cy="'+(c[1]-r*.78)+'" r="8.5" fill="#5d8a3c" stroke="#f2e0b6" stroke-width="1.8"/><text x="'+(c[0]+r*.78)+'" y="'+(c[1]-r*.78+4)+'" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">✓</text>';
     if(st==='record')s+='<text x="'+(c[0]+r*.85)+'" y="'+(c[1]-r*.7)+'" font-size="17" text-anchor="middle" fill="#c9541e" style="paint-order:stroke;stroke:rgba(242,224,182,.95);stroke-width:3px">★</text>';
     if(st==='current'||st==='start'){
       s+='<g><line x1="'+c[0]+'" y1="'+(c[1]-r+2)+'" x2="'+c[0]+'" y2="'+(c[1]-r-26)+'" stroke="#5d3f1e" stroke-width="3" stroke-linecap="round"/>'+
         '<path d="M'+c[0]+' '+(c[1]-r-26)+' l24 7 l-24 8 Z" fill="#b03a2e" stroke="#6e2418" stroke-width="1.4"/></g>';}
+    const lblW=n.label.length*(mapPortrait?11.4:10.2)+18;
     if(mapPortrait){
-      s+='<text class="mapLbl" x="'+(c[0]-r-9)+'" y="'+(c[1]+6)+'" font-size="20" text-anchor="end" opacity="'+op+'">'+n.label+'</text>';
+      s+='<rect x="'+(c[0]-r-13-lblW)+'" y="'+(c[1]-14)+'" width="'+lblW+'" height="27" rx="7" fill="rgba(244,230,192,.82)" stroke="rgba(122,90,46,.55)" stroke-width="1.2" opacity="'+op+'"/>';
+      s+='<text class="mapLbl" x="'+(c[0]-r-22)+'" y="'+(c[1]+6)+'" font-size="20" text-anchor="end" opacity="'+op+'">'+n.label+'</text>';
     }else{
-      const ly=c[1]+(n.side<0?-(r+12):(r+24));
-      s+='<text class="mapLbl" x="'+(c[0]+(n.dx||0))+'" y="'+ly+'" font-size="18" text-anchor="middle" opacity="'+op+'">'+n.label+'</text>';
+      const ly=c[1]+(n.side<0?-(r+12):(r+24)),lx=c[0]+(n.dx||0);
+      s+='<rect x="'+(lx-lblW/2)+'" y="'+(ly-19)+'" width="'+lblW+'" height="26" rx="7" fill="rgba(244,230,192,.82)" stroke="rgba(122,90,46,.55)" stroke-width="1.2" opacity="'+op+'"/>';
+      s+='<text class="mapLbl" x="'+lx+'" y="'+ly+'" font-size="18" text-anchor="middle" opacity="'+op+'">'+n.label+'</text>';
     }
     s+='</g>';
   });
@@ -4989,6 +5188,7 @@ function closeWorldMap(){
 $('mapBtn').onclick=()=>openWorldMap('menu');
 $('pauseMapBtn').onclick=()=>openWorldMap('pause');
 $('mapHudBtn').onclick=()=>openWorldMap(state==='pause'?'pause':'play');
+$('miniMap').onclick=()=>openWorldMap(state==='pause'?'pause':'play');
 $('mapClose').onclick=closeWorldMap;
 $('worldMap').addEventListener('click',e=>{
   const g=e.target.closest?e.target.closest('.mapNode'):null;
@@ -5150,7 +5350,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v18';
+var APP_VER='prisao-eterna-v19';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
