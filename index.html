@@ -641,7 +641,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <button class="ghostBtn" id="installBtn"><span data-ricon="install" data-color="#37e0b0"></span> Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Templário <b>Knight</b> por <a href="https://xzany.itch.io/free-knight-2d-pixel-art" target="_blank" rel="noopener">Mattz Art</a> · Poção, escudo mágico, mapa do mundo, cortes elementares e Necromante próprios · v21</div>
+    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Templário <b>Knight</b> por <a href="https://xzany.itch.io/free-knight-2d-pixel-art" target="_blank" rel="noopener">Mattz Art</a> · Poção, escudo mágico, mapa do mundo, cortes elementares próprios · v22</div>
   </div>
 </div>
 
@@ -981,7 +981,7 @@ function drawTreeIcon(g,name,x,y,size,color){
 
 /* ================= DATA ================= */
 /* Armas: cada classe tem a sua (campo `weapon` em CLASSES), igual ao Path
-   of Exile — sem seleção de arma no menu. Adagas/machado ficam guardados
+   of Exile — sem seleção de arma no menu. Adagas/foice/machado ficam guardados
    pras classes que ainda vão chegar. */
 const WEAPONS=[
  {id:'sword',glyph:'⚔',icon:'sword',name:'Espada da Guerreira',desc:'Equilibrada e confiável. Combo de 3 golpes, o último empurra longe.',dmg:16,rate:.34,range:74,speed:1,crit:.08,stats:'Dano 16 · Alcance médio ·<br>Crítico 8% · Combo x3'},
@@ -1089,8 +1089,8 @@ function renderMeta(){
    Cada classe tem atributos (Força/Destreza/Inteligência), bônus iniciais
    derivados deles e um ponto de partida próprio na árvore de passivas
    (o ramo indicado em `branch`; branch:null = centro da árvore).
-   Jogáveis: Guerreira (Warrior do Clembod), Necromante (desenho próprio)
-   e Templário (Knight do Mattz Art). As outras estão EM BRANCO por
+   Jogáveis: Guerreira (Warrior do Clembod) e Templário (Knight do
+   Mattz Art). As outras estão EM BRANCO por
    enquanto — sem personagem, só o espaço reservado (silhueta + "em
    breve") — esperando os assets de cada uma.
    PRA ADICIONAR O PERSONAGEM DE UMA CLASSE DEPOIS:
@@ -1116,10 +1116,9 @@ var CLASSES=[
   attrs:{for:16,des:10,int:16},branch:'sobrev',playable:true,weapon:'oathblade',element:'lightning',
   desc:'Cavaleiro de capa vermelha e escudo azul. Fé e aço: a defesa segurada quase não deixa dano passar e o parry devolve vida. Começa no ramo da Sobrevivência.',
   sprite:{prefix:'templario',frames:[['idle',14],['run',8],['jump',6],['fall',3],['attack1',8],['attack2',9],['attack3',11],['dashatk',11],['dash',8],['slide',1],['block',3],['hit',7],['death',15]]}},
- {id:'sombria',name:'Necromante',glyph:'💀',icon:'skull',color:'#9be15d',arch:'Destreza · Inteligência',
-  attrs:{for:10,des:16,int:16},branch:'sombra',playable:true,weapon:'scythe',element:'soul',
-  desc:'A encapuzada de chamas verdes colhe as almas da prisão. Começa no ramo da Sombra: esquiva, parry, veneno e colheita de almas a cada morte.',
-  sprite:{prefix:'necro',frames:[['idle',6],['run',8],['jump',5],['fall',3],['attack1',8],['attack2',4],['dashatk',10],['dash',7],['slide',5],['hit',4],['death',11]]}},
+ {id:'sombria',name:'Sombria',glyph:'💀',icon:'skull',color:'#9be15d',arch:'Destreza · Inteligência',
+  attrs:{for:10,des:16,int:16},branch:'sombra',playable:false,sprite:null,element:'soul',
+  desc:'Destreza e inteligência nas trevas. Começa no ramo da Sombra, perto de esquiva, parry e veneno.'},
  {id:'alquimista',name:'Alquimista',glyph:'💎',icon:'flask',color:'#37e0d8',arch:'Inteligência · Destreza',
   attrs:{for:12,des:14,int:16},branch:'celulas',playable:false,sprite:null,element:'water',
   desc:'Transforma célula em poder. Começa no ramo das Células: coleta, frascos e XP.'},
@@ -1382,13 +1381,23 @@ function migratePassiveSave(){
     META.passives=Array.isArray(META.builds[META.cls])?META.builds[META.cls]:[];
     META.clsV=11;
   }
-  if(!classById(META.cls)||!classById(META.cls).playable)META.cls='guerreira';
+  var _curCls=classById(META.cls),_clsFallback=false;
+  if(!_curCls||!_curCls.playable){
+    /* Classe removida ou em branco (ex.: a Necromante saiu na v22 e a
+       Sombria voltou pra "em breve"): guarda a build dela e volta pra
+       Guerreira com a build dela — nível, pontos e árvore não se perdem. */
+    if(_curCls&&META.passives.length)
+      META.builds[_curCls.id]=cleanBuildList(META.passives,_curCls.startNode);
+    META.cls='guerreira';_clsFallback=true;
+    META.passives=Array.isArray(META.builds.guerreira)?META.builds.guerreira:[];
+  }
   META.passives=cleanBuildList(META.passives,classRootId());
   META.builds[META.cls]=META.passives;
   if(typeof META.pts!=='number'||!(META.pts>=0)){
     // primeira vez na árvore: 3 pontos + bônus pelo que já jogou
     META.pts=3+Math.min(7,META.best|0)+Math.min(6,(META.wins|0)*2);}
   META.pts=Math.max(Math.floor(META.pts),META.passives.length);
+  if(_clsFallback)saveMeta(); // grava a volta pra Guerreira na hora
 }
 migratePassiveSave();
 function allocatedSet(){var s={};s[classRootId()]=1;
@@ -2029,7 +2038,7 @@ const cam={x:0,y:0};
 let P=null;
 function newPlayer(w){const T=passiveTotals();
   const _cls=currentClass(),_cfx=classFx(_cls);
-  Object.keys(_cfx).forEach(k=>{T[k]=(T[k]||0)+_cfx[k]});if(_cls.id==='sombria')T.poison+=3;const maxHp=Math.round((120+META.hp*12+T.hpFlat)*(1+T.hpPct));const flaskMax=2+META.flask+T.flaskCharges;return{x:120,y:420,w:30,h:56,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,jumps:0,hp:maxHp,maxHp:maxHp,rally:0,rallyT:0,weapon:w,dmgMul:(1+META.dmg*.06)*(1+T.dmg),rateMul:Math.max(.5,1-T.atkSpeed),speedMul:Math.max(.6,1+T.speed),crit:Math.min(.85,w.crit+T.critChance),critDmg:1.9+T.critDmg,nonCritMul:1+T.nonCrit,armor:clamp(T.armor,0,.65),vamp:T.vamp,poison:T.poison,magnet:130*(1+T.magnet),attr:{brut:1,tat:1,sob:1},clsId:_cls.id,clsGlyph:_cls.glyph,clsIcon:_cls.icon,clsColor:_cls.color,element:_cls.element||'wind',skillElement:_cls.element||'fire',flask:flaskMax,flaskMax:flaskMax,flaskHeal:.45+T.flaskHeal,flaskSkill:T.flaskSkill,skillCd:0,skillCdMax:5*Math.max(.3,1-T.skillCdRed),skillMul:1+T.skillDmg,skillRad:110*(1+T.skillRad),skillHpCost:T.skillHpCost,rollT:0,rollCd:0,rollCdMax:.9*Math.max(.22,1-T.rollCdRed),dashing:false,rollDur:.34,slideT:0,slideDur:.5,atkT:0,atkCd:0,atkBuf:0,rollBuf:0,combo:0,comboT:0,comboCount:0,comboWindow:0,iframes:0,iframesDur:.75,hurtT:0,animT:0,dead:false,hitSet:new Set(),cells:0,gold:0,atkDur:.3,atkCombo:1,squash:0,squashV:0,leanCur:0,landT:0,parryT:0,blocking:false,parryWin:.3+T.parryWindow,counterT:0,counterMul:1.6+T.counter,momentumT:0,momentumMul:1.6+T.momentum,momSwing:false,dodge:clamp(T.dodge,0,.6),regen:T.regen,thorns:T.thorns,cellMul:1+T.cellGain,goldMul:1+T.goldGain,xpMul:1+T.xpGain,foodBonus:T.foodHeal}}
+  Object.keys(_cfx).forEach(k=>{T[k]=(T[k]||0)+_cfx[k]});const maxHp=Math.round((120+META.hp*12+T.hpFlat)*(1+T.hpPct));const flaskMax=2+META.flask+T.flaskCharges;return{x:120,y:420,w:30,h:56,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,jumps:0,hp:maxHp,maxHp:maxHp,rally:0,rallyT:0,weapon:w,dmgMul:(1+META.dmg*.06)*(1+T.dmg),rateMul:Math.max(.5,1-T.atkSpeed),speedMul:Math.max(.6,1+T.speed),crit:Math.min(.85,w.crit+T.critChance),critDmg:1.9+T.critDmg,nonCritMul:1+T.nonCrit,armor:clamp(T.armor,0,.65),vamp:T.vamp,poison:T.poison,magnet:130*(1+T.magnet),attr:{brut:1,tat:1,sob:1},clsId:_cls.id,clsGlyph:_cls.glyph,clsIcon:_cls.icon,clsColor:_cls.color,element:_cls.element||'wind',skillElement:_cls.element||'fire',flask:flaskMax,flaskMax:flaskMax,flaskHeal:.45+T.flaskHeal,flaskSkill:T.flaskSkill,skillCd:0,skillCdMax:5*Math.max(.3,1-T.skillCdRed),skillMul:1+T.skillDmg,skillRad:110*(1+T.skillRad),skillHpCost:T.skillHpCost,rollT:0,rollCd:0,rollCdMax:.9*Math.max(.22,1-T.rollCdRed),dashing:false,rollDur:.34,slideT:0,slideDur:.5,atkT:0,atkCd:0,atkBuf:0,rollBuf:0,combo:0,comboT:0,comboCount:0,comboWindow:0,iframes:0,iframesDur:.75,hurtT:0,animT:0,dead:false,hitSet:new Set(),cells:0,gold:0,atkDur:.3,atkCombo:1,squash:0,squashV:0,leanCur:0,landT:0,parryT:0,blocking:false,parryWin:.3+T.parryWindow,counterT:0,counterMul:1.6+T.counter,momentumT:0,momentumMul:1.6+T.momentum,momSwing:false,dodge:clamp(T.dodge,0,.6),regen:T.regen,thorns:T.thorns,cellMul:1+T.cellGain,goldMul:1+T.goldGain,xpMul:1+T.xpGain,foodBonus:T.foodHeal}}
 const GRAV=2100;
 function toast(txt,sec){const t=$('toast');t.textContent=txt;t.classList.add('on');toastT=sec||2.2}
 /* Mini-chefes: cada um com sprite base, cor e padrões próprios (miniAI) */
@@ -2287,7 +2296,7 @@ function drawElementSlash(v){
 }
 function attackElement(heavy){
   if(P.counterT>0||P.momSwing)return 'ultimate';
-  if(heavy&&P.poison>0&&P.clsId!=='sombria')return 'poison';
+  if(heavy&&P.poison>0)return 'poison';
   if(P.clsId==='guerreira')return heavy?'ultimate':'wind';
   return P.element||'wind';
 }
@@ -2330,10 +2339,6 @@ function killEnemy(e){e.dead=true;kills++;corpses.push({type:e.type,x:e.x+e.w/2,
     burst(e.x+e.w/2,e.y+e.h/2,50,'rgba('+MD.glow+',1)',360,.9,5);
     if(e.miniKind==='portador'){slowmo=.25;endTimer=1.9}}
   P.comboCount++;P.comboWindow=2.2;
-  if(P.clsId==='sombria'&&!P.dead){ // colheita de almas
-    P.hp=Math.min(P.maxHp,P.hp+2);
-    burst(e.x+e.w/2,e.y+e.h/2,10,'#b6ff4d',150,.55,3.4,-220);
-    floater(e.x+e.w/2,e.y-26,'💀 +2','#b6ff4d',14);}
 }
 function endSlide(){if(P.slideT>0){P.slideT=0;P.momentumT=.55;if(P.h<56){P.y-=56-P.h;P.h=56}}}
 function parrySuccess(dir){
@@ -4221,8 +4226,6 @@ function drawDoorOutdoor(B){ // arco de galhos: a trilha continua
    Combo de 2 golpes (8+4 quadros), dash-attack pro golpe de impulso,
    dash/slide na esquiva (sem rolamento no pack), pulo/queda/dano/morte.
    Licenca: uso pessoal e comercial, pode modificar, sem redistribuir.
-   Necromante: desenho próprio gerado em código (gerarNecromante),
-   inspirado no print do Prototype Character 14 da CraftPix.
    Templário: Knight (Mattz Art, itch.io, pack grátis v1.2) — armadura,
    capa vermelha e escudo azul, repacotado de 112x96 p/ 96x56 (pés em
    36,54). Combo de 3 golpes de verdade + bloqueio com o escudo dele.
@@ -4257,145 +4260,6 @@ function applyClassSprite(cls){
   var prevSrc=SPRITES[cls.sprite.prefix+'/idlePrev']||SPRITES[cls.sprite.prefix+'/idle'];
   if(kp&&prevSrc)kp.style.backgroundImage='url('+prevSrc+')';
 }
-/* ---- Necromante (classe Sombria): personagem desenhada em código ----
-   Inspirada no print do Prototype Character 14 (CraftPix) que o Juan
-   mandou — figura pálida encapuzada com chamas verdes de alma nas mãos.
-   O download do pacote pede conta, então as folhas de sprite são
-   geradas aqui, no mesmo formato da Guerreira (quadros 96x56, pés em
-   36,54) e com todas as animações: idle, correr, pulo, queda, combo
-   de foice, golpe de impulso, dash, slide, dano e morte dissolvendo
-   em almas. */
-function necroFlame(g,x,y,s){
-  const layers=[['#57c93a',1],['#b6ff4d',.68],['#f2ffe0',.38]];
-  for(const L of layers){const k=s*L[1];g.fillStyle=L[0];g.beginPath();
-    g.moveTo(x,y-k*1.7);
-    g.quadraticCurveTo(x+k*.85,y-k*.5,x+k*.5,y+k*.35);
-    g.quadraticCurveTo(x+k*.25,y+k*.8,x,y+k*.8);
-    g.quadraticCurveTo(x-k*.25,y+k*.8,x-k*.5,y+k*.35);
-    g.quadraticCurveTo(x-k*.85,y-k*.5,x,y-k*1.7);
-    g.fill();}
-}
-function drawNecroFrame(g,ox,pose){
-  const bob=pose.bob||0,lean=pose.lean||0,crouch=pose.crouch||0;
-  const hipY=-16+bob+crouch,shY=-27+bob+crouch;
-  const sway=pose.sway||0;
-  g.save();g.translate(ox+36,54+(pose.sink||0));
-  g.globalAlpha=pose.alpha==null?1:pose.alpha;
-  g.lineJoin='round';
-  const limb=(x1,y1,x2,y2,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';
-    g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
-  if(pose.trail){ // rastro espectral do dash/impulso
-    g.save();g.globalAlpha*=.28;g.translate(-11,1);
-    g.fillStyle='#4a3a75';g.beginPath();
-    g.moveTo(-8+lean,shY);g.lineTo(9+lean,shY+1);g.lineTo(13,-1);
-    g.lineTo(-15,-1);g.closePath();g.fill();g.restore();}
-  // braço de trás + chama
-  const shBx=-4+lean*.7,shBy=shY+3;
-  const hBx=shBx+Math.cos(pose.armB)*12,hBy=shBy+Math.sin(pose.armB)*12;
-  limb(shBx,shBy,hBx,hBy,5,'#241c42');
-  g.fillStyle='#cfd4f2';g.beginPath();g.arc(hBx,hBy,2.5,0,7);g.fill();
-  necroFlame(g,hBx,hBy-3,(pose.flame||5)*.8);
-  // pernas e botas
-  limb(-1,hipY,pose.legB,-2,4.4,'#241c42');
-  limb(2,hipY,pose.legF,-2,4.4,'#2e2450');
-  g.fillStyle='#171126';
-  g.fillRect(pose.legB-2,-3.4,7,3.4);g.fillRect(pose.legF-2,-3.4,7,3.4);
-  // manto esfarrapado
-  const hemF=13+sway,hemB=-14-sway;
-  g.fillStyle='#2e2450';g.strokeStyle='#14102a';g.lineWidth=1.2;
-  g.beginPath();
-  g.moveTo(-7+lean*.5,shY);g.lineTo(8+lean,shY+1);g.lineTo(hemF,-1);
-  g.lineTo(hemF-6,-4.5);g.lineTo(hemF-11,-.5);g.lineTo(hemF-17,-5);
-  g.lineTo(hemB+6,-.5);g.lineTo(hemB+2,-4.5);g.lineTo(hemB,-1);
-  g.closePath();g.fill();g.stroke();
-  g.fillStyle='#4a3a75';g.beginPath(); // painel frontal claro
-  g.moveTo(1+lean,shY+1);g.lineTo(8+lean,shY+1);g.lineTo(hemF,-1);
-  g.lineTo(hemF-8,-1);g.closePath();g.fill();
-  g.strokeStyle='#b6ff4d';g.lineWidth=1.3;g.beginPath(); // filete verde
-  g.moveTo(8+lean,shY+2);g.lineTo(hemF-1,-2);g.stroke();
-  g.fillStyle='#1d1736';g.fillRect(-6+lean*.6,hipY-2,15,3.6); // cinto
-  g.fillStyle='#e8e4f5';g.beginPath();g.arc(3+lean*.7,hipY-.2,2.3,0,7);g.fill(); // caveirinha
-  g.fillStyle='#171126';g.fillRect(1.6+lean*.7,hipY-1.2,1.1,1.4);g.fillRect(4+lean*.7,hipY-1.2,1.1,1.4);
-  // capuz + máscara pálida
-  const hx=3+lean,hy=-32+bob+crouch;
-  g.fillStyle='#3a2d63';g.strokeStyle='#14102a';g.lineWidth=1.2;
-  g.beginPath();
-  g.moveTo(hx-9,hy+5);g.lineTo(hx-7,hy-6);g.lineTo(hx-1,hy-10);
-  g.lineTo(hx+6,hy-8);g.lineTo(hx+9,hy-2);g.lineTo(hx+7,hy+6);
-  g.lineTo(hx+1,hy+8);g.lineTo(hx-5,hy+7);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#e8e4f5';g.beginPath();g.ellipse(hx+2.5,hy,4.8,6.2,0,0,7);g.fill();
-  g.fillStyle='#57c93a';
-  g.beginPath();g.arc(hx+3.4,hy-1.2,1.25,0,7);g.fill();
-  g.beginPath();g.arc(hx+6.4,hy-1.2,1.05,0,7);g.fill();
-  g.fillStyle='#2e2450';g.fillRect(hx+3.4,hy+3.4,3.4,1.1);
-  // braço da frente, foice e chama
-  const shFx=6+lean,shFy=shY+3;
-  const hFx=shFx+Math.cos(pose.armF)*13,hFy=shFy+Math.sin(pose.armF)*13;
-  if(pose.scythe!=null){
-    const a=pose.scythe,dx=Math.cos(a),dy=Math.sin(a);
-    limb(hFx-dx*11,hFy-dy*11,hFx+dx*21,hFy+dy*21,2.6,'#3a2a1c');
-    const tx=hFx+dx*21,ty=hFy+dy*21;
-    g.strokeStyle='#dfffd0';g.lineWidth=3.2;g.lineCap='round';
-    g.beginPath();g.arc(tx-dy*3,ty+dx*3,11,a-1.9,a+.55);g.stroke();
-    g.strokeStyle='#b6ff4d';g.lineWidth=1.5;
-    g.beginPath();g.arc(tx-dy*3,ty+dx*3,12.6,a-1.85,a+.5);g.stroke();
-  }
-  limb(shFx,shFy,hFx,hFy,5.4,'#3a2d63');
-  g.fillStyle='#e8e4f5';g.beginPath();g.arc(hFx,hFy,2.7,0,7);g.fill();
-  necroFlame(g,hFx+2,hFy-4,pose.flame||5.5);
-  if(pose.orbs){ // almas subindo (morte)
-    for(let i=0;i<pose.orbs;i++){
-      const ox2=Math.sin(i*2.4)*13,oy2=-8-i*5-(pose.sink||0)*1.6;
-      necroFlame(g,ox2,oy2,3.6);}
-  }
-  g.restore();
-}
-function gerarNecromante(){
-  if(SPRITES['necro/idle'])return;
-  const P=(o)=>Object.assign({bob:0,lean:1,crouch:0,legF:5,legB:-5,
-    armF:.55,armB:2.55,scythe:-1.25,flame:5.5,sway:0},o||{});
-  const anims={
-    idle:{n:6,pose:f=>{const ph=f/6*Math.PI*2;
-      return P({bob:Math.sin(ph)*.9,armF:.55+Math.sin(ph)*.1,
-        armB:2.55-Math.sin(ph)*.1,flame:5.5+Math.sin(ph*2)*1.1,sway:Math.sin(ph)*.8});}},
-    run:{n:8,pose:f=>{const ph=f/8*Math.PI*2,s=Math.sin(ph);
-      return P({bob:-Math.abs(Math.cos(ph))*1.7,lean:4.5,legF:s*10.5,legB:-s*10.5,
-        armF:.45+s*.55,armB:2.7-s*.55,scythe:-1.05+s*.18,sway:s*2.2,flame:5});}},
-    jump:{n:5,pose:f=>P({bob:-2+f*.4,lean:2.5,legF:7.5,legB:-3.5,crouch:1,
-      armF:-.75+f*.12,armB:3.35,scythe:-1.7,sway:1.5})},
-    fall:{n:3,pose:f=>P({bob:-.5,lean:2,legF:6.5,legB:-7.5,
-      armF:-.25-f*.1,armB:3.05,scythe:-1.5,sway:3,flame:6.5})},
-    attack1:{n:8,pose:f=>{
-      const arm=[.5,-.9,-2.15,-1.2,.35,.95,.8,.55][f];
-      const lean=[1,-1.5,-2.5,1.5,5.5,6.5,4,2][f];
-      return P({lean:lean,legF:f<3?3:9,legB:-7,armF:arm,armB:2.8,
-        scythe:arm-.35,flame:f>=3&&f<=5?8:5.5,bob:f>=3&&f<=5?-.8:0});}},
-    attack2:{n:4,pose:f=>{
-      const arm=[1.25,.4,-1.1,-1.95][f];
-      return P({lean:[2,4,5.5,3][f],legF:9,legB:-6,armF:arm,armB:2.4,
-        scythe:arm-.3,flame:7.5});}},
-    dashatk:{n:10,pose:f=>P({lean:8.5,crouch:1.5,legF:11.5,legB:-11.5,
-      armF:-.08,armB:2.95,scythe:-.12,trail:true,flame:8,sway:3})},
-    dash:{n:7,pose:f=>P({lean:9,crouch:3,legF:-7,legB:-13,
-      armF:2.2,armB:2.9,scythe:null,trail:true,flame:7,sway:4})},
-    slide:{n:5,pose:f=>P({lean:-3,crouch:9.5,legF:13.5,legB:-5,
-      armF:2.35,armB:2.7,scythe:null,flame:6,sway:5})},
-    hit:{n:4,pose:f=>P({lean:-6+f*1.4,bob:1,legF:3,legB:-8,
-      armF:-1.5+f*.5,armB:2.0,scythe:-1.9,flame:4})},
-    death:{n:11,pose:f=>P({lean:1-f*.5,crouch:f*.85,sink:f*1.05,
-      alpha:Math.max(.12,1-f/12.5),legF:5,legB:-5,
-      armF:.55+f*.16,armB:2.55-f*.1,scythe:f<4?-1.25+f*.3:null,
-      flame:Math.max(2,6-f*.45),orbs:Math.min(6,1+Math.floor(f/2))})}
-  };
-  Object.keys(anims).forEach(name=>{
-    const a=anims[name],c=document.createElement('canvas');
-    c.width=a.n*96;c.height=56;
-    const g=c.getContext('2d');
-    for(let f=0;f<a.n;f++)drawNecroFrame(g,f*96,a.pose(f));
-    SPRITES['necro/'+name]=c.toDataURL('image/png');
-  });
-}
-gerarNecromante();
 applyClassSprite(currentClass());
 const K_SCALE=2,K_AX=36,K_AY=54,K_FW=96,K_FH=56; // quadros 96x56, pes em (36,54); corpo ~66px na tela
 function groundBelow(x,feet){
@@ -5389,7 +5253,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v21';
+var APP_VER='prisao-eterna-v22';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
