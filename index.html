@@ -2579,7 +2579,7 @@ function updatePlayer(dt){
     P.atkDur=clamp(P.weapon.rate*P.rateMul*1.08,.25,.54);P.atkT=P.atkDur;P.blocking=false; /* atacar quebra a defesa segurada */ P.atkCd=P.weapon.rate*P.rateMul;P.hitSet.clear();SFX.swing();
     const heavyStep=P.combo===maxCombo;
     const _el=attackElement(heavyStep);
-    spawnElementSlash(_el,P.x+P.w/2+P.face*(P.weapon.range*.5),P.y+26,P.face,
+    if(P.clsId!=='errante')spawnElementSlash(_el,P.x+P.w/2+P.face*(P.weapon.range*.5),P.y+26,P.face,
       (heavyStep?158:122)*(P.weapon.id==='axe'?1.16:P.weapon.id==='daggers'?.86:1),
       P.combo===2?.55:heavyStep?.02:-.38,
       {spin:P.combo===2?-1:1,double:P.combo===2,
@@ -4423,7 +4423,7 @@ function drawPlayer(){
   ctx.rotate(P.leanCur||0);
   const sy=1+clamp((P.squash||0)+stretch,-.18,.22),sx=1-(sy-1)*.62;
   ctx.scale(sx,sy);
-  if(attacking&&at>.28&&at<.85){ // weapon-tinted arc over the baked slash crescent
+  if(attacking&&at>.28&&at<.85&&P.clsId!=='errante'){ // weapon-tinted arc over the baked slash crescent (Errante: só o rastro da própria animação)
     const col=P.weapon.id==='daggers'?'183,140,255':P.weapon.id==='axe'?'255,150,60':P.weapon.id==='scythe'?'150,255,90':P.weapon.id==='oathblade'?'255,217,120':P.weapon.id==='frostblade'?'120,220,255':P.weapon.id==='windblade'?'150,240,180':'90,240,215';
     const alpha=Math.sin(Math.PI*clamp((at-.28)/.57,0,1)),R=P.weapon.range+18;
     ctx.lineCap='round';
@@ -5184,7 +5184,7 @@ function renderClassScreen(){
   $('classDetailDesc').textContent=cls.desc+(cls.playable?'':' Personagem ainda em branco — aguardando o asset pra entrar na prisão.');
   var _cw=weaponById(cls.weapon);
   const _el=ELEMENTS[cls.element]||ELEMENTS.wind;
-  $('classDetailFx').innerHTML='<div><b style="color:#ffe9b0">Elemento:</b> '+ricon(_el.icon,_el.mid)+' '+_el.glyph+' '+_el.name+' — cortes e habilidade com efeito de '+_el.name.toLowerCase()+'</div>'+
+  $('classDetailFx').innerHTML='<div><b style="color:#ffe9b0">Elemento:</b> '+ricon(_el.icon,_el.mid)+' '+_el.glyph+' '+_el.name+' — '+(cls.id==='errante'?'habilidade':'cortes e habilidade')+' com efeito de '+_el.name.toLowerCase()+'</div>'+
     (_cw?'<div><b style="color:#ffe9b0">Arma da classe:</b> '+ricon(_cw.icon,'#ffb03a')+' '+_cw.name+' · '+_cw.stats.replace(/<br>/g,' · ')+'</div>':'')
     +'<b style="color:#ffe9b0">Bônus iniciais</b> (FOR '+cls.attrs.for+' · DES '+cls.attrs.des+' · INT '+cls.attrs.int+'):'+
     fxLinesHtml(classFx(cls))+
@@ -5288,7 +5288,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v25';
+var APP_VER='prisao-eterna-v26';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
