@@ -458,6 +458,53 @@ h1.title{font-size:34px}
   #treeTitle{font-size:11.5px;white-space:nowrap}
   #treeLvl{font-size:11.5px}
 }
+
+/* ---------- Mapa do mundo (pergaminho de fantasia, v18) ---------- */
+.menuRow{grid-template-columns:1.25fr 1.15fr .8fr}
+.menuRow .ghostBtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:12px 6px;font-size:15px}
+#mapBtn{border-color:rgba(216,178,106,.75);color:#ffe9b0;background:linear-gradient(180deg,rgba(84,62,28,.88),rgba(42,31,15,.92))}
+#mapBtn:hover{border-color:#ffc44d}
+#pauseMapBtn{border-color:rgba(216,178,106,.7);color:#ffe9b0}
+#mapOv{z-index:25;background:radial-gradient(ellipse at 50% 40%,rgba(20,16,8,.72),rgba(3,5,8,.94) 85%);align-items:center;padding:10px;overflow:hidden}
+#mapOv .panel{width:min(1080px,100%);height:100%;max-height:calc(100dvh - 20px);display:flex;flex-direction:column;padding:0;text-align:left}
+.mapHead{display:flex;align-items:center;gap:12px;padding:0 2px 8px}
+.mapHead h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:900;font-size:clamp(24px,4.5vw,38px);margin:0;color:#ffe9b0;letter-spacing:.06em;text-shadow:0 3px 16px #000;white-space:nowrap}
+#mapStatus{flex:1;color:#c7e6df;font-weight:700;font-size:14.5px;text-align:right;text-shadow:0 2px 8px #000}
+#mapClose{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(216,178,106,.65);background:rgba(10,18,26,.88);color:#ffe9b0;font-size:18px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#mapClose:active{transform:scale(.92)}
+#mapWrap{flex:1;min-height:0;position:relative;border-radius:8px;overflow:hidden;border:3px solid #6e5228;background:radial-gradient(ellipse at 50% 42%,#e8d5a8,#d9bf8a 62%,#b8945e);box-shadow:0 24px 70px rgba(0,0,0,.65),inset 0 0 70px rgba(101,67,33,.55)}
+#mapWrap::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(110,82,40,.6);border-radius:4px;pointer-events:none;z-index:2}
+#mapWrap::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 12%,rgba(255,244,200,.35),transparent 42%),radial-gradient(ellipse at 86% 90%,rgba(101,67,33,.4),transparent 46%);pointer-events:none;z-index:2}
+#worldMap{width:100%;height:100%;display:block;touch-action:manipulation}
+.mapNode{cursor:pointer}
+.mapNode:focus{outline:none}
+.mapNode:focus .nodeSel{stroke:#fff6da;stroke-width:3}
+.mapLbl{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;fill:#43301a;paint-order:stroke;stroke:rgba(242,224,182,.92);stroke-width:3.5px;stroke-linejoin:round}
+.mapRegion{font-family:"Grenze Gotisch",Georgia,serif;font-weight:900;fill:rgba(107,79,42,.78);letter-spacing:.22em;paint-order:stroke;stroke:rgba(242,224,182,.55);stroke-width:3px}
+.mapSeaLbl{font-style:italic;font-weight:600;fill:rgba(70,92,84,.85);letter-spacing:.14em}
+.mapPulse{transform-box:fill-box;transform-origin:center;animation:mapPulse 1.6s ease-out infinite}
+@keyframes mapPulse{0%{transform:scale(.72);opacity:.95}100%{transform:scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mapPulse{animation:none;opacity:.6}}
+#mapFoot{display:flex;gap:10px;align-items:stretch;padding-top:8px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#mapDetail{flex:1;background:rgba(9,18,26,.9);border:1px solid rgba(216,178,106,.45);border-radius:12px;padding:7px 12px;min-height:52px}
+#mapDetail b{font-family:"Grenze Gotisch",Georgia,serif;color:#ffe9b0;letter-spacing:.04em;font-size:17px}
+#mapDetail .mdTag{color:#ffc44d;font-weight:800;font-size:13px;margin-left:6px;white-space:nowrap}
+#mapDetail .mdSub{color:#c7e6df;font-size:13.5px;font-weight:600;line-height:1.35}
+#mapLegend{display:flex;align-items:center;gap:12px;color:#c7e6df;font-size:13px;font-weight:700;padding:0 4px;white-space:nowrap;text-shadow:0 2px 8px #000}
+@media(orientation:landscape) and (max-height:540px){
+  .mapHead{padding-bottom:5px}.mapHead h2{font-size:26px}#mapStatus{font-size:13px}
+  #mapClose{width:38px;height:38px}
+  #mapFoot{padding-top:6px}#mapDetail{min-height:44px;padding:5px 10px}
+  #mapDetail b{font-size:15px}#mapDetail .mdSub{font-size:12.5px}
+  #mapLegend{font-size:12px;gap:9px}
+}
+@media(max-width:560px){
+  .menuRow .ghostBtn{font-size:13.5px;padding:11px 4px}
+  .mapHead{flex-wrap:wrap;gap:6px 10px}.mapHead h2{font-size:25px}
+  #mapStatus{order:3;flex-basis:100%;text-align:left;font-size:13px}
+  #mapLegend{display:none}
+  #mapDetail .mdSub{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -495,6 +542,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
   <div id="combo"><b id="comboN">x0</b><span>COMBO</span></div>
   <div id="bossWrap"><div id="bossName">GUARDIÃO DA PRISÃO</div><div id="bossBarWrap"><div id="bossGhost"></div><div id="bossBar"></div></div></div>
   <div id="sysBtns">
+    <button class="sysBtn" id="mapHudBtn" aria-label="Mapa do mundo">🗺</button>
     <button class="sysBtn" id="pauseBtn" aria-label="Pausar" style="font-size:15px;letter-spacing:2px">▮▮</button>
     <button class="sysBtn" id="muteBtn" aria-label="Som"><span data-ricon="sound" data-color="#37e0b0"></span></button>
   </div>
@@ -537,13 +585,14 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     </div>
     <button class="bigBtn" id="playBtn"><span data-ricon="sword" data-color="#ffb03a"></span> ENTRAR NA PRISÃO</button>
     <div class="menuRow">
-      <button class="ghostBtn" id="classBtn">⚔ Classe · Guerreira</button>
+      <button class="ghostBtn" id="classBtn" aria-label="Classe atual: Guerreira. Trocar de classe">⚔ Guerreira</button>
       <button class="ghostBtn" id="treeBtn">🌌 Passivas</button>
+      <button class="ghostBtn" id="mapBtn">🗺 Mapa</button>
     </div>
     <button class="ghostBtn" id="installBtn"><span data-ricon="install" data-color="#37e0b0"></span> Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Poção e escudo mágico próprios · v17</div>
+    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Poção, escudo mágico, mapa do mundo, cortes elementares e Necromante próprios · v18</div>
   </div>
 </div>
 
@@ -570,6 +619,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <p class="subtitle" id="pauseStats"></p>
     <button class="bigBtn" id="resumeBtn">▶ CONTINUAR</button><br>
     <button class="ghostBtn" id="restartBtn">↻ Recomeçar a run</button>
+    <button class="ghostBtn" id="pauseMapBtn">🗺 Mapa do mundo</button>
   </div>
 </div>
 
@@ -584,6 +634,22 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
   </div>
 </div>
 
+
+
+<div class="overlay" id="mapOv" role="dialog" aria-label="Mapa do mundo">
+  <div class="panel">
+    <div class="mapHead">
+      <h2>🗺 MAPA DO MUNDO</h2>
+      <div id="mapStatus"></div>
+      <button id="mapClose" aria-label="Fechar o mapa">✕</button>
+    </div>
+    <div id="mapWrap"><svg id="worldMap" role="img" aria-label="Pergaminho com a rota da fuga: da prisão, pela floresta, até a Clareira do Portador"></svg></div>
+    <div id="mapFoot">
+      <div id="mapDetail"></div>
+      <div id="mapLegend"><span>⚑ você</span><span>✓ concluída</span><span>☠ chefe</span><span>★ recorde</span></div>
+    </div>
+  </div>
+</div>
 
 <div id="treeOv" role="dialog" aria-label="Árvore de Passivas">
   <canvas id="treeCanvas"></canvas>
@@ -681,7 +747,7 @@ const isTouch=matchMedia('(pointer:coarse)').matches||((navigator.maxTouchPoints
 document.body.classList.toggle('noTouch',!isTouch);
 $('controlsHint').innerHTML=isTouch
  ?'<b>◀ ▶</b> mover · <b>⬆</b> pular · <b>⚔</b> atacar · <b>↻</b> esquiva · <b>🛡</b> segurar = defender (toque no tempo certo = parry)'
- :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular · <b>J</b> atacar · <b>K</b> esquiva · <b>L</b> habilidade · <b>I</b> defesa/parry · <b>F</b> frasco · <b>P</b> pausa';
+ :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular · <b>J</b> atacar · <b>K</b> esquiva · <b>L</b> habilidade · <b>I</b> defesa/parry · <b>F</b> frasco · <b>P</b> pausa · <b>M</b> mapa';
 /* ================= AUDIO ================= */
 /* Pacotes gratuitos do itch.io embutidos (seleção enxuta, arquivo único):
    sons Fantasy SFX - Free Sampler (AHTu20, uso comercial liberado) e
@@ -871,6 +937,7 @@ function drawTreeIcon(g,name,x,y,size,color){
 const WEAPONS=[
  {id:'sword',glyph:'⚔',icon:'sword',name:'Espada da Guerreira',desc:'Equilibrada e confiável. Combo de 3 golpes, o último empurra longe.',dmg:16,rate:.34,range:74,speed:1,crit:.08,stats:'Dano 16 · Alcance médio ·<br>Crítico 8% · Combo x3'},
  {id:'daggers',glyph:'🗡',icon:'dagger',name:'Adagas Gêmeas',desc:'Golpes rapidíssimos que derretem chefões. Alcance curto, exige coragem.',dmg:9,rate:.19,range:56,speed:1.08,crit:.18,stats:'Dano 9 · Muito rápida ·<br>Crítico 18% · Combo x4'},
+ {id:'scythe',glyph:'💀',icon:'skull',name:'Foice de Almas',desc:'A lâmina colhe almas: golpes envenenam e cada morte devolve um sopro de vida.',dmg:12,rate:.28,range:86,speed:1.04,crit:.12,stats:'Dano 12 · Alcance longo ·<br>Crítico 12% · Veneno + colheita de almas'},
  {id:'axe',glyph:'🪓',icon:'axe',name:'Machado do Carrasco',desc:'Lento e brutal. Cada golpe é um terremoto que joga inimigos no chão.',dmg:30,rate:.55,range:80,speed:.94,crit:.05,stats:'Dano 30 · Alcance longo ·<br>Crítico 5% · Empurrão forte'}];
 const BIOMES=[
  {name:'CELAS DA PRISÃO',sky:['#10233a','#1a3a54','#26506a'],far:'#16324a',mid:'#1e4262',stone:'#3a5a70',stoneD:'#243e50',trim:'#37e0b0',fog:'rgba(90,200,190,.07)',accent:'#37e0b0'},
@@ -980,31 +1047,32 @@ function renderMeta(){
       (ex.: 'cacadora/idle', 'cacadora/run', ... mesmas ações da Warrior);
    2) preencha `sprite:{prefix:'cacadora',frames:[['idle',6],['run',8],...]}`
       (nome da ação + nº de quadros) e troque `playable:false` por true;
-   3) preencha `weapon:'sword'|'daggers'|'axe'` — a arma é da classe,
+   3) preencha `weapon:'sword'|'daggers'|'axe'|'scythe'` e `element` — a arma é da classe,
       não tem seleção de arma no menu (igual ao Path of Exile).
    O resto (seleção, save, ponto de partida, build própria) já funciona. */
 var CLASSES=[
  {id:'guerreira',name:'Guerreira',glyph:'⚔',icon:'sword',color:'#ff6a55',arch:'Força',
-  attrs:{for:22,des:10,int:10},branch:'brut',playable:true,weapon:'sword',
+  attrs:{for:22,des:10,int:10},branch:'brut',playable:true,weapon:'sword',element:'fire',
   desc:'A ruiva de espada que já encara a prisão de frente. Começa no ramo da Brutalidade: dano e vida desde o primeiro ponto.',
   sprite:{prefix:'warrior',frames:[['idle',6],['run',8],['jump',5],['fall',3],['attack1',8],['attack2',4],['dashatk',10],['dash',7],['slide',5],['hit',4],['death',11]]}},
  {id:'cacadora',name:'Caçadora',glyph:'🎯',icon:'bow',color:'#ffc44d',arch:'Destreza',
-  attrs:{for:10,des:22,int:10},branch:'tatica',playable:false,sprite:null,
+  attrs:{for:10,des:22,int:10},branch:'tatica',playable:false,sprite:null,element:'wind',
   desc:'Olho frio e passo leve. Começa no ramo da Tática, perto dos críticos.'},
  {id:'feiticeira',name:'Feiticeira',glyph:'🔥',icon:'wizard',color:'#ff8a3c',arch:'Inteligência',
-  attrs:{for:10,des:10,int:22},branch:'fogo',playable:false,sprite:null,
+  attrs:{for:10,des:10,int:22},branch:'fogo',playable:false,sprite:null,element:'fire',
   desc:'A chama da prisão responde a ela. Começa no ramo do Fogo, com a habilidade mais forte.'},
  {id:'templario',name:'Templário',glyph:'❤',icon:'shield',color:'#57e389',arch:'Força · Inteligência',
-  attrs:{for:16,des:10,int:16},branch:'sobrev',playable:false,sprite:null,
+  attrs:{for:16,des:10,int:16},branch:'sobrev',playable:false,sprite:null,element:'lightning',
   desc:'Fé e aço. Começa no ramo da Sobrevivência, entre a Brutalidade e o Fogo.'},
- {id:'sombria',name:'Sombria',glyph:'👻',icon:'ghost',color:'#b78cff',arch:'Destreza · Inteligência',
-  attrs:{for:10,des:16,int:16},branch:'sombra',playable:false,sprite:null,
-  desc:'Ninguém vê ela chegar. Começa no ramo da Sombra: esquiva, parry e contra-ataque.'},
+ {id:'sombria',name:'Necromante',glyph:'💀',icon:'skull',color:'#9be15d',arch:'Destreza · Inteligência',
+  attrs:{for:10,des:16,int:16},branch:'sombra',playable:true,weapon:'scythe',element:'soul',
+  desc:'A encapuzada de chamas verdes colhe as almas da prisão. Começa no ramo da Sombra: esquiva, parry, veneno e colheita de almas a cada morte.',
+  sprite:{prefix:'necro',frames:[['idle',6],['run',8],['jump',5],['fall',3],['attack1',8],['attack2',4],['dashatk',10],['dash',7],['slide',5],['hit',4],['death',11]]}},
  {id:'alquimista',name:'Alquimista',glyph:'💎',icon:'flask',color:'#37e0d8',arch:'Inteligência · Destreza',
-  attrs:{for:12,des:14,int:16},branch:'celulas',playable:false,sprite:null,
+  attrs:{for:12,des:14,int:16},branch:'celulas',playable:false,sprite:null,element:'water',
   desc:'Transforma célula em poder. Começa no ramo das Células: coleta, frascos e XP.'},
  {id:'errante',name:'Errante',glyph:'🌌',icon:'compass',color:'#ffe9b0',arch:'Todos os atributos',
-  attrs:{for:14,des:14,int:14},branch:null,playable:false,sprite:null,
+  attrs:{for:14,des:14,int:14},branch:null,playable:false,sprite:null,element:'ultimate',
   desc:'Sem caminho definido. Começa no centro da árvore e pode ir pra qualquer ramo.'}
 ];
 CLASSES.forEach(function(c){c.startNode=c.branch?'cls_'+c.id:'start'});
@@ -1399,7 +1467,7 @@ function treeCanvasEl(){return $('treeCanvas')}
 function updateTreeBtn(){
   var pts=availablePoints();
   var b=$('treeBtn');
-  var _tb=ricon('galaxy','#b78cff')+' Passivas'+(pts>0?' · '+pts+' ponto'+(pts>1?'s':''):'');
+  var _tb=ricon('galaxy','#b78cff')+' Passivas'+(pts>0?' · '+pts:'');
   if(b){b.innerHTML=_tb;b.classList.toggle('hasPts',pts>0);}
   var eb=$('endTreeBtn');
   if(eb)eb.innerHTML=_tb;
@@ -1896,9 +1964,9 @@ function drawTree(now){
   addEventListener('keydown',function(e){
     var k=(e.key||'').toLowerCase();
     if(treeOpen&&k==='escape'){closeTree();}
-    else if(!treeOpen&&state==='menu'&&k==='t'){openTree('menu');}
-    else if(!treeOpen&&state==='menu'&&k==='c'){openClassScreen();}
-    else if(state==='menu'&&k==='escape'){closeClassScreen();}
+    else if(!treeOpen&&!mapOpen&&state==='menu'&&k==='t'){openTree('menu');}
+    else if(!treeOpen&&!mapOpen&&state==='menu'&&k==='c'){openClassScreen();}
+    else if(state==='menu'&&k==='escape'&&!mapOpen){closeClassScreen();}
   });
 })();
 
@@ -1909,7 +1977,7 @@ const cam={x:0,y:0};
 let P=null;
 function newPlayer(w){const T=passiveTotals();
   const _cls=currentClass(),_cfx=classFx(_cls);
-  Object.keys(_cfx).forEach(k=>{T[k]=(T[k]||0)+_cfx[k]});const maxHp=Math.round((120+META.hp*12+T.hpFlat)*(1+T.hpPct));const flaskMax=2+META.flask+T.flaskCharges;return{x:120,y:420,w:30,h:56,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,jumps:0,hp:maxHp,maxHp:maxHp,rally:0,rallyT:0,weapon:w,dmgMul:(1+META.dmg*.06)*(1+T.dmg),rateMul:Math.max(.5,1-T.atkSpeed),speedMul:Math.max(.6,1+T.speed),crit:Math.min(.85,w.crit+T.critChance),critDmg:1.9+T.critDmg,nonCritMul:1+T.nonCrit,armor:clamp(T.armor,0,.65),vamp:T.vamp,poison:T.poison,magnet:130*(1+T.magnet),attr:{brut:1,tat:1,sob:1},clsId:_cls.id,clsGlyph:_cls.glyph,clsIcon:_cls.icon,clsColor:_cls.color,flask:flaskMax,flaskMax:flaskMax,flaskHeal:.45+T.flaskHeal,flaskSkill:T.flaskSkill,skillCd:0,skillCdMax:5*Math.max(.3,1-T.skillCdRed),skillMul:1+T.skillDmg,skillRad:110*(1+T.skillRad),skillHpCost:T.skillHpCost,rollT:0,rollCd:0,rollCdMax:.9*Math.max(.22,1-T.rollCdRed),dashing:false,rollDur:.34,slideT:0,slideDur:.5,atkT:0,atkCd:0,atkBuf:0,rollBuf:0,combo:0,comboT:0,comboCount:0,comboWindow:0,iframes:0,iframesDur:.75,hurtT:0,animT:0,dead:false,hitSet:new Set(),cells:0,gold:0,atkDur:.3,atkCombo:1,squash:0,squashV:0,leanCur:0,landT:0,parryT:0,blocking:false,parryWin:.3+T.parryWindow,counterT:0,counterMul:1.6+T.counter,momentumT:0,momentumMul:1.6+T.momentum,momSwing:false,dodge:clamp(T.dodge,0,.6),regen:T.regen,thorns:T.thorns,cellMul:1+T.cellGain,goldMul:1+T.goldGain,xpMul:1+T.xpGain,foodBonus:T.foodHeal}}
+  Object.keys(_cfx).forEach(k=>{T[k]=(T[k]||0)+_cfx[k]});if(_cls.id==='sombria')T.poison+=3;const maxHp=Math.round((120+META.hp*12+T.hpFlat)*(1+T.hpPct));const flaskMax=2+META.flask+T.flaskCharges;return{x:120,y:420,w:30,h:56,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,jumps:0,hp:maxHp,maxHp:maxHp,rally:0,rallyT:0,weapon:w,dmgMul:(1+META.dmg*.06)*(1+T.dmg),rateMul:Math.max(.5,1-T.atkSpeed),speedMul:Math.max(.6,1+T.speed),crit:Math.min(.85,w.crit+T.critChance),critDmg:1.9+T.critDmg,nonCritMul:1+T.nonCrit,armor:clamp(T.armor,0,.65),vamp:T.vamp,poison:T.poison,magnet:130*(1+T.magnet),attr:{brut:1,tat:1,sob:1},clsId:_cls.id,clsGlyph:_cls.glyph,clsIcon:_cls.icon,clsColor:_cls.color,element:_cls.element||'wind',skillElement:_cls.element||'fire',flask:flaskMax,flaskMax:flaskMax,flaskHeal:.45+T.flaskHeal,flaskSkill:T.flaskSkill,skillCd:0,skillCdMax:5*Math.max(.3,1-T.skillCdRed),skillMul:1+T.skillDmg,skillRad:110*(1+T.skillRad),skillHpCost:T.skillHpCost,rollT:0,rollCd:0,rollCdMax:.9*Math.max(.22,1-T.rollCdRed),dashing:false,rollDur:.34,slideT:0,slideDur:.5,atkT:0,atkCd:0,atkBuf:0,rollBuf:0,combo:0,comboT:0,comboCount:0,comboWindow:0,iframes:0,iframesDur:.75,hurtT:0,animT:0,dead:false,hitSet:new Set(),cells:0,gold:0,atkDur:.3,atkCombo:1,squash:0,squashV:0,leanCur:0,landT:0,parryT:0,blocking:false,parryWin:.3+T.parryWindow,counterT:0,counterMul:1.6+T.counter,momentumT:0,momentumMul:1.6+T.momentum,momSwing:false,dodge:clamp(T.dodge,0,.6),regen:T.regen,thorns:T.thorns,cellMul:1+T.cellGain,goldMul:1+T.goldGain,xpMul:1+T.xpGain,foodBonus:T.foodHeal}}
 const GRAV=2100;
 function toast(txt,sec){const t=$('toast');t.textContent=txt;t.classList.add('on');toastT=sec||2.2}
 /* Mini-chefes: cada um com sprite base, cor e padrões próprios (miniAI) */
@@ -1993,8 +2061,10 @@ function spawnEnemy(type,x,idx,opts){
 /* ================= INPUT ================= */
 const keys={},pressed={};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!keys[k])pressed[k]=true;keys[k]=true;
+  if(mapOpen&&(k==='escape'||k==='m')){closeWorldMap();return}
+  if(k==='m'&&!treeOpen&&(state==='menu'||state==='play'||state==='pause')){openWorldMap(state);return}
   if((k==='p'||k==='escape')&&(state==='play'||state==='pause'))togglePause();
-  if(state==='menu'&&k==='enter'&&!treeOpen)startRun();
+  if(state==='menu'&&k==='enter'&&!treeOpen&&!mapOpen)startRun();
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 const touchState={};
@@ -2033,8 +2103,10 @@ function spawnVfx(kind,x,y,size,flip,rot){const d=PACK_VFX[kind];
   if(!d||vfxAnims.length>26)return;
   vfxAnims.push({kind:kind,x:x,y:y,size:size||90,flip:flip?-1:1,rot:rot||0,t:0,dur:d.dur});}
 function updateVfx(dt){for(const v of vfxAnims)v.t+=dt;
-  for(let i=vfxAnims.length-1;i>=0;i--)if(vfxAnims[i].t>=vfxAnims[i].dur)vfxAnims.splice(i,1);}
-function drawVfx(){if(!vfxAnims.length)return;
+  for(let i=vfxAnims.length-1;i>=0;i--)if(vfxAnims[i].t>=vfxAnims[i].dur)vfxAnims.splice(i,1);
+  for(const v of elemSlashes)v.t+=dt;
+  for(let i=elemSlashes.length-1;i>=0;i--)if(elemSlashes[i].t>=elemSlashes[i].dur)elemSlashes.splice(i,1);}
+function drawVfx(){if(!vfxAnims.length&&!elemSlashes.length)return;
   ctx.save();ctx.imageSmoothingEnabled=false;
   for(const v of vfxAnims){const d=PACK_VFX[v.kind],img=VFXIMG[v.kind];
     if(!img.complete||!img.naturalWidth)continue;
@@ -2043,7 +2115,130 @@ function drawVfx(){if(!vfxAnims.length)return;
     ctx.save();ctx.translate(v.x,v.y);if(v.rot)ctx.rotate(v.rot);ctx.scale(v.flip,1);
     ctx.drawImage(img,f*d.w,0,d.w,d.h,-ww/2,-hh/2,ww,hh);
     ctx.restore();}
-  ctx.restore();}
+  ctx.restore();
+  for(const v of elemSlashes)if(v.t>=0)drawElementSlash(v);}
+/* ================= CORTES ELEMENTARES (v18) =================
+   No espírito do Magic Slash Effect Pack (CraftPix) que inspirou:
+   fogo, água, raio, veneno, vento duplo e ultimate — desenhados em
+   código (o download do pacote pede conta), como crescentes luminosos
+   animados com núcleo branco, brilho e partículas do elemento.
+   Cada classe tem o seu elemento (campo `element` em CLASSES): os
+   golpes cortam com ele e a habilidade explode com ele. A Guerreira
+   corta com vento e o golpe final/contra-ataque/impulso é ultimate;
+   a habilidade dela continua sendo a granada de fogo. */
+const ELEMENTS={
+ fire:{name:'Fogo',glyph:'🔥',icon:'fire',core:'#fff3b0',mid:'#ffb03a',deep:'#ff5a1a',glow:'255,140,40'},
+ water:{name:'Água',glyph:'💧',icon:'crystal',core:'#eafcff',mid:'#4dc3ff',deep:'#1479d6',glow:'70,180,255'},
+ lightning:{name:'Raio',glyph:'⚡',icon:'lightning',core:'#ffffff',mid:'#bfefff',deep:'#37b6ff',glow:'140,220,255'},
+ poison:{name:'Veneno',glyph:'☠',icon:'poison',core:'#f6e2ff',mid:'#c77dff',deep:'#7b2ff2',glow:'180,110,255'},
+ wind:{name:'Vento',glyph:'🌿',icon:'wind',core:'#f6ffe9',mid:'#b6f2c0',deep:'#57c98a',glow:'150,240,180'},
+ soul:{name:'Trevas',glyph:'💀',icon:'skull',core:'#f2ffe0',mid:'#b6ff4d',deep:'#4da63a',glow:'150,255,90'},
+ ultimate:{name:'Ultimate',glyph:'✨',icon:'star',core:'#fffbe8',mid:'#ffd94d',deep:'#ff9a1a',glow:'255,200,70'}};
+const elemSlashes=[];
+function spawnElementSlash(el,x,y,face,size,angle,opts){
+  const E=ELEMENTS[el]||ELEMENTS.wind,o=opts||{};
+  if(elemSlashes.length>22)elemSlashes.shift();
+  elemSlashes.push({el:el,x:x,y:y,face:face<0?-1:1,size:size||120,angle:angle||0,
+    spin:o.spin||1,double:!!o.double||el==='wind',alpha:o.alpha==null?1:o.alpha,
+    t:-(o.delay||0),dur:o.dur||.34,seed:Math.random()*100});
+  if(!lowFx)for(let i=0;i<12;i++){const a=(angle||0)+rand(-1.1,1.1);
+    parts.push({x:x+Math.cos(a)*(size||120)*.42*(face<0?-1:1),y:y+Math.sin(a)*(size||120)*.42,
+      vx:(face<0?-1:1)*rand(40,220),vy:rand(-90,60),life:rand(.18,.42),t:0,
+      r:rand(1.8,3.8),c:choice([E.core,E.mid,E.deep]),grav:el==='fire'||el==='soul'?-260:120});}
+}
+function spawnElementBurst(el,x,y,radius){
+  const E=ELEMENTS[el]||ELEMENTS.fire;
+  spawnElementSlash(el,x,y,1,radius*1.38,-.5,{dur:.46});
+  spawnElementSlash(el,x,y,-1,radius*1.38,.5,{dur:.46,spin:-1});
+  spawnElementSlash(el,x,y-radius*.32,1,radius*1.12,-1.35,{dur:.52,delay:.05});
+  if(el==='ultimate'||el==='soul')
+    spawnElementSlash(el,x,y,1,radius*1.58,.1,{dur:.55,delay:.09,double:true});
+  parts.push({x:x,y:y,vx:0,vy:0,life:.36,t:0,r:radius*.72,c:'ring',grav:0});
+  burst(x,y,34,E.mid,390,.65,6);burst(x,y,22,E.core,270,.5,5);
+  burst(x,y,16,E.deep,190,.85,7,el==='fire'?-160:60);
+}
+function drawCrescent(E,R,thick,alpha){
+  // crescente afilado: arco externo cheio, interno que some nas pontas
+  const span=2.05,N=26;
+  const grad=ctx.createLinearGradient(-R,0,R,0);
+  grad.addColorStop(0,E.deep);grad.addColorStop(.45,E.mid);
+  grad.addColorStop(.78,E.core);grad.addColorStop(1,E.mid);
+  ctx.globalAlpha=alpha;ctx.fillStyle=grad;
+  ctx.beginPath();
+  for(let i=0;i<=N;i++){const u=i/N,a=-span/2+span*u;
+    const r=R*(.8+.2*Math.sin(Math.PI*u));
+    const px=Math.cos(a)*r,py=Math.sin(a)*r;
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+  for(let i=N;i>=0;i--){const u=i/N,a=-span/2+span*u;
+    const r=R*(.8+.2*Math.sin(Math.PI*u))-thick*Math.pow(Math.sin(Math.PI*u),.65);
+    ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+  ctx.closePath();ctx.fill();
+  // núcleo branco fino acompanhando o arco
+  ctx.globalAlpha=alpha*.85;ctx.strokeStyle=E.core;ctx.lineCap='round';
+  ctx.lineWidth=Math.max(1.6,thick*.2);
+  ctx.beginPath();ctx.arc(0,0,R-thick*.42,-span*.36,span*.36);ctx.stroke();
+}
+function drawElementSlash(v){
+  const E=ELEMENTS[v.el]||ELEMENTS.wind;
+  const p=clamp(v.t/v.dur,0,1);
+  const grow=.5+.58*(1-Math.pow(1-p,2.4));           // nasce pequeno e abre
+  const alpha=v.alpha*Math.sin(Math.PI*Math.min(1,p*1.12));
+  if(alpha<=.01)return;
+  const R=v.size*.62*grow,thick=v.size*.24*grow;
+  ctx.save();
+  ctx.translate(v.x,v.y);ctx.scale(v.face,1);
+  ctx.rotate(v.angle+v.spin*(p-.42)*1.05);          // varre durante a vida
+  ctx.globalCompositeOperation='lighter';
+  if(!lowFx){ctx.shadowColor='rgba('+E.glow+',.9)';ctx.shadowBlur=17;}
+  drawCrescent(E,R,thick,alpha);
+  if(v.double){ctx.save();ctx.rotate(-.34*v.spin);ctx.translate(-R*.16,R*.3);
+    drawCrescent(E,R*.72,thick*.66,alpha*.75);ctx.restore();}
+  ctx.shadowBlur=0;
+  const seed=v.seed;
+  if(v.el==='fire'||v.el==='soul'){ // línguas de chama/alma na borda
+    for(let i=0;i<7;i++){const a=-.95+i*.32+Math.sin(seed+i*2.7)*.07;
+      const rr=R*(.86+.14*Math.sin(Math.PI*(i/6)));
+      const fx=Math.cos(a)*rr,fy=Math.sin(a)*rr;
+      const fl=(9+7*Math.abs(Math.sin(seed*3+i*1.9+time*22)))*grow;
+      ctx.globalAlpha=alpha*.8;ctx.fillStyle=i%2?E.mid:E.deep;
+      ctx.beginPath();ctx.moveTo(fx-4*grow,fy);
+      ctx.quadraticCurveTo(fx+Math.cos(a)*fl,fy+Math.sin(a)*fl-fl*.55,fx+4*grow,fy);
+      ctx.closePath();ctx.fill();}
+  }else if(v.el==='lightning'){ // raios quebrados saindo do arco
+    ctx.strokeStyle=E.core;ctx.lineWidth=2;ctx.lineCap='round';
+    for(let i=0;i<5;i++){const a=-.85+i*.42+Math.sin(seed+i*3.1)*.08;
+      let px=Math.cos(a)*R*.92,py=Math.sin(a)*R*.92;
+      ctx.globalAlpha=alpha*(.45+.55*Math.abs(Math.sin(time*47+i*2.3+seed)));
+      ctx.beginPath();ctx.moveTo(px,py);
+      for(let k=0;k<3;k++){px+=Math.cos(a)*R*.14+Math.sin(seed+i*7+k*2.9)*9;
+        py+=Math.sin(a)*R*.14+Math.cos(seed+i*5+k*3.7)*9;ctx.lineTo(px,py);}
+      ctx.stroke();}
+  }else if(v.el==='water'||v.el==='poison'){ // gotas/borbulhas ao longo do corte
+    for(let i=0;i<8;i++){const a=-.95+i*.27+Math.sin(seed+i*2.2)*.06;
+      const rr=R*(.88+.12*Math.sin(Math.PI*(i/7)))+Math.sin(seed+i)*5;
+      ctx.globalAlpha=alpha*.85;ctx.fillStyle=i%2?E.mid:E.core;
+      ctx.beginPath();ctx.arc(Math.cos(a)*rr,Math.sin(a)*rr,(2.4+2*Math.abs(Math.sin(seed+i*1.7)))*grow,0,7);ctx.fill();}
+  }else if(v.el==='wind'){ // riscos de ar atrás do crescente
+    ctx.strokeStyle=E.core;ctx.lineCap='round';
+    for(let i=0;i<3;i++){ctx.globalAlpha=alpha*(.5-i*.13);ctx.lineWidth=2.4-i*.5;
+      ctx.beginPath();ctx.arc(-R*.22,R*(.18+i*.2),R*(.78-i*.13),-.7,.55);ctx.stroke();}
+  }else if(v.el==='ultimate'){ // faíscas em cruz
+    ctx.strokeStyle=E.core;ctx.lineCap='round';ctx.lineWidth=2;
+    for(let i=0;i<6;i++){const a=-1+i*.4,rr=R*(.95+.1*Math.sin(seed+i*2.4));
+      const px=Math.cos(a)*rr,py=Math.sin(a)*rr,sz=(5+4*Math.abs(Math.sin(seed+i*1.8+time*16)))*grow;
+      ctx.globalAlpha=alpha*.9;ctx.beginPath();
+      ctx.moveTo(px-sz,py);ctx.lineTo(px+sz,py);
+      ctx.moveTo(px,py-sz);ctx.lineTo(px,py+sz);ctx.stroke();}
+  }
+  ctx.restore();
+}
+function attackElement(heavy){
+  if(P.counterT>0||P.momSwing)return 'ultimate';
+  if(heavy&&P.poison>0&&P.clsId!=='sombria')return 'poison';
+  if(P.clsId==='guerreira')return heavy?'ultimate':'wind';
+  return P.element||'wind';
+}
+
 function impactFX(x,y,dir,crit,heavy){ // faiscas direcionais + anel de impacto
   const n=crit?14:heavy?11:7;
   for(let i=0;i<n;i++){const a=(dir>0?0:Math.PI)+rand(-.85,.85),sp=rand(150,crit?520:400);
@@ -2082,6 +2277,10 @@ function killEnemy(e){e.dead=true;kills++;corpses.push({type:e.type,x:e.x+e.w/2,
     burst(e.x+e.w/2,e.y+e.h/2,50,'rgba('+MD.glow+',1)',360,.9,5);
     if(e.miniKind==='portador'){slowmo=.25;endTimer=1.9}}
   P.comboCount++;P.comboWindow=2.2;
+  if(P.clsId==='sombria'&&!P.dead){ // colheita de almas
+    P.hp=Math.min(P.maxHp,P.hp+2);
+    burst(e.x+e.w/2,e.y+e.h/2,10,'#b6ff4d',150,.55,3.4,-220);
+    floater(e.x+e.w/2,e.y-26,'💀 +2','#b6ff4d',14);}
 }
 function endSlide(){if(P.slideT>0){P.slideT=0;P.momentumT=.55;if(P.h<56){P.y-=56-P.h;P.h=56}}}
 function parrySuccess(dir){
@@ -2097,6 +2296,7 @@ function parrySuccess(dir){
   parts.push({x:cx,y:cy,vx:0,vy:0,life:.32,t:0,r:52,c:'ring',grav:0});
   floater(cx,P.y-24,perfect?'PARRY PERFEITO!':'PARRY!',perfect?'#ffc44d':'#9fe8ff',perfect?27:24,1);
   spawnVfx('parry',cx+dir*30,cy,perfect?124:104,dir<0);
+  if(perfect)spawnElementSlash('lightning',cx+dir*36,cy,dir,118,-.2,{dur:.3});
   let best=null,bd=190;
   for(const e of enemies){if(e.dead)continue;const d=Math.hypot(e.x+e.w/2-cx,e.y+e.h/2-cy);if(d<bd){bd=d;best=e}}
   if(best){best.stunT=(best.type==='boss'?.5:best.mini?.85:1.25)*(perfect?1.8:1);best.state='chase';best.vx+=-dir*(best.type==='boss'?30:190);
@@ -2311,10 +2511,14 @@ function updatePlayer(dt){
     P.combo=(P.combo%maxCombo)+1;P.comboT=.75;P.atkCombo=P.combo;
     P.momSwing=P.momentumT>0;if(P.momSwing){P.momentumT=0;SFX.momentum();floater(P.x+P.w/2,P.y-22,'⚡ IMPULSO','#8affc1',17,.6)}
     P.atkDur=clamp(P.weapon.rate*P.rateMul*1.08,.25,.54);P.atkT=P.atkDur;P.blocking=false; /* atacar quebra a defesa segurada */ P.atkCd=P.weapon.rate*P.rateMul;P.hitSet.clear();SFX.swing();
-    spawnVfx(P.weapon.id==='daggers'?'dagger':P.weapon.id==='axe'?'axe':'sword',
-      P.x+P.w/2+P.face*(P.weapon.range*.62),P.y+24,P.weapon.id==='axe'?128:104,P.face<0);
-    if(!P.onGround)P.vy=Math.min(P.vy,120);
     const heavyStep=P.combo===maxCombo;
+    const _el=attackElement(heavyStep);
+    spawnElementSlash(_el,P.x+P.w/2+P.face*(P.weapon.range*.5),P.y+26,P.face,
+      (heavyStep?158:122)*(P.weapon.id==='axe'?1.16:P.weapon.id==='daggers'?.86:1),
+      P.combo===2?.55:heavyStep?.02:-.38,
+      {spin:P.combo===2?-1:1,double:P.combo===2,
+       alpha:(_el==='wind'&&P.clsId==='guerreira')?.62:1});
+    if(!P.onGround)P.vy=Math.min(P.vy,120);
     P.vx+=P.face*((P.weapon.id==='axe'?165:105)+(heavyStep?95:0)); // passo dentro do golpe, maior no final do combo
   }
   const atkProg=P.atkT>0?1-P.atkT/(P.atkDur||.3):0;
@@ -2335,7 +2539,8 @@ function updatePlayer(dt){
     P.skillCd=P.skillCdMax;
     if(P.skillHpCost>0){P.hp=Math.max(1,P.hp-P.skillHpCost);floater(P.x+P.w/2,P.y-16,'-'+P.skillHpCost+' ❤','#ff8a6b',15)}
     SFX.cast();
-    projs.push({kind:'grenade',x:P.x+P.w/2+P.face*18,y:P.y+14,vx:P.face*430,vy:-330,r:9,dmg:44*P.skillMul,friendly:true,t:0});
+    spawnElementSlash(P.skillElement||'fire',P.x+P.w/2+P.face*34,P.y+20,P.face,104,-.3,{dur:.3});
+    projs.push({kind:'grenade',element:P.skillElement||'fire',x:P.x+P.w/2+P.face*18,y:P.y+14,vx:P.face*430,vy:-330,r:9,dmg:44*P.skillMul,friendly:true,t:0});
   }
   // flask
   if(input.flaskP()&&P.flask>0&&P.hp<P.maxHp&&!P.blocking){P.flask--;heal(P.maxHp*(P.flaskHeal||.45));if(P.flaskSkill>0)P.skillCd=Math.max(0,P.skillCd-P.flaskSkill);SFX.potion();spawnVfx('heal',P.x+P.w/2,P.y+18,74);burst(P.x+P.w/2,P.y+24,24,'#ff8fa8',150,.7,4,-160)}
@@ -2494,7 +2699,7 @@ function updateProjs(dt){
   for(const pr of projs){
     pr.t+=dt;
     if(pr.kind==='grenade'){pr.vy+=1500*dt;pr.x+=pr.vx*dt;pr.y+=pr.vy*dt;
-      parts.push({x:pr.x,y:pr.y,vx:rand(-30,30),vy:rand(-30,30),life:.3,t:0,r:4,c:'#ff8a3c',grav:0});
+      parts.push({x:pr.x,y:pr.y,vx:rand(-30,30),vy:rand(-30,30),life:.3,t:0,r:4,c:(ELEMENTS[pr.element]||ELEMENTS.fire).mid,grav:pr.element==='fire'||pr.element==='soul'?-140:0});
       const hitE=enemies.some(e=>!e.dead&&pr.x>e.x&&pr.x<e.x+e.w&&pr.y>e.y&&pr.y<e.y+e.h);
       if(pr.y>532||hitE){pr.dead=true;explode(pr)}
     }else{
@@ -2517,9 +2722,14 @@ function updateProjs(dt){
   projs=projs.filter(p=>!p.dead&&p.t<6);
 }
 function explode(pr){
-  SFX.boom();const boomS=Math.max(104,P.skillRad*1.3);spawnVfx('boom',pr.x,pr.y-boomS*.56,boomS,false,-Math.PI/2); /* fogo em pe: a folha original e horizontal */ shake=Math.max(shake,9);burst(pr.x,pr.y,46,'#ff8a3c',390,.65,6);burst(pr.x,pr.y,24,'#ffc44d',260,.5,5);burst(pr.x,pr.y,16,'#5a4a42',180,.9,8,-120);
+  // explosão elemental (v18): crescentes do elemento no lugar do efeito
+  // de fogo antigo, que ficava de cabeça pra baixo
+  SFX.boom();shake=Math.max(shake,9);
+  spawnElementBurst(pr.element||'fire',pr.x,pr.y,Math.max(92,P.skillRad*1.12));
   waves.push({x:pr.x,dir:1,dmg:0,t:.9,visualOnly:true});
-  for(const e of enemies){if(e.dead)continue;const d=Math.hypot(e.x+e.w/2-pr.x,e.y+e.h/2-pr.y);if(d<P.skillRad+e.w/2)damageEnemy(e,pr.dmg*rand(.9,1.15),Math.random()<P.crit,Math.sign(e.x+e.w/2-pr.x)||1,true)}
+  for(const e of enemies){if(e.dead)continue;const d=Math.hypot(e.x+e.w/2-pr.x,e.y+e.h/2-pr.y);
+    if(d<P.skillRad+e.w/2){damageEnemy(e,pr.dmg*rand(.9,1.15),Math.random()<P.crit,Math.sign(e.x+e.w/2-pr.x)||1,true);
+      if((pr.element==='soul'||pr.element==='poison')&&!e.dead){e.poisonT=3.5;e.poisonDps=Math.max(e.poisonDps||0,7*P.skillMul)}}}
 }
 function updatePickups(dt){
   const pcx=P.x+P.w/2,pcy=P.y+P.h/2;
@@ -3492,7 +3702,16 @@ function drawProj(pr){
   else if(pr.kind==='axe'){ctx.rotate(pr.t*22);ctx.fillStyle='#8a5a34';ctx.fillRect(-2,-13,4,26);
     ctx.fillStyle='#d8e2ea';ctx.beginPath();ctx.arc(0,-13,11,-.4,Math.PI+.4);ctx.fill();
     ctx.beginPath();ctx.arc(0,13,11,Math.PI-.4,2*Math.PI+.4);ctx.fill()}
-  else{flame(0,0,11,'#ffc44d','#ff6a2a');ctx.fillStyle='#2c2c34';ctx.beginPath();ctx.arc(0,3,8,0,7);ctx.fill()}
+  else{const E=ELEMENTS[pr.element]||ELEMENTS.fire;
+    const g=ctx.createRadialGradient(0,0,1,0,0,24);
+    g.addColorStop(0,E.core);g.addColorStop(.4,E.mid);g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill();
+    if(pr.element==='fire'||pr.element==='ultimate'||!pr.element)flame(0,0,11,E.mid,E.deep);
+    else if(pr.element==='lightning'){ctx.strokeStyle=E.core;ctx.lineWidth=2.4;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(3,-13);ctx.lineTo(-4,-2);ctx.lineTo(2,-1);ctx.lineTo(-3,13);ctx.stroke()}
+    else{ctx.fillStyle=E.mid;ctx.beginPath();ctx.arc(0,2,8,0,7);ctx.fill();
+      ctx.fillStyle=E.core;ctx.beginPath();ctx.arc(-2.5,-1,3,0,7);ctx.fill()}
+    ctx.fillStyle='rgba(20,16,28,.85)';ctx.beginPath();ctx.arc(0,5,5.5,0,7);ctx.fill()}
   ctx.restore();
 }
 function drawParticles(){
@@ -3931,6 +4150,8 @@ function drawDoorOutdoor(B){ // arco de galhos: a trilha continua
    Combo de 2 golpes (8+4 quadros), dash-attack pro golpe de impulso,
    dash/slide na esquiva (sem rolamento no pack), pulo/queda/dano/morte.
    Licenca: uso pessoal e comercial, pode modificar, sem redistribuir.
+   Necromante: desenho próprio gerado em código (gerarNecromante),
+   inspirado no print do Prototype Character 14 da CraftPix.
    As outras classes ainda não têm sprite (sprite:null no registro
    CLASSES): quando o asset chegar, é só preencher lá — ver CLASSES. ---- */
 function loadSpriteSet(sprite){
@@ -3956,6 +4177,145 @@ function applyClassSprite(cls){
   if(kp&&SPRITES[cls.sprite.prefix+'/idle'])
     kp.style.backgroundImage='url('+SPRITES[cls.sprite.prefix+'/idle']+')';
 }
+/* ---- Necromante (classe Sombria): personagem desenhada em código ----
+   Inspirada no print do Prototype Character 14 (CraftPix) que o Juan
+   mandou — figura pálida encapuzada com chamas verdes de alma nas mãos.
+   O download do pacote pede conta, então as folhas de sprite são
+   geradas aqui, no mesmo formato da Guerreira (quadros 96x56, pés em
+   36,54) e com todas as animações: idle, correr, pulo, queda, combo
+   de foice, golpe de impulso, dash, slide, dano e morte dissolvendo
+   em almas. */
+function necroFlame(g,x,y,s){
+  const layers=[['#57c93a',1],['#b6ff4d',.68],['#f2ffe0',.38]];
+  for(const L of layers){const k=s*L[1];g.fillStyle=L[0];g.beginPath();
+    g.moveTo(x,y-k*1.7);
+    g.quadraticCurveTo(x+k*.85,y-k*.5,x+k*.5,y+k*.35);
+    g.quadraticCurveTo(x+k*.25,y+k*.8,x,y+k*.8);
+    g.quadraticCurveTo(x-k*.25,y+k*.8,x-k*.5,y+k*.35);
+    g.quadraticCurveTo(x-k*.85,y-k*.5,x,y-k*1.7);
+    g.fill();}
+}
+function drawNecroFrame(g,ox,pose){
+  const bob=pose.bob||0,lean=pose.lean||0,crouch=pose.crouch||0;
+  const hipY=-16+bob+crouch,shY=-27+bob+crouch;
+  const sway=pose.sway||0;
+  g.save();g.translate(ox+36,54+(pose.sink||0));
+  g.globalAlpha=pose.alpha==null?1:pose.alpha;
+  g.lineJoin='round';
+  const limb=(x1,y1,x2,y2,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';
+    g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
+  if(pose.trail){ // rastro espectral do dash/impulso
+    g.save();g.globalAlpha*=.28;g.translate(-11,1);
+    g.fillStyle='#4a3a75';g.beginPath();
+    g.moveTo(-8+lean,shY);g.lineTo(9+lean,shY+1);g.lineTo(13,-1);
+    g.lineTo(-15,-1);g.closePath();g.fill();g.restore();}
+  // braço de trás + chama
+  const shBx=-4+lean*.7,shBy=shY+3;
+  const hBx=shBx+Math.cos(pose.armB)*12,hBy=shBy+Math.sin(pose.armB)*12;
+  limb(shBx,shBy,hBx,hBy,5,'#241c42');
+  g.fillStyle='#cfd4f2';g.beginPath();g.arc(hBx,hBy,2.5,0,7);g.fill();
+  necroFlame(g,hBx,hBy-3,(pose.flame||5)*.8);
+  // pernas e botas
+  limb(-1,hipY,pose.legB,-2,4.4,'#241c42');
+  limb(2,hipY,pose.legF,-2,4.4,'#2e2450');
+  g.fillStyle='#171126';
+  g.fillRect(pose.legB-2,-3.4,7,3.4);g.fillRect(pose.legF-2,-3.4,7,3.4);
+  // manto esfarrapado
+  const hemF=13+sway,hemB=-14-sway;
+  g.fillStyle='#2e2450';g.strokeStyle='#14102a';g.lineWidth=1.2;
+  g.beginPath();
+  g.moveTo(-7+lean*.5,shY);g.lineTo(8+lean,shY+1);g.lineTo(hemF,-1);
+  g.lineTo(hemF-6,-4.5);g.lineTo(hemF-11,-.5);g.lineTo(hemF-17,-5);
+  g.lineTo(hemB+6,-.5);g.lineTo(hemB+2,-4.5);g.lineTo(hemB,-1);
+  g.closePath();g.fill();g.stroke();
+  g.fillStyle='#4a3a75';g.beginPath(); // painel frontal claro
+  g.moveTo(1+lean,shY+1);g.lineTo(8+lean,shY+1);g.lineTo(hemF,-1);
+  g.lineTo(hemF-8,-1);g.closePath();g.fill();
+  g.strokeStyle='#b6ff4d';g.lineWidth=1.3;g.beginPath(); // filete verde
+  g.moveTo(8+lean,shY+2);g.lineTo(hemF-1,-2);g.stroke();
+  g.fillStyle='#1d1736';g.fillRect(-6+lean*.6,hipY-2,15,3.6); // cinto
+  g.fillStyle='#e8e4f5';g.beginPath();g.arc(3+lean*.7,hipY-.2,2.3,0,7);g.fill(); // caveirinha
+  g.fillStyle='#171126';g.fillRect(1.6+lean*.7,hipY-1.2,1.1,1.4);g.fillRect(4+lean*.7,hipY-1.2,1.1,1.4);
+  // capuz + máscara pálida
+  const hx=3+lean,hy=-32+bob+crouch;
+  g.fillStyle='#3a2d63';g.strokeStyle='#14102a';g.lineWidth=1.2;
+  g.beginPath();
+  g.moveTo(hx-9,hy+5);g.lineTo(hx-7,hy-6);g.lineTo(hx-1,hy-10);
+  g.lineTo(hx+6,hy-8);g.lineTo(hx+9,hy-2);g.lineTo(hx+7,hy+6);
+  g.lineTo(hx+1,hy+8);g.lineTo(hx-5,hy+7);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#e8e4f5';g.beginPath();g.ellipse(hx+2.5,hy,4.8,6.2,0,0,7);g.fill();
+  g.fillStyle='#57c93a';
+  g.beginPath();g.arc(hx+3.4,hy-1.2,1.25,0,7);g.fill();
+  g.beginPath();g.arc(hx+6.4,hy-1.2,1.05,0,7);g.fill();
+  g.fillStyle='#2e2450';g.fillRect(hx+3.4,hy+3.4,3.4,1.1);
+  // braço da frente, foice e chama
+  const shFx=6+lean,shFy=shY+3;
+  const hFx=shFx+Math.cos(pose.armF)*13,hFy=shFy+Math.sin(pose.armF)*13;
+  if(pose.scythe!=null){
+    const a=pose.scythe,dx=Math.cos(a),dy=Math.sin(a);
+    limb(hFx-dx*11,hFy-dy*11,hFx+dx*21,hFy+dy*21,2.6,'#3a2a1c');
+    const tx=hFx+dx*21,ty=hFy+dy*21;
+    g.strokeStyle='#dfffd0';g.lineWidth=3.2;g.lineCap='round';
+    g.beginPath();g.arc(tx-dy*3,ty+dx*3,11,a-1.9,a+.55);g.stroke();
+    g.strokeStyle='#b6ff4d';g.lineWidth=1.5;
+    g.beginPath();g.arc(tx-dy*3,ty+dx*3,12.6,a-1.85,a+.5);g.stroke();
+  }
+  limb(shFx,shFy,hFx,hFy,5.4,'#3a2d63');
+  g.fillStyle='#e8e4f5';g.beginPath();g.arc(hFx,hFy,2.7,0,7);g.fill();
+  necroFlame(g,hFx+2,hFy-4,pose.flame||5.5);
+  if(pose.orbs){ // almas subindo (morte)
+    for(let i=0;i<pose.orbs;i++){
+      const ox2=Math.sin(i*2.4)*13,oy2=-8-i*5-(pose.sink||0)*1.6;
+      necroFlame(g,ox2,oy2,3.6);}
+  }
+  g.restore();
+}
+function gerarNecromante(){
+  if(SPRITES['necro/idle'])return;
+  const P=(o)=>Object.assign({bob:0,lean:1,crouch:0,legF:5,legB:-5,
+    armF:.55,armB:2.55,scythe:-1.25,flame:5.5,sway:0},o||{});
+  const anims={
+    idle:{n:6,pose:f=>{const ph=f/6*Math.PI*2;
+      return P({bob:Math.sin(ph)*.9,armF:.55+Math.sin(ph)*.1,
+        armB:2.55-Math.sin(ph)*.1,flame:5.5+Math.sin(ph*2)*1.1,sway:Math.sin(ph)*.8});}},
+    run:{n:8,pose:f=>{const ph=f/8*Math.PI*2,s=Math.sin(ph);
+      return P({bob:-Math.abs(Math.cos(ph))*1.7,lean:4.5,legF:s*10.5,legB:-s*10.5,
+        armF:.45+s*.55,armB:2.7-s*.55,scythe:-1.05+s*.18,sway:s*2.2,flame:5});}},
+    jump:{n:5,pose:f=>P({bob:-2+f*.4,lean:2.5,legF:7.5,legB:-3.5,crouch:1,
+      armF:-.75+f*.12,armB:3.35,scythe:-1.7,sway:1.5})},
+    fall:{n:3,pose:f=>P({bob:-.5,lean:2,legF:6.5,legB:-7.5,
+      armF:-.25-f*.1,armB:3.05,scythe:-1.5,sway:3,flame:6.5})},
+    attack1:{n:8,pose:f=>{
+      const arm=[.5,-.9,-2.15,-1.2,.35,.95,.8,.55][f];
+      const lean=[1,-1.5,-2.5,1.5,5.5,6.5,4,2][f];
+      return P({lean:lean,legF:f<3?3:9,legB:-7,armF:arm,armB:2.8,
+        scythe:arm-.35,flame:f>=3&&f<=5?8:5.5,bob:f>=3&&f<=5?-.8:0});}},
+    attack2:{n:4,pose:f=>{
+      const arm=[1.25,.4,-1.1,-1.95][f];
+      return P({lean:[2,4,5.5,3][f],legF:9,legB:-6,armF:arm,armB:2.4,
+        scythe:arm-.3,flame:7.5});}},
+    dashatk:{n:10,pose:f=>P({lean:8.5,crouch:1.5,legF:11.5,legB:-11.5,
+      armF:-.08,armB:2.95,scythe:-.12,trail:true,flame:8,sway:3})},
+    dash:{n:7,pose:f=>P({lean:9,crouch:3,legF:-7,legB:-13,
+      armF:2.2,armB:2.9,scythe:null,trail:true,flame:7,sway:4})},
+    slide:{n:5,pose:f=>P({lean:-3,crouch:9.5,legF:13.5,legB:-5,
+      armF:2.35,armB:2.7,scythe:null,flame:6,sway:5})},
+    hit:{n:4,pose:f=>P({lean:-6+f*1.4,bob:1,legF:3,legB:-8,
+      armF:-1.5+f*.5,armB:2.0,scythe:-1.9,flame:4})},
+    death:{n:11,pose:f=>P({lean:1-f*.5,crouch:f*.85,sink:f*1.05,
+      alpha:Math.max(.12,1-f/12.5),legF:5,legB:-5,
+      armF:.55+f*.16,armB:2.55-f*.1,scythe:f<4?-1.25+f*.3:null,
+      flame:Math.max(2,6-f*.45),orbs:Math.min(6,1+Math.floor(f/2))})}
+  };
+  Object.keys(anims).forEach(name=>{
+    const a=anims[name],c=document.createElement('canvas');
+    c.width=a.n*96;c.height=56;
+    const g=c.getContext('2d');
+    for(let f=0;f<a.n;f++)drawNecroFrame(g,f*96,a.pose(f));
+    SPRITES['necro/'+name]=c.toDataURL('image/png');
+  });
+}
+gerarNecromante();
 applyClassSprite(currentClass());
 const K_SCALE=2,K_AX=36,K_AY=54,K_FW=96,K_FH=56; // quadros 96x56, pes em (36,54); corpo ~66px na tela
 function groundBelow(x,feet){
@@ -4075,7 +4435,7 @@ function drawPlayer(){
   const sy=1+clamp((P.squash||0)+stretch,-.18,.22),sx=1-(sy-1)*.62;
   ctx.scale(sx,sy);
   if(attacking&&at>.28&&at<.85){ // weapon-tinted arc over the baked slash crescent
-    const col=P.weapon.id==='daggers'?'183,140,255':P.weapon.id==='axe'?'255,150,60':'90,240,215';
+    const col=P.weapon.id==='daggers'?'183,140,255':P.weapon.id==='axe'?'255,150,60':P.weapon.id==='scythe'?'150,255,90':'90,240,215';
     const alpha=Math.sin(Math.PI*clamp((at-.28)/.57,0,1)),R=P.weapon.range+18;
     ctx.lineCap='round';
     ctx.strokeStyle='rgba('+col+','+(.5*alpha)+')';ctx.lineWidth=5;
@@ -4329,7 +4689,8 @@ function updateHUD(){
   $('hpText').textContent=Math.ceil(P.hp)+' / '+P.maxHp;
   $('flaskN').textContent=P.flask;$('flaskPill').style.opacity=P.flask>0?1:.42;
   $('lowHp').classList.toggle('on',state==='play'&&pct<28&&!P.dead);
-  setPill('skillPill',ricon('fire','#ff8a3c')+' '+(P.skillCd<=0?'Pronta':P.skillCd.toFixed(1)+'s'));
+  const _se=ELEMENTS[P.skillElement]||ELEMENTS.fire;
+  setPill('skillPill',ricon(_se.icon,_se.mid)+' '+(P.skillCd<=0?'Pronta':P.skillCd.toFixed(1)+'s'));
   $('skillPill').classList.toggle('cdReady',P.skillCd<=0);
   setPill('parryPill',ricon('shield','#8fc2ff')+' '+(P.blocking?'Defendendo':P.counterT>0?'CONTRA!':'Pronta'));
   $('parryPill').classList.toggle('parryReady',P.parryT>0||P.blocking||P.counterT>0);
@@ -4353,6 +4714,7 @@ function startRun(){
   audio();startMusic();loadSamples();SFX.confirmSnd();
   P=newPlayer(classWeapon());roomIdx=0;runTime=0;kills=0;slowmo=1;endTimer=0;shake=0;hitstop=0;parts=[];floaters=[];
   treeOpen=false;show('treeOv',false);
+  mapOpen=false;show('mapOv',false);
   show('menuOv',false);show('endOv',false);show('pauseOv',false);show('classOv',false);
   $('hud').classList.add('on');$('touch').classList.add('on');
   state='play';genRoom(0);updateHUD();
@@ -4385,14 +4747,265 @@ function endRun(won){
   if(won)SFX.door();
 }
 function togglePause(){
+  if(mapOpen)return;
   if(state==='play'){state='pause';$('pauseStats').textContent=BIOMES[roomIdx].name+' · '+fmtTime(runTime)+' · '+kills+' inimigos · '+P.cells+' células · '+P.weapon.name;show('pauseOv',true)}
   else if(state==='pause'){state='play';show('pauseOv',false)}
 }
 function toMenu(){
-  state='menu';treeOpen=false;show('treeOv',false);show('endOv',false);show('pauseOv',false);show('classOv',false);
+  state='menu';treeOpen=false;mapOpen=false;show('mapOv',false);show('treeOv',false);show('endOv',false);show('pauseOv',false);show('classOv',false);
   $('hud').classList.remove('on');$('touch').classList.remove('on');show('menuOv',true);renderMeta();
   P=newPlayer(classWeapon());roomIdx=0;genRoom(0);
 }
+/* ================= MAPA DO MUNDO (v18) =================
+   Pergaminho de fantasia desenhado em código (no espírito do pacote
+   Fantasy Map Assets Lite que inspirou): ilha com a prisão murada de um
+   lado, terras livres/floresta do outro, rota pontilhada pelas 15 salas,
+   marcadores de chefe, onde a jogadora está na run e o recorde salvo.
+   Abre pelo menu, pela pausa, pelo botão do HUD ou com a tecla M.
+   No celular em pé o mapa gira pra vertical (rota de cima pra baixo). */
+const MAP_NODES=[
+ {x:105,y:415,label:'Celas',side:1},{x:175,y:478,label:'Esgotos',side:1},
+ {x:242,y:398,label:'Biblioteca',side:-1},{x:312,y:462,label:'Cripta',side:1},
+ {x:368,y:368,label:'Muralhas',side:-1},{x:432,y:442,label:'Forja',side:1},
+ {x:488,y:352,label:'Jardins',side:-1},{x:548,y:438,label:'Catacumbas',side:1},
+ {x:602,y:342,label:'Torre',side:-1},{x:652,y:432,label:'Carrasco',side:1},
+ {x:705,y:338,label:'Guardião',side:-1,dx:-20},{x:762,y:428,label:'Pátio',side:1},
+ {x:822,y:342,label:'Floresta',side:-1},{x:880,y:432,label:'Bosque',side:1},
+ {x:935,y:332,label:'Clareira',side:-1}];
+let mapOpen=false,mapFrom='menu',mapSel=0,mapPortrait=false;
+function mapBossName(i){return i===10?'GUARDIÃO DA PRISÃO':(MINI_ROOMS[i]?MINIS[MINI_ROOMS[i]].name:null)}
+function mapProgress(){
+  if(state==='play'||state==='pause'||state==='end')return{current:roomIdx,record:-1,inRun:true};
+  const best=Math.min(BIOMES.length,META.best|0);
+  return{current:-1,record:best>0?best-1:-1,inRun:false};
+}
+function mapNodeStatus(i,pr){
+  if(pr.inRun)return i<pr.current?'done':i===pr.current?'current':'future';
+  if((META.wins|0)>0)return i===BIOMES.length-1?'record':'done';
+  if(pr.record<0)return i===0?'start':'future';
+  return i<pr.record?'done':i===pr.record?'record':'future';
+}
+function mapStatusText(st){
+  return st==='current'?'⚑ Você está aqui':st==='done'?'✓ Concluída':
+    st==='record'?((META.wins|0)>0?'🏆 Fuga completa':'★ Seu recorde'):
+    st==='start'?'⚑ Ponto de partida':'Ainda não alcançada';
+}
+function renderMapDetail(){
+  const i=clamp(mapSel,0,BIOMES.length-1),pr=mapProgress(),boss=mapBossName(i);
+  $('mapDetail').innerHTML='<b>'+(i+1)+' · '+BIOMES[i].name+'</b>'+
+    '<span class="mdTag">'+mapStatusText(mapNodeStatus(i,pr))+'</span>'+
+    '<div class="mdSub">'+(boss?'☠ Chefe: '+boss+' · ':'')+SCENES[i].sub+' '+STORY[i].obj+'</div>';
+  const best=Math.min(BIOMES.length,META.best|0);
+  $('mapStatus').textContent=pr.inRun
+    ?'Sala '+(roomIdx+1)+'/'+BIOMES.length+' · '+BIOMES[roomIdx].name
+    :(META.wins|0)>0?'🏆 '+META.wins+' fuga(s) completa(s) · recorde '+best+'/'+BIOMES.length
+    :best>0?'★ Recorde: sala '+best+'/'+BIOMES.length+' · '+BIOMES[best-1].name
+    :'A jornada começa nas Celas — '+BIOMES.length+' salas até a liberdade';
+}
+function renderWorldMap(){
+  const svg=$('worldMap');if(!svg)return;
+  mapPortrait=innerHeight>innerWidth;
+  const W=mapPortrait?560:1000,H=mapPortrait?1000:560;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const T=(x,y)=>mapPortrait?[70+(y/560)*420,55+(x/1000)*890]:[x,y];
+  const P=(x,y)=>{const q=T(x,y);return q[0].toFixed(1)+','+q[1].toFixed(1)};
+  const rng=mulberry(20261214);
+  const smooth=pts=>{ // curva suave pelos pontos (Catmull-Rom -> Bézier)
+    if(pts.length<3)return 'M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+    let d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(let i=0;i<pts.length-1;i++){
+      const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+
+         ' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+
+         ' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);}
+    return d;};
+  const poly=pts=>pts.map(q=>P(q[0],q[1])).join(' ');
+  const nearNode=(x,y,d)=>MAP_NODES.some(n=>Math.hypot(n.x-x,n.y-y)<d);
+  let s='<defs>'+
+    '<radialGradient id="mapParch" cx="50%" cy="42%" r="75%">'+
+    '<stop offset="0%" stop-color="#ecd9ac"/><stop offset="62%" stop-color="#dec48f"/>'+
+    '<stop offset="100%" stop-color="#c2a068"/></radialGradient>'+
+    '<linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1">'+
+    '<stop offset="0%" stop-color="#e6d09c"/><stop offset="100%" stop-color="#d3b578"/></linearGradient></defs>';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="url(#mapParch)"/>';
+  // grade cartográfica
+  s+='<g stroke="rgba(101,67,33,.15)" stroke-width="1">';
+  for(let gx=100;gx<W;gx+=100)s+='<line x1="'+gx+'" y1="14" x2="'+gx+'" y2="'+(H-14)+'"/>';
+  for(let gy=100;gy<H;gy+=100)s+='<line x1="14" y1="'+gy+'" x2="'+(W-14)+'" y2="'+gy+'"/>';
+  s+='</g>';
+  // mar: ondinhas ao redor da ilha
+  s+='<g fill="none" stroke="rgba(74,110,102,.55)" stroke-width="2" stroke-linecap="round">';
+  [[70,84],[196,56],[372,50],[618,46],[856,54],[962,238],[54,300],[948,522],[120,536],[520,540]].forEach(q=>{
+    const c=T(q[0],q[1]);
+    s+='<path d="M'+(c[0]-15)+' '+c[1]+' q7.5 -8 15 0 q7.5 8 15 0"/>';});
+  s+='</g>';
+  // ilha
+  const coast=[[55,300],[80,190],[170,120],[300,95],[430,80],[560,95],[680,80],[800,105],[905,90],[960,170],[945,300],[965,420],[900,505],[760,525],[610,510],[470,530],[320,515],[180,530],[85,480],[45,390]];
+  const coastPts=coast.map(q=>T(q[0],q[1]));
+  s+='<path d="'+smooth(coastPts.concat([coastPts[0],coastPts[1]]))+' Z" fill="url(#mapLand)" stroke="#8a6a3b" stroke-width="3"/>';
+  // terras livres (floresta) em verde
+  const forest=[[725,110],[820,90],[930,120],[960,240],[940,400],[900,500],[790,520],[730,450],[745,330],[720,220]];
+  const forestPts=forest.map(q=>T(q[0],q[1]));
+  s+='<path d="'+smooth(forestPts.concat([forestPts[0],forestPts[1]]))+' Z" fill="rgba(110,150,80,.4)"/>';
+  // neve da cripta
+  const snow=T(312,438);
+  s+='<ellipse cx="'+snow[0]+'" cy="'+snow[1]+'" rx="'+(mapPortrait?58:96)+'" ry="'+(mapPortrait?92:56)+'" fill="rgba(238,246,244,.55)"/>';
+  // montanhas ao norte + perto da torre
+  const mtn=(x,y,sz)=>{const c=T(x,y);
+    return '<path d="M'+(c[0]-sz)+' '+c[1]+' L'+c[0]+' '+(c[1]-sz*1.25)+' L'+(c[0]+sz)+' '+c[1]+' Z" fill="#9a8663" stroke="#5d4a2e" stroke-width="1.6"/>'+
+      '<path d="M'+(c[0]-sz*.34)+' '+(c[1]-sz*.82)+' L'+c[0]+' '+(c[1]-sz*1.25)+' L'+(c[0]+sz*.34)+' '+(c[1]-sz*.82)+' L'+(c[0]+sz*.12)+' '+(c[1]-sz*.94)+' L'+c[0]+' '+(c[1]-sz*.8)+' L'+(c[0]-sz*.14)+' '+(c[1]-sz*.96)+' Z" fill="#f4efe2"/>';};
+  for(let x=150;x<=690;x+=52)s+=mtn(x+rng()*22-11,168+rng()*36,24+rng()*15);
+  s+=mtn(566,282,26)+mtn(640,272,21)+mtn(858,196,24)+mtn(918,214,19);
+  // pinheiros e árvores
+  const pine=(x,y,sz,col)=>{const c=T(x,y);
+    return '<g><rect x="'+(c[0]-1.6)+'" y="'+(c[1]-sz*.24)+'" width="3.2" height="'+(sz*.26)+'" fill="#5d4020"/>'+
+    '<path d="M'+(c[0]-sz*.52)+' '+(c[1]-sz*.18)+' L'+c[0]+' '+(c[1]-sz)+' L'+(c[0]+sz*.52)+' '+(c[1]-sz*.18)+' Z" fill="'+col+'" stroke="rgba(46,74,38,.7)" stroke-width="1"/></g>';};
+  const roundTree=(x,y,sz,col)=>{const c=T(x,y);
+    return '<g><rect x="'+(c[0]-1.8)+'" y="'+(c[1]-sz*.4)+'" width="3.6" height="'+(sz*.42)+'" fill="#5d4020"/>'+
+    '<circle cx="'+c[0]+'" cy="'+(c[1]-sz*.68)+'" r="'+(sz*.52)+'" fill="'+col+'" stroke="rgba(46,74,38,.65)" stroke-width="1"/>'+
+    '<circle cx="'+(c[0]-sz*.34)+'" cy="'+(c[1]-sz*.44)+'" r="'+(sz*.34)+'" fill="'+col+'"/></g>';};
+  for(let i=0;i<64;i++){const x=742+rng()*208,y=128+rng()*372;
+    if(nearNode(x,y,44))continue;
+    s+=rng()<.62?pine(x,y,17+rng()*15,rng()<.5?'#3e6b34':'#2e5a3a'):roundTree(x,y,16+rng()*13,rng()<.5?'#5d8a3c':'#6f9a44');}
+  for(let i=0;i<16;i++){const x=448+rng()*128,y=262+rng()*66;
+    if(nearNode(x,y,40))continue;s+=roundTree(x,y,14+rng()*10,'#7aa64a');}
+  for(let i=0;i<15;i++){const x=238+rng()*150,y=382+rng()*118;
+    if(nearNode(x,y,42))continue;s+=pine(x,y,15+rng()*12,'#7d9a8c');}
+  for(let i=0;i<12;i++){const x=120+rng()*560,y=210+rng()*70;
+    if(nearNode(x,y,42))continue;s+=pine(x,y,13+rng()*10,'#5d7a52');}
+  // fortaleza das celas
+  {const c=T(105,415);
+   s+='<g stroke="#4a3a26" stroke-width="1.8">'+
+    '<rect x="'+(c[0]-48)+'" y="'+(c[1]-72)+'" width="96" height="66" fill="#a08a68"/>'+
+    '<rect x="'+(c[0]-58)+'" y="'+(c[1]-92)+'" width="24" height="86" fill="#8d795c"/>'+
+    '<rect x="'+(c[0]+34)+'" y="'+(c[1]-92)+'" width="24" height="86" fill="#8d795c"/>'+
+    '<path d="M'+(c[0]-58)+' '+(c[1]-92)+' h24 M'+(c[0]+34)+' '+(c[1]-92)+' h24" stroke-width="5" stroke-dasharray="6 5"/>'+
+    '<path d="M'+(c[0]-11)+' '+(c[1]-6)+' v-26 a11 11 0 0 1 22 0 v26 Z" fill="#3a2c1c"/>'+
+    '<rect x="'+(c[0]-50)+'" y="'+(c[1]-66)+'" width="7" height="12" fill="#3a2c1c"/>'+
+    '<rect x="'+(c[0]+43)+'" y="'+(c[1]-66)+'" width="7" height="12" fill="#3a2c1c"/></g>'+
+    '<path d="M'+c[0]+' '+(c[1]-72)+' v-24 l20 6 l-20 7" fill="#b03a2e" stroke="#6e2418" stroke-width="1.4"/>';}
+  // marcos: biblioteca, forja, catacumbas, torre, forca, arena
+  {const c=T(206,372);
+   s+='<g><rect x="'+(c[0]-13)+'" y="'+(c[1]-46)+'" width="26" height="48" fill="#8d795c" stroke="#4a3a26" stroke-width="1.6"/>'+
+    '<path d="M'+(c[0]-17)+' '+(c[1]-46)+' L'+c[0]+' '+(c[1]-72)+' L'+(c[0]+17)+' '+(c[1]-46)+' Z" fill="#5d4a8a" stroke="#3a2c5a" stroke-width="1.6"/>'+
+    '<rect x="'+(c[0]-4)+'" y="'+(c[1]-34)+'" width="8" height="12" fill="#ffd94d"/></g>';}
+  {const c=T(470,478);
+   s+='<g><rect x="'+(c[0]-16)+'" y="'+(c[1]-24)+'" width="32" height="26" fill="#7d6a52" stroke="#4a3a26" stroke-width="1.6"/>'+
+    '<rect x="'+(c[0]+6)+'" y="'+(c[1]-48)+'" width="9" height="26" fill="#6b5a44" stroke="#4a3a26" stroke-width="1.4"/>'+
+    '<circle cx="'+(c[0]+10)+'" cy="'+(c[1]-56)+'" r="6" fill="rgba(120,110,100,.55)"/>'+
+    '<circle cx="'+(c[0]+16)+'" cy="'+(c[1]-68)+'" r="8" fill="rgba(120,110,100,.4)"/>'+
+    '<path d="M'+(c[0]-8)+' '+(c[1]+2)+' q4 -13 8 0 q4 -17 8 0" fill="#ff8a3c"/></g>';}
+  [[512,478],[534,486],[566,480]].forEach(q=>{const c=T(q[0],q[1]);
+    s+='<path d="M'+(c[0]-8)+' '+c[1]+' v-15 a8 8 0 0 1 16 0 v15 Z" fill="#b8ab90" stroke="#6b5a44" stroke-width="1.4"/>';});
+  {const c=T(640,318);
+   s+='<g><rect x="'+(c[0]-11)+'" y="'+(c[1]-62)+'" width="22" height="64" fill="#8d795c" stroke="#4a3a26" stroke-width="1.6"/>'+
+    '<path d="M'+(c[0]-15)+' '+(c[1]-62)+' L'+c[0]+' '+(c[1]-86)+' L'+(c[0]+15)+' '+(c[1]-62)+' Z" fill="#3d4a6b" stroke="#26304a" stroke-width="1.6"/>'+
+    '<circle cx="'+c[0]+'" cy="'+(c[1]-46)+'" r="6" fill="#ffd94d" stroke="#8a6a1a" stroke-width="1.4"/>'+
+    '<path d="M'+(c[0]+22)+' '+(c[1]-84)+' l-9 17 h7 l-8 15 l17 -19 h-7 l7 -13 Z" fill="#ffe94d" stroke="#c9a227" stroke-width="1.2"/></g>';}
+  {const c=T(616,470);
+   s+='<g stroke="#4a3420" stroke-width="4" stroke-linecap="round"><path d="M'+c[0]+' '+c[1]+' v-52 h30"/><path d="M'+(c[0]+30)+' '+(c[1]-52)+' v13" stroke-width="2.4"/></g>'+
+    '<circle cx="'+(c[0]+30)+'" cy="'+(c[1]-31)+'" r="7" fill="none" stroke="#4a3420" stroke-width="2.4"/>';}
+  {const c=T(705,338);
+   s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="40" fill="none" stroke="rgba(140,50,36,.65)" stroke-width="2.6" stroke-dasharray="7 6"/>';}
+  // muralha da prisão com portão (a rota cruza entre o Guardião e o Pátio)
+  {const a=T(732,118),b=T(732,358),c2=T(732,408),d=T(732,502);
+   s+='<g stroke="#7d6a4f" stroke-width="11" stroke-linecap="round">'+
+    '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'+
+    '<line x1="'+c2[0]+'" y1="'+c2[1]+'" x2="'+d[0]+'" y2="'+d[1]+'"/></g>'+
+    '<g stroke="#5d4a2e" stroke-width="2"><line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'+
+    '<line x1="'+c2[0]+'" y1="'+c2[1]+'" x2="'+d[0]+'" y2="'+d[1]+'"/></g>';
+   [b,c2].forEach(q=>{s+='<rect x="'+(q[0]-9)+'" y="'+(q[1]-9)+'" width="18" height="18" fill="#8d795c" stroke="#4a3a26" stroke-width="1.8"/>';});
+   const mid=T(732,238);
+   s+=mapPortrait
+     ?'<text class="mapLbl" x="'+mid[0]+'" y="'+(mid[1]-14)+'" font-size="16" text-anchor="middle">Muralha</text>'
+     :'<text class="mapLbl" x="'+(mid[0]-14)+'" y="'+mid[1]+'" font-size="16" text-anchor="middle" transform="rotate(-90 '+(mid[0]-14)+' '+mid[1]+')">Muralha da Prisão</text>';}
+  // nomes das regiões + mar
+  {const a=mapPortrait?[150,382]:T(368,196),b=mapPortrait?[168,812]:T(862,196),sea=T(500,44);
+   s+='<text class="mapRegion" x="'+a[0]+'" y="'+a[1]+'" font-size="'+(mapPortrait?21:29)+'" text-anchor="middle">PRISÃO ETERNA</text>'+
+      '<text class="mapRegion" x="'+b[0]+'" y="'+b[1]+'" font-size="'+(mapPortrait?20:23)+'" text-anchor="middle" style="fill:rgba(58,92,46,.8)">TERRAS LIVRES</text>'+
+      (mapPortrait?'':'<text class="mapSeaLbl" x="'+sea[0]+'" y="'+sea[1]+'" font-size="16" text-anchor="middle">~ mar do esquecimento ~</text>');}
+  // rosa dos ventos
+  {const cx=mapPortrait?56:76,cy=76;
+   s+='<g transform="translate('+cx+' '+cy+')">'+
+    '<circle r="27" fill="rgba(242,224,182,.5)" stroke="#8a6a3b" stroke-width="1.6"/>'+
+    '<path d="M0 -27 L6 0 L0 27 L-6 0 Z" fill="#8a6a3b"/>'+
+    '<path d="M-27 0 L0 -6 L27 0 L0 6 Z" fill="#b8945e"/>'+
+    '<circle r="4" fill="#6e5228"/>'+
+    '<text class="mapLbl" y="-33" font-size="17" text-anchor="middle">N</text></g>';}
+  // rota pontilhada + trecho já percorrido
+  const nodePts=MAP_NODES.map(n=>T(n.x,n.y));
+  const pr=mapProgress();
+  const reached=pr.inRun?pr.current:((META.wins|0)>0?BIOMES.length-1:pr.record);
+  s+='<path d="'+smooth(nodePts)+'" fill="none" stroke="rgba(243,226,184,.85)" stroke-width="7" stroke-linecap="round"/>';
+  s+='<path d="'+smooth(nodePts)+'" fill="none" stroke="#7a4a21" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0.1 11"/>';
+  if(reached>0)s+='<path d="'+smooth(nodePts.slice(0,reached+1))+'" fill="none" stroke="#5d8a3c" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0.1 11"/>';
+  // X do tesouro/liberdade na clareira
+  {const c=T(970,358);
+   s+='<g stroke="#b03a2e" stroke-width="5" stroke-linecap="round"><path d="M'+(c[0]-11)+' '+(c[1]-11)+' L'+(c[0]+11)+' '+(c[1]+11)+' M'+(c[0]+11)+' '+(c[1]-11)+' L'+(c[0]-11)+' '+(c[1]+11)+'"/></g>';}
+  // marcadores das salas
+  MAP_NODES.forEach((n,i)=>{
+    const c=nodePts[i],st=mapNodeStatus(i,pr),boss=!!mapBossName(i);
+    const r=boss?20:16.5;
+    const fill=st==='done'?'#6f9a4e':st==='current'?'#e8a33d':st==='record'?'#d9b45b':boss?'#e0bfa0':'#e9d9ae';
+    const op=st==='future'?.78:1;
+    s+='<g class="mapNode" data-i="'+i+'" tabindex="0" role="button" aria-label="'+(i+1)+' '+BIOMES[i].name+(boss?' — chefe '+mapBossName(i):'')+' — '+mapStatusText(st)+'">'+
+      '<title>'+BIOMES[i].name+'</title>';
+    if(st==='current')s+='<circle class="mapPulse" cx="'+c[0]+'" cy="'+c[1]+'" r="'+(r+6)+'" fill="none" stroke="#c9541e" stroke-width="3"/>';
+    if(i===mapSel)s+='<circle class="nodeSel" cx="'+c[0]+'" cy="'+c[1]+'" r="'+(r+6.5)+'" fill="none" stroke="#7a4a21" stroke-width="2.4" stroke-dasharray="5 4"/>';
+    s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" fill="'+fill+'" fill-opacity="'+op+'" stroke="#5d3f1e" stroke-width="2.6"/>';
+    s+='<text x="'+c[0]+'" y="'+(c[1]+(boss?6:5.5))+'" font-size="'+(boss?17:15)+'" font-weight="900" text-anchor="middle" fill="'+(st==='done'?'#f4ffe8':'#43301a')+'" style="font-family:\'Alegreya Sans\',sans-serif">'+(boss?'☠':(i+1))+'</text>';
+    if(boss&&st==='done')s+='<circle cx="'+(c[0]+r*.78)+'" cy="'+(c[1]-r*.78)+'" r="8.5" fill="#5d8a3c" stroke="#f2e0b6" stroke-width="1.8"/><text x="'+(c[0]+r*.78)+'" y="'+(c[1]-r*.78+4)+'" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">✓</text>';
+    if(st==='record')s+='<text x="'+(c[0]+r*.85)+'" y="'+(c[1]-r*.7)+'" font-size="17" text-anchor="middle" fill="#c9541e" style="paint-order:stroke;stroke:rgba(242,224,182,.95);stroke-width:3px">★</text>';
+    if(st==='current'||st==='start'){
+      s+='<g><line x1="'+c[0]+'" y1="'+(c[1]-r+2)+'" x2="'+c[0]+'" y2="'+(c[1]-r-26)+'" stroke="#5d3f1e" stroke-width="3" stroke-linecap="round"/>'+
+        '<path d="M'+c[0]+' '+(c[1]-r-26)+' l24 7 l-24 8 Z" fill="#b03a2e" stroke="#6e2418" stroke-width="1.4"/></g>';}
+    if(mapPortrait){
+      s+='<text class="mapLbl" x="'+(c[0]-r-9)+'" y="'+(c[1]+6)+'" font-size="20" text-anchor="end" opacity="'+op+'">'+n.label+'</text>';
+    }else{
+      const ly=c[1]+(n.side<0?-(r+12):(r+24));
+      s+='<text class="mapLbl" x="'+(c[0]+(n.dx||0))+'" y="'+ly+'" font-size="18" text-anchor="middle" opacity="'+op+'">'+n.label+'</text>';
+    }
+    s+='</g>';
+  });
+  svg.innerHTML=s;
+  renderMapDetail();
+}
+function openWorldMap(from){
+  if(mapOpen||treeOpen)return;
+  mapFrom=from||state;mapOpen=true;
+  if(state==='play')state='pause'; // congela a run enquanto olha o pergaminho
+  const pr=mapProgress();
+  mapSel=pr.inRun?pr.current:(pr.record>=0?pr.record:0);
+  renderWorldMap();
+  show('mapOv',true);
+  audio();SFX.pick();
+}
+function closeWorldMap(){
+  if(!mapOpen)return;
+  mapOpen=false;show('mapOv',false);
+  if(mapFrom==='play'&&state==='pause')state='play';
+  audio();SFX.pick();
+}
+$('mapBtn').onclick=()=>openWorldMap('menu');
+$('pauseMapBtn').onclick=()=>openWorldMap('pause');
+$('mapHudBtn').onclick=()=>openWorldMap(state==='pause'?'pause':'play');
+$('mapClose').onclick=closeWorldMap;
+$('worldMap').addEventListener('click',e=>{
+  const g=e.target.closest?e.target.closest('.mapNode'):null;
+  if(!g)return;
+  mapSel=+g.dataset.i;audio();SFX.ui();renderWorldMap();
+});
+$('worldMap').addEventListener('keydown',e=>{
+  const g=e.target.closest?e.target.closest('.mapNode'):null;
+  if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mapSel=+g.dataset.i;renderWorldMap();}
+});
+let mapResizeT=null;
+addEventListener('resize',()=>{
+  if(!mapOpen)return;
+  clearTimeout(mapResizeT);
+  mapResizeT=setTimeout(()=>{if(mapOpen)renderWorldMap()},160);
+});
+
 /* ---- seleção de classe ---- */
 const CLASS_ART={guerreira:'a',cacadora:'a',feiticeira:'a',templario:'o',sombria:'a',alquimista:'o',errante:'a'};
 const SILHOUETTE='<svg class="silh" viewBox="0 0 60 84" aria-hidden="true"><path fill="currentColor" d="M30 4c6 0 10 4.6 10 10.4 0 3.4-1.4 6.2-3.6 8.1C43 25 47 30.4 48.6 38l3.2 15.4c.4 2-.8 3.8-2.8 4.2-1.9.4-3.8-.8-4.2-2.8L42.4 43l1.8 37H34l-2.2-24h-3.6L26 80H15.8L17.6 43l-2.4 11.6c-.4 2-2.3 3.2-4.2 2.8-2-.4-3.2-2.2-2.8-4.2L11.4 38C13 30.4 17 25 23.6 22.5 21.4 20.6 20 17.8 20 14.4 20 8.6 24 4 30 4z"/></svg>';
@@ -4432,7 +5045,9 @@ function renderClassScreen(){
   nm.style.color=cls.color;
   $('classDetailDesc').textContent=cls.desc+(cls.playable?'':' Personagem ainda em branco — aguardando o asset pra entrar na prisão.');
   var _cw=weaponById(cls.weapon);
-  $('classDetailFx').innerHTML=(_cw?'<div><b style="color:#ffe9b0">Arma da classe:</b> '+ricon(_cw.icon,'#ffb03a')+' '+_cw.name+' · '+_cw.stats.replace(/<br>/g,' · ')+'</div>':'')
+  const _el=ELEMENTS[cls.element]||ELEMENTS.wind;
+  $('classDetailFx').innerHTML='<div><b style="color:#ffe9b0">Elemento:</b> '+ricon(_el.icon,_el.mid)+' '+_el.glyph+' '+_el.name+' — cortes e habilidade com efeito de '+_el.name.toLowerCase()+'</div>'+
+    (_cw?'<div><b style="color:#ffe9b0">Arma da classe:</b> '+ricon(_cw.icon,'#ffb03a')+' '+_cw.name+' · '+_cw.stats.replace(/<br>/g,' · ')+'</div>':'')
     +'<b style="color:#ffe9b0">Bônus iniciais</b> (FOR '+cls.attrs.for+' · DES '+cls.attrs.des+' · INT '+cls.attrs.int+'):'+
     fxLinesHtml(classFx(cls))+
     '<div style="margin-top:4px;color:#9fc6bf">'+classStartText(cls)+' · build de passivas própria</div>';
@@ -4467,7 +5082,7 @@ function chooseClass(cls){
 function updateClassBtn(){
   const cls=currentClass();
   const b=$('classBtn');
-  if(b)b.innerHTML=ricon(cls.icon,cls.color)+' Classe · '+cls.name;
+  if(b){b.innerHTML=ricon(cls.icon,cls.color)+' '+cls.name;b.setAttribute('aria-label','Classe atual: '+cls.name+'. Trocar de classe')}
   const cn=$('charName');if(cn)cn.innerHTML=ricon(cls.icon,cls.color)+' '+cls.name;
 }
 $('classBtn').onclick=()=>openClassScreen();
@@ -4535,7 +5150,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v17';
+var APP_VER='prisao-eterna-v18';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
