@@ -370,7 +370,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <button class="ghostBtn" id="installBtn">📲 Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Cavaleiro <b>Fantasy Knight</b> por <a href="https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character" target="_blank" rel="noopener">aamatniekss</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v7</div>
+    <div class="credit">Cavaleiro <b>Fantasy Knight</b> por <a href="https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character" target="_blank" rel="noopener">aamatniekss</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v8</div>
   </div>
 </div>
 
@@ -1663,7 +1663,8 @@ function updatePlayer(dt){
     if(P.slideT<=0||!P.onGround)endSlide();
   }
   if(P.rollT>0){P.rollT-=dt;if(P.rollT<=0)P.momentumT=.55;if(P.dashing){P.vx=P.face*840;P.vy=0}else P.vy=Math.min(P.vy,60);
-    parts.push({x:P.x+P.w/2,y:P.y+P.h/2,vx:-P.face*40,vy:rand(-20,20),life:.32,t:0,r:15,c:'ghost',grav:0,face:P.face});
+    if(((P.ghostTick=(P.ghostTick||0)+1)%2)===0&&parts.length<partCap)
+      parts.push({x:P.x+P.w/2,y:P.y+P.h,vx:0,vy:0,life:.3,t:0,r:15,c:'ghost',grav:0,face:P.face,anim:P.animCur,phase:P.phaseCur});
   }else if(P.slideT>0){/* a deslizada controla o vx acima */}
   else{
     const sp=305*P.weapon.speed*P.speedMul*(P.blocking?.34:1),acc=P.onGround?2800:1850; // defendendo anda devagar
@@ -1732,6 +1733,8 @@ function updatePlayer(dt){
   if(!wasGround&&P.onGround&&prevVy>300){P.squashV-=clamp(prevVy/165,1.6,5.2);P.landT=.16;
     if(prevVy>520){burst(P.x+P.w/2,P.y+P.h,12,'#c9d8d2',170,.4,3.5,350);shake=Math.max(shake,2.5)}}
   if(Math.abs(P.vx)>240&&P.onGround&&Math.random()<.35)parts.push({x:P.x+P.w/2-P.face*12,y:P.y+P.h-3,vx:-P.face*rand(30,90),vy:rand(-60,-10),life:.35,t:0,r:rand(2,4),c:'rgba(200,220,215,.8)',grav:250});
+  if(P.atkT>0&&atkProg>.3&&atkProg<.75&&((P.ghostTick=(P.ghostTick||0)+1)%2)===0&&parts.length<partCap)
+    parts.push({x:P.x+P.w/2,y:P.y+P.h,vx:0,vy:0,life:.16,t:0,r:15,c:'ghost',grav:0,face:P.face,anim:P.animCur,phase:P.phaseCur,ga:.22});
   if(P.atkT>0&&atkProg>.32&&atkProg<.72&&Math.random()<.85){
     const sa=(P.atkCombo===2?-1:1)*rand(-.6,.9);
     parts.push({x:P.x+P.w/2+P.face*(34+rand(0,38)),y:P.y+22+Math.sin(sa)*40,vx:P.face*rand(60,190),vy:rand(-70,70),life:rand(.14,.3),t:0,r:rand(1.8,3.6),c:choice(['#eafff8','#9ff2e2','#ffc44d']),grav:0});
@@ -2406,7 +2409,13 @@ function drawParticles(){
   ctx.save();ctx.globalCompositeOperation='lighter';
   for(const p of parts){
     const a=1-p.t/p.life;
-    if(p.c==='ghost'){ctx.globalAlpha=a*.4;ctx.fillStyle='#37e0b0';ctx.beginPath();ctx.ellipse(p.x,p.y,15,26,p.face*.5,0,7);ctx.fill();ctx.globalAlpha=1;continue}
+    if(p.c==='ghost'){const gs=p.anim&&KNIGHT[p.anim];
+      if(gs&&gs.img.complete&&gs.img.naturalWidth){ // rastro com a pose real do cavaleiro
+        ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.face,1);ctx.globalAlpha=a*(p.ga||.34);
+        ctx.imageSmoothingEnabled=false;
+        ctx.drawImage(gs.img,clamp(Math.floor(p.phase||0),0,gs.frames-1)*120,0,120,80,-K_AX*K_SCALE,-K_AY*K_SCALE,120*K_SCALE,80*K_SCALE);
+        ctx.restore();ctx.globalAlpha=1;continue}
+      ctx.globalAlpha=a*.4;ctx.fillStyle='#37e0b0';ctx.beginPath();ctx.ellipse(p.x,p.y-28,15,26,p.face*.5,0,7);ctx.fill();ctx.globalAlpha=1;continue}
     if(p.c==='smoke'){ctx.globalAlpha=a*.16;ctx.fillStyle='#aebfc4';ctx.beginPath();ctx.arc(p.x,p.y,p.r*(2-a),0,7);ctx.fill();ctx.globalAlpha=1;continue}
     if(p.c==='ring'){ctx.globalAlpha=a*.75;ctx.strokeStyle='#ffe9b0';ctx.lineWidth=2.6*a+.6;ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1.7-a*.7),0,7);ctx.stroke();ctx.globalAlpha=1;continue}
     ctx.globalAlpha=a;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r*a+.6,0,7);ctx.fill();
@@ -2533,6 +2542,27 @@ function drawFallbackFigure(h,body,eyes,sword){
   if(sword){ctx.strokeStyle='#dfe9f2';ctx.lineWidth=Math.max(2.5,h*.045);ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(h*.16,-h*.48);ctx.lineTo(h*.52,-h*.78);ctx.stroke()}
 }
+/* ---- pacote de fluidez (v8): o pack tem poucos quadros por acao, entao o
+   movimento e suavizado por codigo, sem tocar em hitbox/timing:
+   - fase continua + crossfade pro proximo quadro (interpolacao)
+   - crossfade entre acoes (correr/pular/cair/atacar/esquivar/defender)
+   - inclinacao do corpo com mola (overshoot = follow-through), balanco
+     sincronizado com o ciclo, squash & stretch continuo e antecipacao/
+     recuperacao dos golpes por deslocamento visual */
+function kDraw(sheet,phase,loop,alpha){
+  if(!sheet||!sheet.img.complete||!sheet.img.naturalWidth)return false;
+  const n=sheet.frames,ph=loop?((phase%n)+n)%n:clamp(phase,0,n-1);
+  const f=Math.floor(ph),fr=ph-f;
+  const src=(P.hurtT>.14&&sheet.red)?sheet.red:sheet.img;
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(src,f*120,0,120,80,-K_AX*K_SCALE,-K_AY*K_SCALE,120*K_SCALE,80*K_SCALE);
+  const f2=loop?(f+1)%n:f+1;
+  if(fr>.03&&f2<n){const e=fr*fr*(3-2*fr); // quadro do meio: proximo entra suave
+    ctx.globalAlpha=alpha*e*.8;
+    ctx.drawImage(src,f2*120,0,120,80,-K_AX*K_SCALE,-K_AY*K_SCALE,120*K_SCALE,80*K_SCALE);
+    ctx.globalAlpha=alpha}
+  return true;
+}
 function drawPlayer(){
   const snap=v=>Math.round(v*SCALE)/SCALE; // sprite pixel art sem tremida
   const cx=snap(P.x+P.w/2),feet=snap(P.y+P.h);
@@ -2544,27 +2574,72 @@ function drawPlayer(){
   ctx.fillStyle='rgba(0,0,0,'+(.46-hgt*.0011)+')';
   ctx.beginPath();ctx.ellipse(cx,gy+4,27-hgt*.045,6-hgt*.011,0,0,7);ctx.fill();
   const attacking=P.atkT>0,at=attacking?clamp(1-P.atkT/(P.atkDur||.3),0,1):0;
-  let anim='idle',frame=0;
-  if(P.dead){P.deathT=(P.deathT||0)+frameDt;anim='death';frame=Math.min(9,Math.floor(P.deathT*11))}
+  // fase continua (float): o kDraw interpola entre o quadro atual e o proximo
+  let anim='idle',phase=0,loop=true;
+  if(P.dead){P.deathT=(P.deathT||0)+frameDt;anim='death';phase=Math.min(9,P.deathT*11);loop=false}
   else{
     P.deathT=0;
-    if(P.slideT>0){anim='slide';const sp=1-P.slideT/(P.slideDur||.5);frame=sp<.16?0:sp<.48?1:sp<.8?2:3}
-    else if(P.rollT>0){if(P.dashing){anim='dash';frame=Math.min(1,Math.floor((1-P.rollT/(P.rollDur||.22))*2))}else{anim='roll';frame=Math.min(11,Math.floor((1-P.rollT/.34)*12))}}
-    else if(attacking){
-      if(P.atkCombo===2||P.atkCombo===4){anim='attack2';frame=Math.min(5,Math.floor(at*6))}
-      else{anim='attack1';frame=at<.3?0:at<.52?1:at<.78?2:3}
+    if(P.slideT>0){anim='slide';loop=false;phase=clamp((1-P.slideT/(P.slideDur||.5))*3.6,0,3)}
+    else if(P.rollT>0){loop=false;
+      if(P.dashing){anim='dash';phase=clamp((1-P.rollT/(P.rollDur||.22))*1.9,0,1)}
+      else{anim='roll';phase=clamp((1-P.rollT/.34)*11.9,0,11)}}
+    else if(attacking){loop=false;
+      if(P.atkCombo===2||P.atkCombo===4){anim='attack2';phase=clamp(at*5.9,0,5)}
+      else{anim='attack1'; // antecipacao segura, golpe atravessa rapido, recuperacao assenta
+        phase=at<.3?(at/.3)*.85:at<.52?.85+((at-.3)/.22)*1.15:at<.78?2+((at-.52)/.26)*.85:2.85+((at-.78)/.22)*.15}
     }
-    else if(P.hurtT>0){anim='hit'}
-    else if(!P.onGround){anim=P.vy<-80?'jump':'fall';frame=Math.floor(time*9)%3}
-    else if(Math.abs(P.vx)>36){anim='run';frame=Math.floor(P.animT*2.1)%10}
-    else{anim='idle';frame=Math.floor(P.animT*8)%10}
+    else if(P.hurtT>0){anim='hit';loop=false}
+    else if(!P.onGround){loop=false; // pose segue o arco do pulo, nao um relogio
+      if(P.vy<-80){anim='jump';phase=(1-clamp((-P.vy-80)/710,0,1))*1.9}
+      else{anim='fall';phase=clamp((P.vy+80)/820,0,1)*1.9}}
+    else if(Math.abs(P.vx)>36){anim='run';phase=(P.animT*2.1)%10}
+    else{anim='idle';phase=(P.animT*8)%10}
   }
   const sheet=KNIGHT[anim];
+  const vdt=(state==='pause'||state==='upgrade')?0:Math.min(frameDt,.05)*(hitstop>0?.1:1)*slowmo;
+  // crossfade entre acoes: a pose anterior some enquanto a nova entra
+  if(P.animCur!==anim){
+    P.animPrev=P.animCur;P.phasePrev=P.phaseCur||0;P.loopPrev=!!P.loopCur;P.blendT=0;
+    P.blendDur=(anim==='hit'||anim==='death'||!P.animPrev)?0
+      :anim.indexOf('attack')===0?.055
+      :(anim==='roll'||anim==='dash'||anim==='slide')?.07:.13;
+    P.animCur=anim;
+  }
+  P.phaseCur=phase;P.loopCur=loop;
+  P.blendT=P.blendDur>0?Math.min(1,(P.blendT||0)+vdt/P.blendDur):1;
+  // corpo: inclinacao com mola + balanco + squash continuo (so visual)
+  let leanT=0,bobX=0,bobY=0,stretch=0;
+  const spd=Math.abs(P.vx);
+  if(anim==='run'){leanT=clamp(spd/305,0,1.15)*.085;
+    bobY=-Math.abs(Math.sin(phase/10*Math.PI*2))*2.4; // dois passos por ciclo
+    stretch=Math.sin(phase/10*Math.PI*4)*.012}
+  else if(anim==='idle'){leanT=Math.sin(time*1.7)*.012; // respiracao
+    bobY=Math.sin(time*2.3)*1.1;stretch=Math.sin(time*2.3)*.01}
+  else if(anim==='jump'){leanT=-.03+clamp(P.vx*P.face/305,-1,1)*.05;stretch=clamp(-P.vy/790,0,1)*.045}
+  else if(anim==='fall'){leanT=.05+clamp(P.vx*P.face/305,-1,1)*.05;stretch=-clamp(P.vy/900,0,1)*.03}
+  else if(anim==='dash'){leanT=.16;stretch=.05}
+  else if(anim==='slide'){leanT=-.04;stretch=-.02}
+  else if(anim==='hit'){leanT=-.14;bobX=-4}
+  if(attacking){ // antecipacao recua e abaixa, golpe avanca, recuperacao volta
+    if(at<.3){const k=at/.3;leanT=-.11*k;bobX=-3*k;bobY=1.6*k;stretch=-.03*k}
+    else if(at<.6){const k=(at-.3)/.3;leanT=-.11+.27*k;bobX=-3+9*k;bobY=1.6-3.2*k;stretch=.04}
+    else{const k=(at-.6)/.4;leanT=.16-.1*k;bobX=6-6*k;bobY=-1.6+1.6*k;stretch=.04*(1-k)}
+  }
+  if(P.blocking||P.parryT>0){leanT=-.07;bobY+=1.2;stretch-=.02} // firma o corpo atras do escudo
+  if(P.landT>0)bobY+=(P.landT/.16)*2.2; // assenta no pouso
+  if(P.flPrevFace!==undefined&&P.flPrevFace!==P.face){P.leanCur=-(P.leanCur||0);P.leanV=-(P.leanV||0)} // virada: corpo atrasa
+  P.flPrevFace=P.face;
+  if(P.flPrevGround===false&&P.onGround&&P.landT>0)P.leanV=(P.leanV||0)+clamp(spd/305,0,1)*.8;
+  P.flPrevGround=P.onGround;
+  P.leanV=(P.leanV||0)+((leanT-(P.leanCur||0))*150-(P.leanV||0)*15)*vdt; // mola subamortecida: overshoot
+  P.leanCur=(P.leanCur||0)+P.leanV*vdt;
   ctx.save();
-  if(P.iframes>0&&P.rollT<=0&&!P.dead&&Math.floor(time*18)%2===0)ctx.globalAlpha=.45;
+  const baseA=(P.iframes>0&&P.rollT<=0&&!P.dead&&Math.floor(time*18)%2===0)?.45:1;
+  ctx.globalAlpha=baseA;
   ctx.translate(cx,feet);ctx.scale(P.face,1);
-  if(P.onGround&&P.rollT<=0&&P.slideT<=0)ctx.rotate(clamp(Math.abs(P.vx)*.00016,0,.055)); // inclinacao correndo
-  const sy=1+clamp(P.squash||0,-.16,.2),sx=1-(sy-1)*.62;
+  ctx.translate(bobX,bobY);
+  ctx.rotate(P.leanCur||0);
+  const sy=1+clamp((P.squash||0)+stretch,-.18,.22),sx=1-(sy-1)*.62;
   ctx.scale(sx,sy);
   if(attacking&&at>.28&&at<.85){ // weapon-tinted arc over the baked slash crescent
     const col=P.weapon.id==='daggers'?'183,140,255':P.weapon.id==='axe'?'255,150,60':'90,240,215';
@@ -2586,8 +2661,12 @@ function drawPlayer(){
   }
   if(sheet.img.complete&&sheet.img.naturalWidth){
     ctx.imageSmoothingEnabled=false;
-    const src=(P.hurtT>.14&&sheet.red)?sheet.red:sheet.img;
-    ctx.drawImage(src,frame*120,0,120,80,-K_AX*K_SCALE,-K_AY*K_SCALE,120*K_SCALE,80*K_SCALE);
+    const be=P.blendT*P.blendT*(3-2*P.blendT);
+    let drew=false;
+    if(P.blendT<1&&P.animPrev&&KNIGHT[P.animPrev])drew=kDraw(KNIGHT[P.animPrev],P.phasePrev,P.loopPrev,baseA);
+    const ok=kDraw(sheet,phase,loop,baseA*(drew?Math.max(be,.02):1));
+    if(!ok&&!drew)drawFallbackFigure(66,P.hurtT>.14?'#ff4040':'#8fa3b8','#37e0b0',true);
+    ctx.globalAlpha=baseA;
     ctx.imageSmoothingEnabled=true;
   }else drawFallbackFigure(66,P.hurtT>.14?'#ff4040':'#8fa3b8','#37e0b0',true);
   /* Escudo mágico: escondido no resto do tempo. Ao defender/parry ele se
@@ -2899,7 +2978,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v7';
+var APP_VER='prisao-eterna-v8';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
