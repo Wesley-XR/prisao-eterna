@@ -62,27 +62,34 @@ button{font-family:inherit;cursor:pointer}
 #combo b.pop{animation:comboPop .22s ease-out}
 @keyframes comboPop{0%{transform:scale(1.45)}100%{transform:scale(1)}}
 #combo span{font-size:13px;letter-spacing:.2em;color:#ffe9b0}
-#sysBtns{position:absolute;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;pointer-events:auto}
-.sysBtn{width:44px;height:44px;border-radius:12px;border:1px solid rgba(140,230,220,.4);background:rgba(6,14,20,.75);color:#cfeeea;font-size:19px;font-weight:700}
+#sysBtns{position:absolute;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:10px;pointer-events:auto}
+.sysBtn{width:50px;height:50px;border-radius:14px;border:1.5px solid rgba(140,230,220,.45);background:linear-gradient(180deg,rgba(20,42,54,.88),rgba(6,14,20,.88));color:#cfeeea;font-size:21px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .07s,background .07s}
+.sysBtn:active{transform:scale(.92);background:rgba(45,180,160,.55)}
 /* ---------- Touch ---------- */
 #touch{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
 #touch.on{display:block}
-.tbtn{position:absolute;pointer-events:auto;width:66px;height:66px;transition:transform .06s,background .06s;border-radius:50%;border:1.5px solid rgba(160,240,230,.5);background:rgba(8,18,26,.55);color:#eafffb;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;user-select:none;-webkit-user-select:none;backdrop-filter:blur(2px)}
-.tbtn .ic{font-size:22px;line-height:1}
-.tbtn:active,.tbtn.held{background:rgba(45,180,160,.6);transform:scale(.92);border-color:rgba(200,255,245,.9)}
-.tbtn.big{width:84px;height:84px}
+.tbtn{--acc:160,240,230;position:absolute;pointer-events:auto;width:76px;height:76px;transition:transform .07s ease,box-shadow .12s,background .07s;border-radius:50%;border:2px solid rgba(var(--acc),.55);background:radial-gradient(circle at 50% 32%,rgba(38,72,88,.62),rgba(7,16,24,.58) 72%);color:#eafffb;font-weight:700;font-size:13px;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;backdrop-filter:blur(2px);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 16px rgba(0,0,0,.35);text-shadow:0 1px 4px #000}
+.tbtn::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(2,6,10,.74) calc(var(--cd,0)*1turn),transparent 0);pointer-events:none}
+.tbtn .ic{font-size:26px;line-height:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7))}
+.tbtn:active,.tbtn.held{background:radial-gradient(circle at 50% 35%,rgba(var(--acc),.78),rgba(var(--acc),.4) 75%);transform:scale(.9);border-color:rgba(255,255,255,.95);box-shadow:0 0 0 3px rgba(var(--acc),.35),0 0 24px rgba(var(--acc),.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.tbtn.big{width:96px;height:96px;font-size:14px}
+.tbtn.big .ic{font-size:32px}
+.tbtn.ready{box-shadow:0 0 0 2px rgba(var(--acc),.5),0 0 22px rgba(var(--acc),.6),0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.tbtn.empty{opacity:.45;filter:saturate(.3)}
+.tbtn .badge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 5px;border-radius:999px;background:linear-gradient(180deg,#ff8fa8,#d63a5a);border:1.5px solid rgba(255,255,255,.75);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.55);z-index:1}
+#tJump{--acc:125,255,176}#tRoll{--acc:190,160,255}#tSkill{--acc:255,122,60}
 #tLeft{left:14px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#tRight{left:92px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#tAtk{right:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-color:rgba(255,196,77,.7)}
-#tJump{right:104px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#tRoll{right:28px;bottom:calc(186px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#tRight{left:100px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#tAtk{--acc:255,196,77;right:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-color:rgba(255,196,77,.7)}
+#tJump{right:120px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#tRoll{right:28px;bottom:calc(200px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #tSkill{right:112px;bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#tFlask{right:196px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
-#tParry{right:196px;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:60px;height:60px;border-color:rgba(159,232,255,.75)}
+#tFlask{--acc:255,125,155;right:204px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:62px;height:62px}
+#tParry{--acc:159,232,255;right:202px;bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:68px;height:68px}
 body.noTouch #touch.on{display:none}
 html:fullscreen{background:#070b12}
 #rotateGoBtn:disabled{opacity:.65}
-@media(max-width:560px){#tFlask{right:16px;bottom:calc(268px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}#tParry{right:16px;bottom:calc(338px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:560px){#tFlask{right:16px;bottom:calc(284px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}#tParry{right:16px;bottom:calc(356px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .overlay{align-items:flex-start;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .flame{margin:4px auto 0;width:11px;height:11px}
 h1.title{font-size:37px}
@@ -146,17 +153,17 @@ h2.head{font-family:Cinzel,serif;font-weight:900;font-size:clamp(26px,5vw,42px);
   .hudTL{left:calc(12px + env(safe-area-inset-left,0px));width:min(300px,34vw)}
   .hudTR{right:calc(12px + env(safe-area-inset-right,0px))}
   #sysBtns{left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .sysBtn{width:38px;height:38px;font-size:16px}
+  .sysBtn{width:44px;height:44px;font-size:18px}
   #bossWrap{bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(560px,52vw)}
   #combo{top:20%}
   #tLeft{left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tRight{left:calc(94px + env(safe-area-inset-left,0px));bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tRight{left:calc(102px + env(safe-area-inset-left,0px));bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #tAtk{right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tJump{right:calc(108px + env(safe-area-inset-right,0px));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tRoll{right:calc(30px + env(safe-area-inset-right,0px));bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tSkill{right:calc(108px + env(safe-area-inset-right,0px));bottom:calc(102px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tFlask{right:calc(188px + env(safe-area-inset-right,0px));bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tParry{right:calc(186px + env(safe-area-inset-right,0px));bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tJump{right:calc(122px + env(safe-area-inset-right,0px));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tRoll{right:calc(30px + env(safe-area-inset-right,0px));bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tSkill{right:calc(120px + env(safe-area-inset-right,0px));bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tFlask{right:calc(206px + env(safe-area-inset-right,0px));bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tParry{right:calc(204px + env(safe-area-inset-right,0px));bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(orientation:landscape) and (max-height:540px){
   .overlay{padding:8px 14px;align-items:center}
@@ -180,14 +187,15 @@ h2.head{font-family:Cinzel,serif;font-weight:900;font-size:clamp(26px,5vw,42px);
   .barWrap{height:17px}#hpText{font-size:12.5px}
   .pill{font-size:12.5px;padding:1px 8px}
   #roomName{font-size:11.5px}
-  .tbtn{width:60px;height:60px;font-size:10.5px}.tbtn .ic{font-size:19px}
-  .tbtn.big{width:76px;height:76px}
-  #tRight{left:calc(82px + env(safe-area-inset-left,0px))}
-  #tJump{right:calc(98px + env(safe-area-inset-right,0px))}
-  #tRoll{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tSkill{right:calc(96px + env(safe-area-inset-right,0px));bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #tFlask{right:calc(166px + env(safe-area-inset-right,0px));width:48px;height:48px}
-  #tParry{right:calc(164px + env(safe-area-inset-right,0px));bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:54px;height:54px}
+  .tbtn{width:68px;height:68px;font-size:11.5px}.tbtn .ic{font-size:23px}
+  .tbtn.big{width:88px;height:88px;font-size:12.5px}.tbtn.big .ic{font-size:29px}
+  #tRight{left:calc(94px + env(safe-area-inset-left,0px))}
+  #tAtk{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tJump{right:calc(112px + env(safe-area-inset-right,0px));bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tRoll{right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tSkill{right:calc(110px + env(safe-area-inset-right,0px));bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #tFlask{right:calc(188px + env(safe-area-inset-right,0px));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:56px;height:56px}
+  #tParry{right:calc(186px + env(safe-area-inset-right,0px));bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:62px;height:62px}
   #dialog{top:calc(52px + env(safe-area-inset-top,0px));padding:6px 14px 8px}#dialogLine{font-size:15px}
   #objective{font-size:12px}
   #toast{top:13%}
@@ -256,19 +264,19 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
   <div id="combo"><b id="comboN">x0</b><span>COMBO</span></div>
   <div id="bossWrap"><div id="bossName">GUARDIÃO DA PRISÃO</div><div id="bossBarWrap"><div id="bossGhost"></div><div id="bossBar"></div></div></div>
   <div id="sysBtns">
-    <button class="sysBtn" id="pauseBtn" aria-label="Pausar" style="font-size:13px;letter-spacing:2px">▮▮</button>
+    <button class="sysBtn" id="pauseBtn" aria-label="Pausar" style="font-size:15px;letter-spacing:2px">▮▮</button>
     <button class="sysBtn" id="muteBtn" aria-label="Som">🔊</button>
   </div>
 </div>
 
 <div id="touch">
-  <button class="tbtn" id="tLeft"><span class="ic">◀</span></button>
-  <button class="tbtn" id="tRight"><span class="ic">▶</span></button>
+  <button class="tbtn" id="tLeft" aria-label="Mover para a esquerda"><span class="ic">◀</span></button>
+  <button class="tbtn" id="tRight" aria-label="Mover para a direita"><span class="ic">▶</span></button>
   <button class="tbtn big" id="tAtk"><span class="ic">⚔</span>ATACAR</button>
   <button class="tbtn" id="tJump"><span class="ic">⬆</span>PULAR</button>
   <button class="tbtn" id="tRoll"><span class="ic">↻</span>ESQUIVA</button>
   <button class="tbtn" id="tSkill"><span class="ic">🔥</span>SKILL</button>
-  <button class="tbtn" id="tFlask"><span class="ic">🧪</span></button>
+  <button class="tbtn" id="tFlask" aria-label="Usar frasco de cura"><span class="ic">🧪</span><span class="badge" id="tFlaskN">2</span></button>
   <button class="tbtn" id="tParry"><span class="ic">🛡</span>DEFESA</button>
 </div>
 
@@ -294,7 +302,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <button class="ghostBtn" id="installBtn">📲 Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Cavaleiro <b>Fantasy Knight</b> por <a href="https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character" target="_blank" rel="noopener">aamatniekss</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> (itch.io) · v2</div>
+    <div class="credit">Cavaleiro <b>Fantasy Knight</b> por <a href="https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character" target="_blank" rel="noopener">aamatniekss</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> (itch.io) · v3</div>
   </div>
 </div>
 
@@ -533,7 +541,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','ar
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 const touchState={};
-function bindTouch(id,action){const el=$(id);const on=e=>{e.preventDefault();audio();touchState[action]=true;pressed[action]=true;el.classList.add('held')};const off=e=>{e.preventDefault();touchState[action]=false;el.classList.remove('held')};
+function bindTouch(id,action){const el=$(id);const on=e=>{e.preventDefault();audio();if(action!=='left'&&action!=='right')buzz(6);touchState[action]=true;pressed[action]=true;el.classList.add('held')};const off=e=>{e.preventDefault();touchState[action]=false;el.classList.remove('held')};
   el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off);el.addEventListener('contextmenu',e=>e.preventDefault())}
 bindTouch('tLeft','left');bindTouch('tRight','right');bindTouch('tJump','jump');bindTouch('tAtk','atk');bindTouch('tRoll','roll');bindTouch('tSkill','skill');bindTouch('tFlask','flask');bindTouch('tParry','parry');
 const input={
@@ -1755,6 +1763,12 @@ function updateHUD(){
   $('skillPill').classList.toggle('cdReady',P.skillCd<=0);
   $('parryPill').textContent=P.counterT>0?'🛡 CONTRA!':P.parryCd<=0?'🛡 Pronta':'🛡 '+P.parryCd.toFixed(1)+'s';
   $('parryPill').classList.toggle('parryReady',P.parryCd<=0||P.counterT>0);
+  $('tSkill').style.setProperty('--cd',clamp(P.skillCd/P.skillCdMax,0,1));
+  $('tSkill').classList.toggle('ready',P.skillCd<=0);
+  $('tParry').style.setProperty('--cd',clamp(P.parryCd/.85,0,1));
+  $('tParry').classList.toggle('ready',P.counterT>0);
+  $('tRoll').style.setProperty('--cd',clamp(P.rollCd/P.rollCdMax,0,1));
+  $('tFlaskN').textContent=P.flask;$('tFlask').classList.toggle('empty',P.flask<=0);
   $('attrPill').textContent='⚔ '+P.attr.brut+' · 🎯 '+P.attr.tat+' · ❤ '+P.attr.sob;
   $('cellsN').textContent=P.cells;$('goldN').textContent=P.gold;
   const combo=$('combo');
@@ -1876,7 +1890,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v2';
+var APP_VER='prisao-eterna-v3';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
