@@ -301,8 +301,8 @@ h1.title{font-size:34px}
 
 /* ---------- Seleção de classe (estilo Path of Exile) ---------- */
 #classBtn{border-color:rgba(255,106,85,.65);color:#ffd9d0}
-#classOv{z-index:20;background:linear-gradient(180deg,rgba(4,8,14,.94),rgba(4,8,14,.98))}
-#classOv .panel{width:min(980px,100%)}
+#classOv{z-index:20;background:linear-gradient(180deg,rgba(4,8,14,.94),rgba(4,8,14,.98));align-items:flex-start;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#classOv .panel{width:min(980px,100%);margin:auto}
 .classGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px;margin:14px 0 4px}
 .classCard{position:relative;text-align:center;background:linear-gradient(180deg,rgba(16,34,44,.92),rgba(8,16,24,.94));border:1.5px solid rgba(120,220,205,.3);border-radius:14px;padding:10px 8px 11px;color:#e8f4f2;transition:transform .12s,border-color .12s,box-shadow .12s;min-height:44px}
 .classCard:hover{transform:translateY(-3px)}
@@ -328,18 +328,53 @@ h1.title{font-size:34px}
 #classDetailFx .neg{color:#ff9d8a}
 .classBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #classConfirm:disabled{opacity:.45;box-shadow:none}
-@media(max-height:540px){
-  .classGrid{gap:8px;margin-top:8px}
-  .classCard{padding:7px 6px 8px}
-  .classCard .prev{height:48px}
-  .classCard .silh{height:46px}
-  .classPrev{--kw:768px;width:106px;height:48px;background-size:var(--kw) 64px;background-position-y:-16px}
-  .classCard h3{font-size:14.5px}
-  .classCard .attrs{font-size:11px;line-height:1.35;margin-top:4px}
-  .classCard .startAt{font-size:11px;margin-top:4px}
-  #classDetail{margin-top:8px;padding:8px 13px 9px}
+@media(max-width:560px){
+  #classOv .subtitle{font-size:13.5px}
+  .classGrid{grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:8px;margin-top:10px}
+  .classCard{padding:8px 6px 9px}
+  .classCard .prev{height:54px}
+  .classCard .silh{height:52px}
+  .classPrev{--kw:864px;width:120px;height:54px;background-size:var(--kw) 72px;background-position-y:-18px}
+  .classCard h3{font-size:13.5px}
+  .classCard .arch{font-size:10.5px}
+  .classCard .attrs{font-size:11px;line-height:1.4;margin-top:5px}
+  .classCard .attrs .lab{width:26px}
+  .classCard .startAt{font-size:11px;margin-top:5px}
+  .soonBadge{top:6px;right:6px;font-size:9.5px;padding:2px 6px}
+  #classDetail{padding:9px 13px 10px}
   #classDetailName{font-size:17px}
-  #classDetailDesc{font-size:13.5px}
+  #classDetailDesc{font-size:14px}
+  .classBtns .bigBtn{font-size:17px;padding:12px 26px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #classOv{padding:8px 14px}
+  #classOv h2.head{font-size:clamp(20px,5.5vh,27px)}
+  #classOv .subtitle{display:none}
+  .classGrid{grid-template-columns:repeat(7,1fr);gap:7px;margin-top:7px}
+  .classCard{padding:6px 5px 7px;border-radius:11px}
+  .classCard .prev{height:34px}
+  .classCard .silh{height:32px}
+  .classPrev{--kw:576px;width:80px;height:34px;background-size:var(--kw) 48px;background-position-y:-12px}
+  .classCard h3{font-size:13px;margin-top:1px}
+  .classCard .arch{font-size:10px;line-height:1.25}
+  .classCard .attrs{font-size:10.5px;line-height:1.32;margin-top:4px}
+  .classCard .attrs .lab{width:24px}
+  .classCard .attrs .bar{height:4px}
+  .classCard .startAt{font-size:10.5px;line-height:1.28;margin-top:4px}
+  .soonBadge{top:5px;right:5px;font-size:9px;padding:2px 5px}
+  #classDetail{margin-top:7px;padding:6px 12px 7px}
+  #classDetailName{font-size:15.5px}
+  #classDetailDesc{font-size:12.5px;line-height:1.3}
+  #classDetailFx{font-size:12px;line-height:1.35;margin-top:3px}
+  .classBtns{gap:8px}
+  .classBtns .bigBtn{margin-top:8px;font-size:16px;padding:9px 30px;min-height:44px}
+  .classBtns .ghostBtn{margin-top:8px;font-size:15px;padding:9px 22px;min-height:44px}
+}
+@media(orientation:landscape) and (max-height:380px){
+  .classCard .prev{height:28px}
+  .classCard .silh{height:27px}
+  .classPrev{--kw:480px;width:66px;height:28px;background-size:var(--kw) 40px;background-position-y:-10px}
+  #classDetailDesc{font-size:12px}
 }
 
 /* ---------- Árvore de Passivas (estilo Path of Exile) ---------- */
@@ -493,7 +528,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <button class="ghostBtn" id="installBtn">📲 Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v12</div>
+    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v13</div>
   </div>
 </div>
 
@@ -511,14 +546,6 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
       <button class="bigBtn" id="classConfirm">JOGAR COM A GUERREIRA</button>
       <button class="ghostBtn" id="classBack">Voltar</button>
     </div>
-  </div>
-</div>
-
-<div class="overlay" id="upgradeOv">
-  <div class="panel">
-    <h2 class="head">ESCOLHA UMA DÁDIVA</h2>
-    <p class="subtitle" id="upgradeSub">A chama sussurra três caminhos…</p>
-    <div class="cards" id="upgradeCards"></div>
   </div>
 </div>
 
@@ -693,7 +720,7 @@ function setAmbience(kind){
   tryStart();
 }
 function updateAmbience(){
-  const kind=(state==='play'||state==='pause'||state==='upgrade')
+  const kind=(state==='play'||state==='pause')
     ?(roomIdx===1?'ambWater':roomIdx===4?'ambForest':roomIdx===5?'ambLava':null):null;
   setAmbience(kind);
 }
@@ -752,19 +779,6 @@ const STORY=[
  {obj:'🌇 Cruze as muralhas',who:'PRISIONEIRO FANTASMA',line:'“Viu o céu? Quase livre. Não caia agora.”'},
  {obj:'🔥 Cruze a forja — cuidado com a lava',who:'PRISIONEIRO FANTASMA',line:'“Aqui forjaram as correntes. Não pise no que sobrou delas.”'},
  {obj:'👑 Derrube o Guardião',who:'O GUARDIÃO',line:'“A chama não sai daqui. Você também não.”'}];
-const UPGRADES=[
- {glyph:'⚔',name:'Brutalidade +1',desc:'+18% de dano com sua arma. A chama queima mais forte.',apply:()=>{P.attr.brut++;P.dmgMul*=1.18}},
- {glyph:'🎯',name:'Tática +1',desc:'+18% de dano de habilidade e +8% de crítico.',apply:()=>{P.attr.tat++;P.skillMul*=1.18;P.crit+=.08}},
- {glyph:'❤',name:'Sobrevivência +1',desc:'+30 de vida máxima e cura 30 agora.',apply:()=>{P.attr.sob++;P.maxHp+=30;heal(30)}},
- {glyph:'🧪',name:'Frasco Extra',desc:'+1 carga de frasco de cura, recarregada a cada sala.',apply:()=>{P.flaskMax++;P.flask++}},
- {glyph:'👢',name:'Botas do Fugitivo',desc:'+12% de velocidade e esquiva recarrega 35% mais rápido.',apply:()=>{P.speedMul*=1.12;P.rollCdMax*=.65}},
- {glyph:'🩸',name:'Sede de Sangue',desc:'Cada golpe recupera um pouco de vida (vampirismo).',apply:()=>{P.vamp+=.035}},
- {glyph:'🔥',name:'Coração Ígneo',desc:'Habilidade recarrega 40% mais rápido e explode maior.',apply:()=>{P.skillCdMax*=.6;P.skillRad*=1.3}},
- {glyph:'🛡',name:'Pele de Pedra',desc:'Recebe 20% menos dano de tudo.',apply:()=>{P.armor=Math.min(.6,P.armor+.2)}},
- {glyph:'💎',name:'Ímã de Células',desc:'Células e ouro voam até você de muito mais longe.',apply:()=>{P.magnet*=2.2}},
- {glyph:'⚡',name:'Reflexos',desc:'Ataques 15% mais rápidos.',apply:()=>{P.rateMul*=.85}},
- {glyph:'🌿',name:'Banquete',desc:'Cura 60% da vida agora mesmo.',apply:()=>{heal(P.maxHp*.6)}},
- {glyph:'☠',name:'Veneno na Lâmina',desc:'Golpes envenenam: dano contínuo por 3s.',apply:()=>{P.poison+=4}}];
 /* ================= SAVE (progresso permanente) ================= */
 const META_KEY='prisao-eterna-save-v1';
 let META={cells:0,hp:0,dmg:0,flask:0,best:0,wins:0,runs:0,level:1,xp:0,pts:null,passives:[],cls:'guerreira',builds:{}};
@@ -1807,7 +1821,6 @@ function spawnEnemy(type,x,idx,opts){
 const keys={},pressed={};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!keys[k])pressed[k]=true;keys[k]=true;
   if((k==='p'||k==='escape')&&(state==='play'||state==='pause'))togglePause();
-  if(state==='upgrade'&&['1','2','3'].includes(k)){const c=$('upgradeCards').children[+k-1];if(c)c.click()}
   if(state==='menu'&&k==='enter'&&!treeOpen)startRun();
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
@@ -3006,7 +3019,7 @@ function drawPlayer(){
     else{anim='idle';phase=(P.animT*7)%6}
   }
   const sheet=KNIGHT[anim];
-  const vdt=(state==='pause'||state==='upgrade')?0:Math.min(frameDt,.05)*(hitstop>0?.1:1)*slowmo;
+  const vdt=(state==='pause')?0:Math.min(frameDt,.05)*(hitstop>0?.1:1)*slowmo;
   // crossfade entre acoes: a pose anterior some enquanto a nova entra
   if(P.animCur!==anim){
     P.animPrev=P.animCur;P.phasePrev=P.phaseCur||0;P.loopPrev=!!P.loopCur;P.blendT=0;
@@ -3278,24 +3291,17 @@ function startRun(){
   audio();startMusic();loadSamples();SFX.confirmSnd();
   P=newPlayer(classWeapon());roomIdx=0;runTime=0;kills=0;slowmo=1;endTimer=0;shake=0;hitstop=0;parts=[];floaters=[];
   treeOpen=false;show('treeOv',false);
-  show('menuOv',false);show('endOv',false);show('pauseOv',false);show('upgradeOv',false);show('classOv',false);
+  show('menuOv',false);show('endOv',false);show('pauseOv',false);show('classOv',false);
   $('hud').classList.add('on');$('touch').classList.add('on');
   state='play';genRoom(0);updateHUD();
 }
 function nextRoom(){
+  // sem tela de dádiva: progressão é só na árvore de passivas.
+  // Passar de sala só recarrega 1 frasco e entra direto na próxima.
   if(roomIdx>=BIOMES.length-1)return;
-  state='upgrade';SFX.door();$('dialog').classList.remove('on');dialogT=0;
+  SFX.door();$('dialog').classList.remove('on');dialogT=0;
   P.flask=Math.min(P.flaskMax,P.flask+1);
-  $('upgradeSub').textContent=BIOMES[roomIdx].name+' vencida! Próxima: '+BIOMES[roomIdx+1].name+' · 🧪 frasco recarregado';
-  const pool=[...UPGRADES].sort(()=>Math.random()-.5).slice(0,3);
-  $('upgradeCards').innerHTML='';
-  pool.forEach((u,i)=>{
-    const b=document.createElement('button');b.className='card';
-    b.innerHTML='<div class="glyph">'+u.glyph+'</div><h3>'+u.name+'</h3><p>'+u.desc+'</p><div class="stats">Toque ou aperte '+(i+1)+'</div>';
-    b.onclick=()=>{audio();u.apply();SFX.heal();roomIdx++;show('upgradeOv',false);state='play';genRoom(roomIdx);updateHUD()};
-    $('upgradeCards').appendChild(b);
-  });
-  show('upgradeOv',true);
+  roomIdx++;state='play';genRoom(roomIdx);updateHUD();
 }
 function endRun(won){
   state='end';slowmo=1;setAmbience(null);
@@ -3449,7 +3455,7 @@ function frame(now){
     if(state==='menu'){time+=dt;P.animT+=dt;P.x=430+Math.sin(time*.5)*6;cam.x=180+Math.sin(time*.22)*36;cam.y=-30;
       for(const p of parts){p.t+=dt;p.vy+=(p.grav||0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
       parts=parts.filter(p=>p.t<p.life);updateVfx(dt);
-    }else if(state!=='pause'&&state!=='upgrade'){
+    }else if(state!=='pause'){
       update(dt);
     }else{time+=dt*.15}
     if(!treeOpen)draw();
@@ -3467,7 +3473,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v12';
+var APP_VER='prisao-eterna-v13';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
