@@ -370,7 +370,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <button class="ghostBtn" id="installBtn">📲 Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Cavaleiro <b>Fantasy Knight</b> por <a href="https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character" target="_blank" rel="noopener">aamatniekss</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v6</div>
+    <div class="credit">Cavaleiro <b>Fantasy Knight</b> por <a href="https://aamatniekss.itch.io/fantasy-knight-free-pixelart-animated-character" target="_blank" rel="noopener">aamatniekss</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Escudo mágico próprio · v7</div>
   </div>
 </div>
 
@@ -498,8 +498,8 @@ const $=id=>document.getElementById(id);
 const isTouch=matchMedia('(pointer:coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||9999,screen.height||9999)<=1024);
 document.body.classList.toggle('noTouch',!isTouch);
 $('controlsHint').innerHTML=isTouch
- ?'Use os botões na tela: <b>◀ ▶</b> mover · <b>⬆</b> pular (2x = pulo duplo) · <b>⚔</b> atacar · <b>↻</b> esquiva (correndo = deslizada · no ar = dash) · <b>🔥</b> habilidade · <b>🛡</b> defesa no tempo certo = parry + contra-ataque · esquiva→<b>⚔</b> = golpe de impulso · <b>🧪</b> frasco'
- :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular (2x = duplo) · <b>J</b> atacar · <b>K</b>/<b>Shift</b> esquiva (correndo ou <b>S</b>+<b>K</b> = deslizada · no ar = dash) · <b>L</b> habilidade · <b>I</b> defesa (parry no tempo certo) · esquiva→<b>J</b> = golpe de impulso · <b>F</b> frasco · <b>P</b> pausa';
+ ?'Use os botões na tela: <b>◀ ▶</b> mover · <b>⬆</b> pular (2x = pulo duplo) · <b>⚔</b> atacar · <b>↻</b> esquiva (correndo = deslizada · no ar = dash) · <b>🔥</b> habilidade · <b>🛡</b> segurar = defender com o escudo · toque no tempo certo = parry + contra-ataque · esquiva→<b>⚔</b> = golpe de impulso · <b>🧪</b> frasco'
+ :'<b>A</b><b>D</b> mover · <b>Espaço</b> pular (2x = duplo) · <b>J</b> atacar · <b>K</b>/<b>Shift</b> esquiva (correndo ou <b>S</b>+<b>K</b> = deslizada · no ar = dash) · <b>L</b> habilidade · <b>I</b> defesa (segurar = bloquear · toque no tempo certo = parry) · esquiva→<b>J</b> = golpe de impulso · <b>F</b> frasco · <b>P</b> pausa';
 /* ================= AUDIO ================= */
 /* Pacotes gratuitos do itch.io embutidos (seleção enxuta, arquivo único):
    sons Fantasy SFX - Free Sampler (AHTu20, uso comercial liberado) e
@@ -579,6 +579,7 @@ const SFX={
  chest(){if(!playSample('chest',.85))tone(294,.5,'triangle',.12,587)},
  boss(){if(!playSample('growl',1,.9))tone(65,1.1,'sawtooth',.2,49);tone(65,.9,'sawtooth',.1,49)},
  parry(){if(!playSample('parry',.95,1.08))tone(1560,.2,'square',.09,2200);tone(1560,.16,'square',.05,2200)},
+ block(){if(!playSample('shieldHit',.8,.82))tone(420,.12,'square',.07,260)},
  npc(){if(!playSample('confirm',.4))tone(660,.14,'sine',.05,880)},
  shard(){if(!playSample('ice',.6))tone(1900,.16,'sawtooth',.05,700)},
  momentum(){if(!playSample('swing1',.6,1.3))noise(.16,.13,900)},
@@ -1351,7 +1352,7 @@ let selWeapon=clamp(META.weapon|0,0,WEAPONS.length-1),roomIdx=0,runTime=0,kills=
 let platforms=[],enemies=[],parts=[],projs=[],pickups=[],floaters=[],waves=[],decors=[],corpses=[],hazards=[],chest=null,door=null,roomW=2400,boss=null,npc=null,roomT=0,dialogT=0,partCap=460,lowFx=false;
 const cam={x:0,y:0};
 let P=null;
-function newPlayer(w){const T=passiveTotals();const maxHp=Math.round((120+META.hp*12+T.hpFlat)*(1+T.hpPct));const flaskMax=2+META.flask+T.flaskCharges;return{x:120,y:420,w:30,h:56,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,jumps:0,hp:maxHp,maxHp:maxHp,rally:0,rallyT:0,weapon:w,dmgMul:(1+META.dmg*.06)*(1+T.dmg),rateMul:Math.max(.5,1-T.atkSpeed),speedMul:Math.max(.6,1+T.speed),crit:Math.min(.85,w.crit+T.critChance),critDmg:1.9+T.critDmg,nonCritMul:1+T.nonCrit,armor:clamp(T.armor,0,.65),vamp:T.vamp,poison:T.poison,magnet:130*(1+T.magnet),attr:{brut:1,tat:1,sob:1},flask:flaskMax,flaskMax:flaskMax,flaskHeal:.45+T.flaskHeal,flaskSkill:T.flaskSkill,skillCd:0,skillCdMax:5*Math.max(.3,1-T.skillCdRed),skillMul:1+T.skillDmg,skillRad:110*(1+T.skillRad),skillHpCost:T.skillHpCost,rollT:0,rollCd:0,rollCdMax:.9*Math.max(.22,1-T.rollCdRed),dashing:false,rollDur:.34,slideT:0,slideDur:.5,atkT:0,atkCd:0,atkBuf:0,rollBuf:0,combo:0,comboT:0,comboCount:0,comboWindow:0,iframes:0,iframesDur:.75,hurtT:0,animT:0,dead:false,hitSet:new Set(),cells:0,gold:0,atkDur:.3,atkCombo:1,squash:0,squashV:0,leanCur:0,landT:0,parryT:0,parryWin:.3+T.parryWindow,counterT:0,counterMul:1.6+T.counter,momentumT:0,momentumMul:1.6+T.momentum,momSwing:false,dodge:clamp(T.dodge,0,.6),regen:T.regen,thorns:T.thorns,cellMul:1+T.cellGain,goldMul:1+T.goldGain,xpMul:1+T.xpGain,foodBonus:T.foodHeal}}
+function newPlayer(w){const T=passiveTotals();const maxHp=Math.round((120+META.hp*12+T.hpFlat)*(1+T.hpPct));const flaskMax=2+META.flask+T.flaskCharges;return{x:120,y:420,w:30,h:56,vx:0,vy:0,face:1,onGround:false,coyote:0,jbuf:0,jumps:0,hp:maxHp,maxHp:maxHp,rally:0,rallyT:0,weapon:w,dmgMul:(1+META.dmg*.06)*(1+T.dmg),rateMul:Math.max(.5,1-T.atkSpeed),speedMul:Math.max(.6,1+T.speed),crit:Math.min(.85,w.crit+T.critChance),critDmg:1.9+T.critDmg,nonCritMul:1+T.nonCrit,armor:clamp(T.armor,0,.65),vamp:T.vamp,poison:T.poison,magnet:130*(1+T.magnet),attr:{brut:1,tat:1,sob:1},flask:flaskMax,flaskMax:flaskMax,flaskHeal:.45+T.flaskHeal,flaskSkill:T.flaskSkill,skillCd:0,skillCdMax:5*Math.max(.3,1-T.skillCdRed),skillMul:1+T.skillDmg,skillRad:110*(1+T.skillRad),skillHpCost:T.skillHpCost,rollT:0,rollCd:0,rollCdMax:.9*Math.max(.22,1-T.rollCdRed),dashing:false,rollDur:.34,slideT:0,slideDur:.5,atkT:0,atkCd:0,atkBuf:0,rollBuf:0,combo:0,comboT:0,comboCount:0,comboWindow:0,iframes:0,iframesDur:.75,hurtT:0,animT:0,dead:false,hitSet:new Set(),cells:0,gold:0,atkDur:.3,atkCombo:1,squash:0,squashV:0,leanCur:0,landT:0,parryT:0,blocking:false,parryWin:.3+T.parryWindow,counterT:0,counterMul:1.6+T.counter,momentumT:0,momentumMul:1.6+T.momentum,momSwing:false,dodge:clamp(T.dodge,0,.6),regen:T.regen,thorns:T.thorns,cellMul:1+T.cellGain,goldMul:1+T.goldGain,xpMul:1+T.xpGain,foodBonus:T.foodHeal}}
 const GRAV=2100;
 function toast(txt,sec){const t=$('toast');t.textContent=txt;t.classList.add('on');toastT=sec||2.2}
 function genRoom(idx){
@@ -1432,7 +1433,8 @@ const input={
  down:()=>keys['s']||keys['arrowdown'],
  skillP:()=>pressed['l']||pressed['v']||pressed.skill,
  flaskP:()=>pressed['f']||pressed['q']||pressed.flask,
- parryP:()=>pressed['i']||pressed['o']||pressed.parry};
+ parryP:()=>pressed['i']||pressed['o']||pressed.parry,
+ parryHeld:()=>keys['i']||keys['o']||touchState.parry};
 /* ================= FX ================= */
 function burst(x,y,n,c,sp,life,r,grav){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(sp*.25,sp);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,life:rand(life*.5,life),t:0,r:rand(r*.5,r),c,grav:grav==null?650:grav})}}
 function floater(x,y,txt,c,size,pop){floaters.push({x:x+rand(-8,8),y,txt,c:c||'#fff',size:size||17,t:0,life:.9,vx:rand(-26,26),vy:-128,pop:pop||0})}
@@ -1448,9 +1450,9 @@ SHIELD_SPRITE.onload=function(){ // silhueta clara pro flash do impacto + canvas
   SHIELD_FLASH=c;SHIELD_SHINE.width=c.width;SHIELD_SHINE.height=c.height;};
 SHIELD_SPRITE.src=SHIELD_IMG;
 const SHIELD_RUNES=new Image();SHIELD_RUNES.src=SHIELD_RUNES_IMG;
-function spawnVfx(kind,x,y,size,flip){const d=PACK_VFX[kind];
+function spawnVfx(kind,x,y,size,flip,rot){const d=PACK_VFX[kind];
   if(!d||vfxAnims.length>26)return;
-  vfxAnims.push({kind:kind,x:x,y:y,size:size||90,flip:flip?-1:1,t:0,dur:d.dur});}
+  vfxAnims.push({kind:kind,x:x,y:y,size:size||90,flip:flip?-1:1,rot:rot||0,t:0,dur:d.dur});}
 function updateVfx(dt){for(const v of vfxAnims)v.t+=dt;
   for(let i=vfxAnims.length-1;i>=0;i--)if(vfxAnims[i].t>=vfxAnims[i].dur)vfxAnims.splice(i,1);}
 function drawVfx(){if(!vfxAnims.length)return;
@@ -1459,7 +1461,7 @@ function drawVfx(){if(!vfxAnims.length)return;
     if(!img.complete||!img.naturalWidth)continue;
     const f=Math.min(d.n-1,Math.floor(v.t/v.dur*d.n));
     const hh=v.size,ww=v.size*d.w/d.h;
-    ctx.save();ctx.translate(v.x,v.y);ctx.scale(v.flip,1);
+    ctx.save();ctx.translate(v.x,v.y);if(v.rot)ctx.rotate(v.rot);ctx.scale(v.flip,1);
     ctx.drawImage(img,f*d.w,0,d.w,d.h,-ww/2,-hh/2,ww,hh);
     ctx.restore();}
   ctx.restore();}
@@ -1524,6 +1526,18 @@ function hurtPlayer(dmg,dir){
   if(P.dead||state!=='play')return false;
   if(P.parryT>0&&dmg>0){parrySuccess(dir);return true}
   if(P.iframes>0||P.rollT>0)return false;
+  if(P.blocking&&dmg>0){ // defesa segurada: o escudo absorve e so passa um pouco
+    const chip=Math.max(1,Math.round(dmg*.15*(1-P.armor)));
+    P.hp-=chip;P.iframes=Math.max(P.iframes,.35);P.shieldHitT=Math.max(P.shieldHitT||0,.85);
+    P.vx=dir*230;if(P.onGround)P.vy=Math.min(P.vy,-60); // empurrao do impacto
+    shake=Math.max(shake,4);buzz(18);SFX.block();
+    const bx=P.x+P.w/2+P.face*30,by=P.y+P.h/2;
+    burst(bx,by,12,'#9fe8ff',300,.35,3.2,120);burst(bx,by,7,'#b78cff',220,.4,3,-60);
+    parts.push({x:bx,y:by,vx:0,vy:0,life:.24,t:0,r:34,c:'ring',grav:0});
+    floater(P.x+P.w/2,P.y-20,'🛡 -'+chip,'#9fe8ff',16,.5);
+    if(P.hp<=0){P.hp=0;P.dead=true;slowmo=.3;endTimer=1.5;burst(P.x+P.w/2,P.y+20,60,'#ffc44d',360,1,5);SFX.die();spawnVfx('death',P.x+P.w/2,P.y+26,120)}
+    return true;
+  }
   if(P.dodge>0&&Math.random()<P.dodge){P.iframes=.45;floater(P.x+P.w/2,P.y-18,'ESQUIVOU!','#c9a8ff',17,.7);burst(P.x+P.w/2,P.y+P.h/2,14,'#b78cff',220,.4,3.5,60);SFX.roll();return false}
   endSlide();
   dmg*=1-P.armor;P.hp-=dmg;P.rally=Math.min(P.maxHp-P.hp,P.rally+dmg*.75);P.rallyT=3.2;
@@ -1614,12 +1628,15 @@ function update(dt){
   updateHUD();
 }
 function updatePlayer(dt){
-  if(P.dead)return;
+  if(P.dead){P.blocking=false;return}
   P.animT+=dt*(Math.abs(P.vx)>30?Math.abs(P.vx)/46:1);
   P.iframes=Math.max(0,P.iframes-dt);P.hurtT=Math.max(0,P.hurtT-dt);P.landT=Math.max(0,(P.landT||0)-dt);
   P.squashV=(P.squashV||0)+(-(P.squash||0)*190-(P.squashV||0)*13)*dt;P.squash=(P.squash||0)+P.squashV*dt;
   P.atkCd-=dt;P.atkT=Math.max(0,P.atkT-dt);P.rollCd-=dt;P.skillCd=Math.max(0,P.skillCd-dt);
   P.parryT=Math.max(0,P.parryT-dt);P.counterT=Math.max(0,P.counterT-dt);P.momentumT=Math.max(0,P.momentumT-dt);
+  // defesa segurada: escudo fica ativo enquanto segurar o botao/tecla (sem cooldown);
+  // a janela de parry e so no toque inicial, depois vira bloqueio comum
+  P.blocking=!!input.parryHeld()&&P.rollT<=0&&P.slideT<=0&&P.atkT<=0;
   P.comboT-=dt;if(P.comboT<=0)P.combo=0;
   P.comboWindow-=dt;if(P.comboWindow<=0)P.comboCount=0;
   if(P.rallyT>0){P.rallyT-=dt;if(P.rallyT<=0)P.rally=0}
@@ -1649,7 +1666,7 @@ function updatePlayer(dt){
     parts.push({x:P.x+P.w/2,y:P.y+P.h/2,vx:-P.face*40,vy:rand(-20,20),life:.32,t:0,r:15,c:'ghost',grav:0,face:P.face});
   }else if(P.slideT>0){/* a deslizada controla o vx acima */}
   else{
-    const sp=305*P.weapon.speed*P.speedMul,acc=P.onGround?2800:1850;
+    const sp=305*P.weapon.speed*P.speedMul*(P.blocking?.34:1),acc=P.onGround?2800:1850; // defendendo anda devagar
     if(Math.abs(P.vx)>sp)P.vx-=Math.sign(P.vx)*Math.min(Math.abs(P.vx)-sp,(P.onGround?1500:260)*dt); // embalo da deslizada/rolamento dissipa devagar
     const dirIn=input.left()?-1:input.right()?1:0;
     if(dirIn){const turn=P.vx*dirIn<0; // virada seca: freio+arranque mais forte, com poeira de derrapagem
@@ -1657,9 +1674,10 @@ function updatePlayer(dt){
       P.vx=clamp(P.vx+dirIn*acc*(turn?2.1:1)*dt,-sp,sp);P.face=dirIn}
     else{const dec=((P.onGround?(BIOMES[roomIdx].ice?620:2500):340))*dt;P.vx=Math.abs(P.vx)<=dec?0:P.vx-Math.sign(P.vx)*dec} // gelo: derrapa
   }
-  // defesa (parry): janela curta; acertar o tempo atordoa e abre contra-ataque
-  if(input.parryP()&&P.parryT<=0&&P.rollT<=0&&P.slideT<=0){ // defesa sem recarga: terminou a ação, pode defender de novo
-    P.parryT=P.parryWin||.3;P.atkT=0;P.vx*=.35;SFX.swing();
+  // defesa: o toque inicial abre a janela curta de parry (acertar o tempo
+  // atordoa e abre contra-ataque); segurar mantem o escudo bloqueando
+  if(input.parryP()&&P.parryT<=0&&P.rollT<=0&&P.slideT<=0){ // sem cooldown: soltou, pode defender de novo
+    P.parryT=P.parryWin||.3;P.blocking=true;P.atkT=0;P.vx*=.35;SFX.swing();
     parts.push({x:P.x+P.w/2+P.face*30,y:P.y+26,vx:P.face*30,vy:0,life:.22,t:0,r:30,c:'ring',grav:0});
   }
   // jump
@@ -1676,11 +1694,11 @@ function updatePlayer(dt){
   if(P.dashing&&P.rollT>0)P.vy=0;else P.vy=Math.min(1180,P.vy+grav*dt);
   // attack
   if(input.atkP())P.atkBuf=.17;else P.atkBuf=Math.max(0,P.atkBuf-dt);
-  if((P.atkBuf>0||(input.atkHeld()&&P.atkCd<=-.02))&&P.atkCd<=0&&P.rollT<=0&&P.slideT<=0){
+  if((P.atkBuf>0||(input.atkHeld()&&!P.blocking&&P.atkCd<=-.02))&&P.atkCd<=0&&P.rollT<=0&&P.slideT<=0){
     P.atkBuf=0;
     P.combo=(P.combo%maxCombo)+1;P.comboT=.75;P.atkCombo=P.combo;
     P.momSwing=P.momentumT>0;if(P.momSwing){P.momentumT=0;SFX.momentum();floater(P.x+P.w/2,P.y-22,'⚡ IMPULSO','#8affc1',17,.6)}
-    P.atkDur=clamp(P.weapon.rate*P.rateMul*1.08,.25,.54);P.atkT=P.atkDur;P.atkCd=P.weapon.rate*P.rateMul;P.hitSet.clear();SFX.swing();
+    P.atkDur=clamp(P.weapon.rate*P.rateMul*1.08,.25,.54);P.atkT=P.atkDur;P.blocking=false; /* atacar quebra a defesa segurada */ P.atkCd=P.weapon.rate*P.rateMul;P.hitSet.clear();SFX.swing();
     spawnVfx(P.weapon.id==='daggers'?'dagger':P.weapon.id==='axe'?'axe':'sword',
       P.x+P.w/2+P.face*(P.weapon.range*.62),P.y+24,P.weapon.id==='axe'?128:104,P.face<0);
     if(!P.onGround)P.vy=Math.min(P.vy,120);
@@ -1701,14 +1719,14 @@ function updatePlayer(dt){
       }}
   }
   // skill: fire grenade
-  if(input.skillP()&&P.skillCd<=0){
+  if(input.skillP()&&P.skillCd<=0&&!P.blocking){
     P.skillCd=P.skillCdMax;
     if(P.skillHpCost>0){P.hp=Math.max(1,P.hp-P.skillHpCost);floater(P.x+P.w/2,P.y-16,'-'+P.skillHpCost+' ❤','#ff8a6b',15)}
     SFX.cast();
     projs.push({kind:'grenade',x:P.x+P.w/2+P.face*18,y:P.y+14,vx:P.face*430,vy:-330,r:9,dmg:44*P.skillMul,friendly:true,t:0});
   }
   // flask
-  if(input.flaskP()&&P.flask>0&&P.hp<P.maxHp){P.flask--;heal(P.maxHp*(P.flaskHeal||.45));if(P.flaskSkill>0)P.skillCd=Math.max(0,P.skillCd-P.flaskSkill);SFX.potion();spawnVfx('heal',P.x+P.w/2,P.y+18,74);burst(P.x+P.w/2,P.y+24,24,'#ff8fa8',150,.7,4,-160)}
+  if(input.flaskP()&&P.flask>0&&P.hp<P.maxHp&&!P.blocking){P.flask--;heal(P.maxHp*(P.flaskHeal||.45));if(P.flaskSkill>0)P.skillCd=Math.max(0,P.skillCd-P.flaskSkill);SFX.potion();spawnVfx('heal',P.x+P.w/2,P.y+18,74);burst(P.x+P.w/2,P.y+24,24,'#ff8fa8',150,.7,4,-160)}
   const wasGround=P.onGround,prevVy=P.vy;
   collide(P,dt);
   if(!wasGround&&P.onGround&&prevVy>300){P.squashV-=clamp(prevVy/165,1.6,5.2);P.landT=.16;
@@ -1825,7 +1843,7 @@ function updateProjs(dt){
   projs=projs.filter(p=>!p.dead&&p.t<6);
 }
 function explode(pr){
-  SFX.boom();spawnVfx('boom',pr.x,pr.y-6,Math.max(120,P.skillRad*1.9));shake=Math.max(shake,9);burst(pr.x,pr.y,46,'#ff8a3c',390,.65,6);burst(pr.x,pr.y,24,'#ffc44d',260,.5,5);burst(pr.x,pr.y,16,'#5a4a42',180,.9,8,-120);
+  SFX.boom();const boomS=Math.max(104,P.skillRad*1.3);spawnVfx('boom',pr.x,pr.y-boomS*.56,boomS,false,-Math.PI/2); /* fogo em pe: a folha original e horizontal */ shake=Math.max(shake,9);burst(pr.x,pr.y,46,'#ff8a3c',390,.65,6);burst(pr.x,pr.y,24,'#ffc44d',260,.5,5);burst(pr.x,pr.y,16,'#5a4a42',180,.9,8,-120);
   waves.push({x:pr.x,dir:1,dmg:0,t:.9,visualOnly:true});
   for(const e of enemies){if(e.dead)continue;const d=Math.hypot(e.x+e.w/2-pr.x,e.y+e.h/2-pr.y);if(d<P.skillRad+e.w/2)damageEnemy(e,pr.dmg*rand(.9,1.15),Math.random()<P.crit,Math.sign(e.x+e.w/2-pr.x)||1,true)}
 }
@@ -2557,9 +2575,9 @@ function drawPlayer(){
     ctx.strokeStyle='rgba(255,255,255,'+(.45*alpha)+')';ctx.lineWidth=2;
     ctx.beginPath();ctx.arc(6,-34,R-7,-.95,.6);ctx.stroke();
   }
-  if(P.parryT>0||P.counterT>0){ // escudo do parry / brilho do contra-ataque
-    const col=P.counterT>0?'255,196,77':'159,232,255';
-    const a=P.parryT>0?.55:.4+Math.sin(time*10)*.18;
+  if(P.parryT>0||P.blocking||P.counterT>0){ // escudo do parry/bloqueio / brilho do contra-ataque
+    const col=P.counterT>0&&P.parryT<=0&&!P.blocking?'255,196,77':'159,232,255';
+    const a=P.parryT>0?.55:P.blocking?.38:.4+Math.sin(time*10)*.18;
     ctx.lineCap='round';
     ctx.strokeStyle='rgba('+col+','+a+')';ctx.lineWidth=6;
     ctx.beginPath();ctx.arc(8,-34,44,-1.25,1.15);ctx.stroke();
@@ -2577,7 +2595,7 @@ function drawPlayer(){
      girando, runas pulsando e partículas) e depois se dissolve em faíscas.
      No impacto do parry recua, gira e pisca. */
   {
-    const defending=P.parryT>0&&!P.dead&&P.rollT<=0&&P.slideT<=0;
+    const defending=(P.parryT>0||P.blocking)&&!P.dead&&P.rollT<=0&&P.slideT<=0; // segurar mantem o escudo
     P.shieldK=P.shieldK||0;P.shieldV=P.shieldV||0;
     P.shieldHitT=Math.max(0,(P.shieldHitT||0)-frameDt*4.2);
     const hit=P.shieldHitT,hitE=hit*hit;
@@ -2749,12 +2767,12 @@ function updateHUD(){
   $('lowHp').classList.toggle('on',state==='play'&&pct<28&&!P.dead);
   $('skillPill').textContent=P.skillCd<=0?'🔥 Pronta':'🔥 '+P.skillCd.toFixed(1)+'s';
   $('skillPill').classList.toggle('cdReady',P.skillCd<=0);
-  $('parryPill').textContent=P.counterT>0?'🛡 CONTRA!':'🛡 Pronta';
-  $('parryPill').classList.toggle('parryReady',P.parryT>0||P.counterT>0);
+  $('parryPill').textContent=P.blocking?'🛡 Defendendo':P.counterT>0?'🛡 CONTRA!':'🛡 Pronta';
+  $('parryPill').classList.toggle('parryReady',P.parryT>0||P.blocking||P.counterT>0);
   $('tSkill').style.setProperty('--cd',clamp(P.skillCd/P.skillCdMax,0,1));
   $('tSkill').classList.toggle('ready',P.skillCd<=0);
   $('tParry').style.setProperty('--cd',0); // defesa sem cooldown
-  $('tParry').classList.toggle('ready',P.counterT>0);
+  $('tParry').classList.toggle('ready',P.counterT>0||P.blocking);
   $('tRoll').style.setProperty('--cd',clamp(P.rollCd/P.rollCdMax,0,1));
   $('tFlaskN').textContent=P.flask;$('tFlask').classList.toggle('empty',P.flask<=0);
   $('attrPill').textContent='⭐ Nv '+META.level+' · ⚔ '+P.attr.brut+' · 🎯 '+P.attr.tat+' · ❤ '+P.attr.sob;
@@ -2881,7 +2899,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v6';
+var APP_VER='prisao-eterna-v7';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
