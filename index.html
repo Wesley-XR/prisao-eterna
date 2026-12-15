@@ -641,7 +641,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){document.getEl
     <button class="ghostBtn" id="installBtn"><span data-ricon="install" data-color="#37e0b0"></span> Instalar o jogo</button>
     <div id="metaBox"></div>
     <div class="controls" id="controlsHint"></div>
-    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Templário <b>Knight</b> por <a href="https://xzany.itch.io/free-knight-2d-pixel-art" target="_blank" rel="noopener">Mattz Art</a> · Errante espadachim de vermelho (sprites recortados dos GIFs) · Feiticeira (sprites recortados dos GIFs, sem fundo) · Poção, escudo mágico, mapa do mundo e cortes elementares próprios · v33</div>
+    <div class="credit">Guerreira <b>Warrior</b> por <a href="https://clembod.itch.io/warrior-free-animation-set" target="_blank" rel="noopener">Clembod</a> · Inimigos por <a href="https://luizmelo.itch.io/monsters-creatures-fantasy-2" target="_blank" rel="noopener">LuizMelo</a> · Mapa <b>Dark Dungeon</b> por <a href="https://raou.itch.io/dark-dun" target="_blank" rel="noopener">Raou</a> · Sons <b>Fantasy SFX</b> por <a href="https://ahtu20.itch.io/fantasy-sfx-free-sampler" target="_blank" rel="noopener">AHTu20</a> · VFX <b>PVFX Foundry</b> (CC0) por <a href="https://nerijs.itch.io/pvfx-foundry" target="_blank" rel="noopener">Pixel VFX Studio</a> · Chefão <b>Bringer Of Death</b> por <a href="https://clembod.itch.io/bringer-of-death-free" target="_blank" rel="noopener">Clembod</a> · Floresta <b>Woods</b> (CC0) por <a href="https://karsiori.itch.io/woods-tileset-and-background" target="_blank" rel="noopener">karsiori</a> · Ícones de RPG <a href="https://game-icons.net" target="_blank" rel="noopener">Game-icons.net</a> (CC BY 3.0, Lorc e Delapouite) · Templário <b>Knight</b> por <a href="https://xzany.itch.io/free-knight-2d-pixel-art" target="_blank" rel="noopener">Mattz Art</a> · Errante espadachim de vermelho (sprites recortados dos GIFs) · Feiticeira (sprites recortados dos GIFs, sem fundo) · Poção, escudo mágico, mapa do mundo e cortes elementares próprios · v34</div>
   </div>
 </div>
 
@@ -2583,11 +2583,11 @@ function updatePlayer(dt){
     P.atkBuf=0;
     P.combo=(P.combo%maxCombo)+1;P.comboT=.75;P.atkCombo=P.combo;
     P.momSwing=P.momentumT>0;if(P.momSwing){P.momentumT=0;SFX.momentum();floater(P.x+P.w/2,P.y-22,'⚡ IMPULSO','#8affc1',17,.6)}
-    P.airSwing=!P.onGround;P.counterSwing=P.counterT>0&&P.clsId==='feiticeira';
-    P.atkDur=clamp(P.weapon.rate*P.rateMul*1.08,.25,.54);if(P.clsId==='feiticeira'){P.atkDur*=1.55;P.comboT=1.05} /* Feiticeira: golpe mais lento pra animação/efeito aparecer */ P.atkT=P.atkDur;P.blocking=false; /* atacar quebra a defesa segurada */ P.atkCd=P.weapon.rate*P.rateMul*(P.clsId==='feiticeira'?1.55:1);P.hitSet.clear();SFX.swing();
+    P.airSwing=!P.onGround;P.counterSwing=(P.counterT>0||(P.shieldHitT||0)>.2)&&P.clsId==='feiticeira';if(P.airSwing&&P.clsId==='feiticeira')P.vy=Math.min(P.vy,-60);
+    P.atkDur=clamp(P.weapon.rate*P.rateMul*1.08,.25,.54);if(P.clsId==='feiticeira'){P.atkDur*=1.55;P.comboT=1.05;if(P.combo===4||P.airSwing||P.counterSwing)P.atkDur*=1.45} /* Feiticeira: golpe mais lento pra animação/efeito aparecer */ P.atkT=P.atkDur;P.blocking=false; /* atacar quebra a defesa segurada */ P.atkCd=P.weapon.rate*P.rateMul*(P.clsId==='feiticeira'?1.55:1);P.hitSet.clear();SFX.swing();
     const heavyStep=P.combo===maxCombo;
     const _el=attackElement(heavyStep);
-    if(P.clsId!=='errante'&&P.clsId!=='feiticeira')spawnElementSlash(_el,P.x+P.w/2+P.face*(P.weapon.range*.5),P.y+26,P.face,
+    if(P.clsId!=='errante'&&(P.clsId!=='feiticeira'||P.combo===4||P.airSwing||P.counterSwing))spawnElementSlash(_el,P.x+P.w/2+P.face*(P.weapon.range*.5),P.y+26,P.face,
       (heavyStep?158:122)*(P.weapon.id==='axe'?1.16:P.weapon.id==='daggers'?.86:1),
       P.combo===2?.55:heavyStep?.02:-.38,
       {spin:P.combo===2?-1:1,double:P.combo===2,
@@ -4419,9 +4419,9 @@ function drawPlayer(){
   // corpo: inclinacao com mola + balanco + squash continuo (so visual)
   let leanT=0,bobX=0,bobY=0,stretch=0;
   const spd=Math.abs(P.vx);
-  if(anim==='run'){leanT=clamp(spd/305,0,1.15)*.085;
-    bobY=-Math.abs(Math.sin(phase/(KNIGHT.run?KNIGHT.run.frames:8)*Math.PI*2))*(P.clsId==='feiticeira'?4.6:2.4); // dois passos por ciclo
-    stretch=Math.sin(phase/8*Math.PI*4)*.012}
+  if(anim==='run'){const fei=P.clsId==='feiticeira';leanT=clamp(spd/305,0,1.15)*(fei?.17:.085);
+    bobY=-Math.abs(Math.sin(phase/(KNIGHT.run?KNIGHT.run.frames:8)*Math.PI*2))*(fei?7.5:2.4);
+    stretch=Math.sin(phase/8*Math.PI*4)*(fei?.045:.012)}
   else if(anim==='idle'){leanT=Math.sin(time*1.7)*.012; // respiracao
     bobY=Math.sin(time*2.3)*1.1;stretch=Math.sin(time*2.3)*.01}
   else if(anim==='jump'){leanT=-.03+clamp(P.vx*P.face/305,-1,1)*.05;stretch=clamp(-P.vy/790,0,1)*.045}
@@ -4449,7 +4449,8 @@ function drawPlayer(){
   ctx.translate(bobX,bobY);
   ctx.rotate(P.leanCur||0);
   const sy=1+clamp((P.squash||0)+stretch,-.18,.22),sx=1-(sy-1)*.62;
-  ctx.scale(sx,sy);
+  const big=(attacking&&P.clsId==='feiticeira'&&(P.atkCombo===4||P.airSwing||P.counterSwing))?1.14:1;
+  ctx.scale(sx*big,sy*big);
   if(attacking&&at>.28&&at<.85&&P.clsId!=='errante'&&P.clsId!=='feiticeira'){ // weapon-tinted arc over the baked slash crescent (Errante/Feiticeira: só o rastro da própria animação)
     const col=P.weapon.id==='daggers'?'183,140,255':P.weapon.id==='axe'?'255,150,60':P.weapon.id==='scythe'?'150,255,90':P.weapon.id==='oathblade'?'255,217,120':P.weapon.id==='frostblade'?'120,220,255':P.weapon.id==='windblade'?'150,240,180':'90,240,215';
     const alpha=Math.sin(Math.PI*clamp((at-.28)/.57,0,1)),R=P.weapon.range+18;
@@ -5315,7 +5316,7 @@ requestAnimationFrame(frame);
 <script>
 /* ===== PWA instalável + aviso de nova versão (igual ao Neon Defender) =====
    APP_VER tem que ser igual ao cache do sw.js; ao publicar, suba os dois juntos. */
-var APP_VER='prisao-eterna-v33';
+var APP_VER='prisao-eterna-v34';
 (function(){
   // dentro do app (iframe) ou arquivo local: não registra nada, jogo roda normal
   if(window.top!==window.self||location.protocol.indexOf('http')!==0)return;
