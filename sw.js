@@ -1,7 +1,7 @@
 /* Prisão Eterna — service worker.
    Ao publicar uma versão nova, suba o número aqui E no APP_VER do index.html
    (os dois juntos), senão o aviso de atualização não aparece. */
-const CACHE = 'prisao-eterna-v29';
+const CACHE = 'prisao-eterna-v30';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
